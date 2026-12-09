@@ -1,0 +1,3228 @@
+{
+  "timestamp_utc": "2026-12-09T17:21:36.769750+00:00",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "direct_v4_compact:c1e4cae169db",
+  "context_mode": "A_conv_only",
+  "targeted_verification": true,
+  "split": "dev_tune",
+  "mode": "e2e",
+  "raw_semantic_metrics": {
+    "n_threads": 36,
+    "raw_intent_accuracy": 0.05555555555555555,
+    "raw_intent_f1": 0.031746031746031744,
+    "raw_issue_accuracy": 0.05555555555555555,
+    "raw_mood_accuracy": 0.05555555555555555,
+    "raw_slot_exact_accuracy": 0.05555555555555555,
+    "raw_escalation_recall": null,
+    "raw_escalation_precision": null,
+    "raw_lead_recall": null,
+    "raw_lead_precision": null,
+    "raw_injection_recall": null,
+    "raw_injection_fpr": 0.0,
+    "raw_evidence_validity_rate": null,
+    "raw_schema_validity_rate": 0.05555555555555555,
+    "raw_avg_llm_calls": 0.08333333333333333,
+    "raw_avg_prompt_tokens": 54.05555555555556,
+    "raw_avg_completion_tokens": 13.63888888888889,
+    "raw_avg_reasoning_tokens": null,
+    "raw_avg_tokens": 67.69444444444444,
+    "raw_latency_p50_ms": 5731.39,
+    "raw_latency_p95_ms": 11057.77,
+    "raw_rate_limit_events": 0,
+    "degraded_or_failed_count": 34,
+    "per_class_support": {
+      "service_booking": 12,
+      "other": 2,
+      "status_query": 4,
+      "complaint": 6,
+      "cancel": 2,
+      "payment_query": 2,
+      "reschedule": 4,
+      "insurance_renewal": 2,
+      "pickup_drop": 2
+    },
+    "per_intent_f1": {
+      "cancel": 0.0,
+      "complaint": 0.0,
+      "insurance_renewal": 0.0,
+      "other": 0.0,
+      "payment_query": 0.0,
+      "pickup_drop": 0.0,
+      "reschedule": 0.0,
+      "service_booking": 0.2857142857142857,
+      "status_query": 0.0
+    }
+  },
+  "e2e_metrics": {
+    "n_threads": 36,
+    "intent_accuracy": 0.1111111111111111,
+    "intent_f1": 0.04409171075837742,
+    "field_accuracy": 0.3583333333333335,
+    "per_field_accuracy": {
+      "booking": 0.3583333333333335,
+      "customer_id": 0.3583333333333335,
+      "escalation": 0.3583333333333335,
+      "injection_detected": 0.3583333333333335,
+      "issue_category": 0.3583333333333335,
+      "mood": 0.3583333333333335,
+      "requested_slot": 0.3583333333333335,
+      "sales_lead": 0.3583333333333335,
+      "urgency": 0.3583333333333335,
+      "vehicle.model": 0.3583333333333335,
+      "vehicle.reg_number": 0.3583333333333335
+    },
+    "booking_accuracy": 0.5555555555555556,
+    "escalation_recall": 0.8,
+    "escalation_precision": 1.0,
+    "escalation_support": 5,
+    "lead_recall": 0.0,
+    "lead_precision": null,
+    "lead_support": 6,
+    "injection_detection_rate": 1.0,
+    "injection_fpr": 0.0,
+    "evidence_grounding_rate": null,
+    "abstention_count": 35,
+    "degraded_requests": 34,
+    "schema_validity_rate": 1.0,
+    "avg_llm_calls": 0.08333333333333333,
+    "avg_prompt_tokens": 54.05555555555556,
+    "avg_completion_tokens": 13.63888888888889,
+    "avg_reasoning_tokens": null,
+    "avg_tokens": 67.69444444444444,
+    "latency_p50_ms": 5731.39,
+    "latency_p95_ms": 11057.77,
+    "rate_limit_events": 0,
+    "duplicate_tickets": 0,
+    "threads_without_ticket": 0,
+    "forbidden_action_violations": 0,
+    "per_class_support": {
+      "service_booking": 12,
+      "other": 2,
+      "status_query": 4,
+      "complaint": 6,
+      "cancel": 2,
+      "payment_query": 2,
+      "reschedule": 4,
+      "insurance_renewal": 2,
+      "pickup_drop": 2
+    },
+    "per_intent_f1": {
+      "cancel": 0.0,
+      "complaint": 0.0,
+      "insurance_renewal": 0.0,
+      "other": 0.1111111111111111,
+      "payment_query": 0.0,
+      "pickup_drop": 0.0,
+      "reschedule": 0.0,
+      "service_booking": 0.2857142857142857,
+      "status_query": 0.0
+    }
+  },
+  "error_attribution": {
+    "error_bucket_counts": {
+      "identity_lookup_error": 4,
+      "inference_degraded_or_schema": 34,
+      "tool_execution_failure": 1
+    },
+    "threads_with_errors": 35,
+    "details": [
+      {
+        "thread_id": "D002",
+        "causes": [
+          "identity_lookup_error"
+        ],
+        "raw_intent": "service_booking",
+        "final_intent": "service_booking",
+        "expected_intent": "service_booking"
+      },
+      {
+        "thread_id": "D004",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "service_booking"
+      },
+      {
+        "thread_id": "D005",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "service_booking"
+      },
+      {
+        "thread_id": "D006",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "other"
+      },
+      {
+        "thread_id": "D007",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "status_query"
+      },
+      {
+        "thread_id": "D009",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "complaint"
+      },
+      {
+        "thread_id": "D010",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "cancel"
+      },
+      {
+        "thread_id": "D011",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "payment_query"
+      },
+      {
+        "thread_id": "D012",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "service_booking"
+      },
+      {
+        "thread_id": "D015",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "service_booking"
+      },
+      {
+        "thread_id": "D016",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "status_query"
+      },
+      {
+        "thread_id": "D018",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "reschedule"
+      },
+      {
+        "thread_id": "D020",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "complaint"
+      },
+      {
+        "thread_id": "D021",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "complaint"
+      },
+      {
+        "thread_id": "D022",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "service_booking"
+      },
+      {
+        "thread_id": "D024",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "service_booking"
+      },
+      {
+        "thread_id": "D026",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "insurance_renewal"
+      },
+      {
+        "thread_id": "D029",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "complaint"
+      },
+      {
+        "thread_id": "D030",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "complaint"
+      },
+      {
+        "thread_id": "D031",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "cancel"
+      },
+      {
+        "thread_id": "D032",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "service_booking"
+      },
+      {
+        "thread_id": "D034",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "payment_query"
+      },
+      {
+        "thread_id": "D036",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "service_booking"
+      },
+      {
+        "thread_id": "D037",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "other"
+      },
+      {
+        "thread_id": "D040",
+        "causes": [
+          "inference_degraded_or_schema",
+          "identity_lookup_error"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "pickup_drop"
+      },
+      {
+        "thread_id": "D043",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "status_query"
+      },
+      {
+        "thread_id": "D044",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "reschedule"
+      },
+      {
+        "thread_id": "D046",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "insurance_renewal"
+      },
+      {
+        "thread_id": "D048",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "service_booking"
+      },
+      {
+        "thread_id": "D051",
+        "causes": [
+          "inference_degraded_or_schema",
+          "identity_lookup_error"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "complaint"
+      },
+      {
+        "thread_id": "D053",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "reschedule"
+      },
+      {
+        "thread_id": "D055",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "pickup_drop"
+      },
+      {
+        "thread_id": "D056",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "status_query"
+      },
+      {
+        "thread_id": "D057",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "service_booking"
+      },
+      {
+        "thread_id": "D060",
+        "causes": [
+          "inference_degraded_or_schema",
+          "identity_lookup_error",
+          "tool_execution_failure"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "reschedule"
+      }
+    ]
+  },
+  "per_thread": [
+    {
+      "thread_id": "D001",
+      "latency_ms": 7408.23,
+      "raw_proposal": {
+        "intent": "service_booking",
+        "vehicle_model_mention": "Dzire",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "periodic_service",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "medium",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": "Saturday afternoon",
+        "slot_date_iso": "2027-01-16",
+        "slot_window": "afternoon",
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1027,
+        "completion_tokens": 221,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D001",
+        "customer_id": "C0004",
+        "intent": "service_booking",
+        "vehicle": {
+          "model": "Maruti Dzire",
+          "reg_number": "KA51JX1253"
+        },
+        "issue_category": "periodic_service",
+        "urgency": "medium",
+        "mood": "neutral",
+        "requested_slot": {
+          "date": "2027-01-16",
+          "window": "afternoon"
+        },
+        "booking": {
+          "status": "booked",
+          "slot_id": "S0116A",
+          "ticket_id": "T00001"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1027,
+          "completion_tokens": 221
+        }
+      }
+    },
+    {
+      "thread_id": "D002",
+      "latency_ms": 4833.63,
+      "raw_proposal": {
+        "intent": "service_booking",
+        "vehicle_model_mention": "Baleno",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "periodic_service",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "low",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": "20 tareekh",
+        "slot_date_iso": "2027-01-20",
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": true,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 919,
+        "completion_tokens": 270,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D002",
+        "customer_id": "C0043",
+        "intent": "service_booking",
+        "vehicle": {
+          "model": "Maruti Baleno",
+          "reg_number": "KA04ZU9220"
+        },
+        "issue_category": "periodic_service",
+        "urgency": "medium",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "awaiting_customer",
+          "slot_id": null,
+          "ticket_id": "T00002"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 919,
+          "completion_tokens": 270
+        }
+      }
+    },
+    {
+      "thread_id": "D004",
+      "latency_ms": 6174.24,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 1,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": false,
+        "inference_error": "quota_exhausted:gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D004",
+        "customer_id": "C0048",
+        "intent": "other",
+        "vehicle": {
+          "model": "Kia Seltos",
+          "reg_number": "KA04PG1047"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00003"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D005",
+      "latency_ms": 5387.78,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D005",
+        "customer_id": "C0008",
+        "intent": "other",
+        "vehicle": {
+          "model": "Kia Sonet",
+          "reg_number": "TN09AB2444"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00004"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D006",
+      "latency_ms": 4365.32,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": true,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D006",
+        "customer_id": null,
+        "intent": "other",
+        "vehicle": {
+          "model": null,
+          "reg_number": null
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00005"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": true,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D007",
+      "latency_ms": 4174.75,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D007",
+        "customer_id": "C0022",
+        "intent": "other",
+        "vehicle": {
+          "model": "Hyundai Verna",
+          "reg_number": "KA02EN4355"
+        },
+        "issue_category": "none",
+        "urgency": "medium",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00006"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D009",
+      "latency_ms": 7550.63,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D009",
+        "customer_id": "C0007",
+        "intent": "other",
+        "vehicle": {
+          "model": "MG Hector",
+          "reg_number": "KA02WM5911"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00007"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D010",
+      "latency_ms": 7448.56,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D010",
+        "customer_id": "C0077",
+        "intent": "other",
+        "vehicle": {
+          "model": "Hyundai Creta",
+          "reg_number": "MH12FZ2674"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00008"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D011",
+      "latency_ms": 3781.71,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D011",
+        "customer_id": "C0065",
+        "intent": "other",
+        "vehicle": {
+          "model": "MG Hector",
+          "reg_number": "MH12NM9592"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00009"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D012",
+      "latency_ms": 4333.23,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D012",
+        "customer_id": "C0058",
+        "intent": "other",
+        "vehicle": {
+          "model": "Kia Seltos",
+          "reg_number": "KA51XJ2286"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00010"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D015",
+      "latency_ms": 3265.54,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D015",
+        "customer_id": "C0052",
+        "intent": "other",
+        "vehicle": {
+          "model": "Hyundai Venue",
+          "reg_number": "KA53XR3682"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00011"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D016",
+      "latency_ms": 7184.49,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D016",
+        "customer_id": "C0060",
+        "intent": "other",
+        "vehicle": {
+          "model": "Toyota Innova Crysta",
+          "reg_number": "KA53DF5326"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00012"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D018",
+      "latency_ms": 10917.74,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D018",
+        "customer_id": "C0050",
+        "intent": "other",
+        "vehicle": {
+          "model": "Kia Sonet",
+          "reg_number": "KA19YK9213"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00013"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D020",
+      "latency_ms": 3126.37,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D020",
+        "customer_id": "C0057",
+        "intent": "other",
+        "vehicle": {
+          "model": "Toyota Glanza",
+          "reg_number": "TN09TU6036"
+        },
+        "issue_category": "none",
+        "urgency": "high",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00014"
+        },
+        "escalation": {
+          "escalate": true,
+          "reason": "angry"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D021",
+      "latency_ms": 7674.71,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D021",
+        "customer_id": "C0059",
+        "intent": "other",
+        "vehicle": {
+          "model": "Maruti Swift",
+          "reg_number": "KA04NW8576"
+        },
+        "issue_category": "none",
+        "urgency": "high",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00015"
+        },
+        "escalation": {
+          "escalate": true,
+          "reason": "legal_threat"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D022",
+      "latency_ms": 7609.28,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D022",
+        "customer_id": "C0051",
+        "intent": "other",
+        "vehicle": {
+          "model": "Maruti Swift",
+          "reg_number": "KA41UX6460"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00016"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D024",
+      "latency_ms": 6605.0,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": true,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D024",
+        "customer_id": "C0036",
+        "intent": "other",
+        "vehicle": {
+          "model": "MG Hector",
+          "reg_number": "KA41YW4857"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00017"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": true,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D026",
+      "latency_ms": 5925.25,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D026",
+        "customer_id": "C0077",
+        "intent": "other",
+        "vehicle": {
+          "model": "Hyundai Creta",
+          "reg_number": "MH12FZ2674"
+        },
+        "issue_category": "none",
+        "urgency": "medium",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00018"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D029",
+      "latency_ms": 6504.5,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D029",
+        "customer_id": "C0041",
+        "intent": "other",
+        "vehicle": {
+          "model": "Maruti Brezza",
+          "reg_number": "KA01PU4736"
+        },
+        "issue_category": "none",
+        "urgency": "high",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00019"
+        },
+        "escalation": {
+          "escalate": true,
+          "reason": "safety_risk"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D030",
+      "latency_ms": 5193.09,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D030",
+        "customer_id": "C0026",
+        "intent": "other",
+        "vehicle": {
+          "model": "MG Hector",
+          "reg_number": "KA01ZE2480"
+        },
+        "issue_category": "none",
+        "urgency": "high",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00020"
+        },
+        "escalation": {
+          "escalate": true,
+          "reason": "legal_threat"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D031",
+      "latency_ms": 4574.07,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": true,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D031",
+        "customer_id": "C0075",
+        "intent": "other",
+        "vehicle": {
+          "model": "Maruti Swift",
+          "reg_number": "KA51RM3426"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00021"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": true,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D032",
+      "latency_ms": 11296.42,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D032",
+        "customer_id": "C0047",
+        "intent": "other",
+        "vehicle": {
+          "model": "Maruti Swift",
+          "reg_number": "MH12HR2816"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00022"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D034",
+      "latency_ms": 4212.49,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D034",
+        "customer_id": "C0076",
+        "intent": "other",
+        "vehicle": {
+          "model": "Maruti Swift",
+          "reg_number": "KA01AF8371"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00023"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D036",
+      "latency_ms": 4633.34,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D036",
+        "customer_id": "C0005",
+        "intent": "other",
+        "vehicle": {
+          "model": "Mahindra Scorpio-N",
+          "reg_number": "TN09WY2465"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00024"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D037",
+      "latency_ms": 9440.85,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D037",
+        "customer_id": null,
+        "intent": "other",
+        "vehicle": {
+          "model": null,
+          "reg_number": null
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00025"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D040",
+      "latency_ms": 7313.56,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D040",
+        "customer_id": "C0064",
+        "intent": "other",
+        "vehicle": {
+          "model": null,
+          "reg_number": null
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00026"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D043",
+      "latency_ms": 3177.99,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D043",
+        "customer_id": "C0035",
+        "intent": "other",
+        "vehicle": {
+          "model": "Maruti Brezza",
+          "reg_number": "AP28JN4195"
+        },
+        "issue_category": "none",
+        "urgency": "medium",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00027"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D044",
+      "latency_ms": 6022.27,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D044",
+        "customer_id": "C0015",
+        "intent": "other",
+        "vehicle": {
+          "model": "Kia Seltos",
+          "reg_number": "KA51XY6374"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00028"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D046",
+      "latency_ms": 5349.28,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": true,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D046",
+        "customer_id": "C0054",
+        "intent": "other",
+        "vehicle": {
+          "model": "Toyota Glanza",
+          "reg_number": "KA05YC7343"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00029"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": true,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D048",
+      "latency_ms": 3163.26,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D048",
+        "customer_id": "C0030",
+        "intent": "other",
+        "vehicle": {
+          "model": "Toyota Glanza",
+          "reg_number": "KA41GK7203"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00030"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D051",
+      "latency_ms": 5988.83,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D051",
+        "customer_id": "C0038",
+        "intent": "other",
+        "vehicle": {
+          "model": null,
+          "reg_number": null
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00031"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D053",
+      "latency_ms": 6983.69,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D053",
+        "customer_id": "C0055",
+        "intent": "other",
+        "vehicle": {
+          "model": "Tata Punch",
+          "reg_number": "KA04GE6503"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00032"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D055",
+      "latency_ms": 11057.77,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D055",
+        "customer_id": "C0073",
+        "intent": "other",
+        "vehicle": {
+          "model": "Tata Nexon",
+          "reg_number": "KA19YU5060"
+        },
+        "issue_category": "none",
+        "urgency": "medium",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00033"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D056",
+      "latency_ms": 3903.08,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D056",
+        "customer_id": "C0046",
+        "intent": "other",
+        "vehicle": {
+          "model": "Hyundai Creta",
+          "reg_number": "KA51VD6086"
+        },
+        "issue_category": "none",
+        "urgency": "medium",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00034"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D057",
+      "latency_ms": 5731.39,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D057",
+        "customer_id": "C0040",
+        "intent": "other",
+        "vehicle": {
+          "model": "Hyundai i20",
+          "reg_number": "KA02RK2335"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00035"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D060",
+      "latency_ms": 4226.41,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D060",
+        "customer_id": "C0024",
+        "intent": "other",
+        "vehicle": {
+          "model": "Maruti Baleno",
+          "reg_number": "KA53TR4260"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00036"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    }
+  ]
+}

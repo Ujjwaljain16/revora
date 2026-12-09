@@ -1,0 +1,37 @@
+{
+  "frozen_at_utc": "2026-12-09T17:22:46.924922+00:00",
+  "release_candidate": "revora-m3-rc1",
+  "git_base_revision": "5b67e57",
+  "starter_kit_unmodified": true,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_capabilities": {
+    "supports_response_schema": true,
+    "supports_thinking_budget": false,
+    "supports_system_instruction": true,
+    "supports_reasoning_effort": false
+  },
+  "prompt_strategy": "direct_v4_compact",
+  "prompt_version_hash": "direct_v4_compact:c1e4cae169db",
+  "semantic_schema": "CompactDirectV4Schema",
+  "context_mode": "A_conv_only",
+  "enable_targeted_verification": true,
+  "deterministic_policies": {
+    "request_deadline_s": 108.0,
+    "commit_reserve_s": 24.0,
+    "slot_check_reserve_s": 8.0,
+    "urgency_days_7_to_9": "medium",
+    "slot_recovery": "single_unambiguous_active_customer_request_only",
+    "slotguard": "counter_evidence_dealer_deadline_withdrawal_injection_sales",
+    "safe_mode": "multilingual_escalation_legal_gt_safety_gt_angry_with_safe_ticket",
+    "idempotency": "single_key_per_thread_with_same_key_409_slot_null_fallback"
+  },
+  "rate_limit_config": {
+    "llm_rpm_limit": 0,
+    "llm_tpm_limit": 0,
+    "llm_timeout_s": 25.0,
+    "llm_max_retries": 2,
+    "quota_breaker_cooldown_s": 3600.0,
+    "circuit_breaker_scope": "provider+model+sha256_credential_scope"
+  }
+}

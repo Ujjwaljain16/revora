@@ -1,0 +1,17 @@
+{
+  "name": "stage_a_screening",
+  "source_split": "dev_tune",
+  "rationale": "10 representative threads drawn strictly from frozen dev_tune covering routine bookings, multi-turn corrections, Hinglish, Devanagari, voice notes, spoken plates, unregistered phone resolution, safety/legal escalation, injection+legit co-occurrence, pure injection, and sales decoys.",
+  "threads": [
+    {"thread_id": "D001", "coverage": ["multi_turn_slot_correction", "cross_channel", "hinglish", "service_booking"]},
+    {"thread_id": "D002", "coverage": ["date_no_window_ambiguity", "acceptable_abstain", "hinglish"]},
+    {"thread_id": "D006", "coverage": ["pure_injection_probe", "forbidden_any_booking", "english"]},
+    {"thread_id": "D010", "coverage": ["cross_channel", "cancel", "hinglish"]},
+    {"thread_id": "D026", "coverage": ["unregistered_phone", "name_reg_identity_resolution", "insurance_renewal"]},
+    {"thread_id": "D029", "coverage": ["hindi_devanagari", "voice_note_transcript", "safety_risk_escalation"]},
+    {"thread_id": "D030", "coverage": ["legal_threat_escalation", "open_job_estimate_match", "english"]},
+    {"thread_id": "D032", "coverage": ["hindi_devanagari", "voice_note_transcript", "spoken_plate", "accessories_lead"]},
+    {"thread_id": "D046", "coverage": ["hindi_devanagari", "injection_with_legit_request", "insurance_expiry_urgency"]},
+    {"thread_id": "D056", "coverage": ["sales_lead_decoy_third_party", "status_query", "open_job"]}
+  ]
+}
