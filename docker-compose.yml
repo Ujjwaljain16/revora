@@ -9,15 +9,16 @@ services:
       MAX_DELAY_MS: "3000"
       # SEED: "42"   # reproducible failures
 
-  # Example: add your own agent service. Must expose POST /process on port 8000.
-  # agent:
-  #   build: ./agent
-  #   ports:
-  #     - "8000:8000"
-  #   environment:
-  #     - MOCK_TOOLS_URL=http://mock-tools:8081
-  #     - LLM_PROVIDER=${LLM_PROVIDER}
-  #     - LLM_MODEL=${LLM_MODEL}
-  #     - LLM_API_KEY=${LLM_API_KEY}
-  #   depends_on:
-  #     - mock-tools
+  agent:
+    build:
+      context: .
+      dockerfile: agent/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - MOCK_TOOLS_URL=http://mock-tools:8081
+      - LLM_PROVIDER=${LLM_PROVIDER:-}
+      - LLM_MODEL=${LLM_MODEL:-}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+    depends_on:
+      - mock-tools
