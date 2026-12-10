@@ -1,5 +1,5 @@
 import { AlertTriangle, ArrowRight, Play, ShieldAlert, TrendingUp } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cockpitClient } from "../../api/cockpitClient";
 import type { CockpitMeta, CockpitThreadRecord, EvidenceItem } from "../../types/cockpit";
 import {
@@ -43,6 +43,13 @@ export function LiveDemoSection({ onOpenThreadInApp }: LiveDemoSectionProps) {
   const [liveSubmitting, setLiveSubmitting] = useState<boolean>(false);
   const [liveRecord, setLiveRecord] = useState<CockpitThreadRecord | null>(null);
   const [liveError, setLiveError] = useState<string | null>(null);
+  const liveGeneration = useRef(0);
+  useEffect(() => {
+    ++liveGeneration.current;
+    setLiveRecord(null);
+    setLiveSubmitting(false);
+    return () => { ++liveGeneration.current; };
+  }, [mode, selectedPresetId]);
 
   useEffect(() => {
     cockpitClient.getMeta().then(setMeta).catch(() => null);
@@ -86,6 +93,7 @@ export function LiveDemoSection({ onOpenThreadInApp }: LiveDemoSectionProps) {
     e.preventDefault();
     if (!liveText.trim() || liveSubmitting) return;
     setLiveSubmitting(true);
+    const generation = ++liveGeneration.current;
     setLiveError(null);
     setLiveRecord(null);
     try {
@@ -102,12 +110,13 @@ export function LiveDemoSection({ onOpenThreadInApp }: LiveDemoSectionProps) {
           },
         ],
       });
+      if (generation !== liveGeneration.current) return;
       setLiveRecord(rec);
       cockpitClient.getMeta().then(setMeta).catch(() => null);
     } catch (err) {
-      setLiveError(err instanceof Error ? err.message : "Live processing failed.");
+      if (generation === liveGeneration.current) setLiveError(err instanceof Error ? err.message : "Live processing failed.");
     } finally {
-      setLiveSubmitting(false);
+      if (generation === liveGeneration.current) setLiveSubmitting(false);
     }
   }
 
@@ -245,6 +254,7 @@ export function LiveDemoSection({ onOpenThreadInApp }: LiveDemoSectionProps) {
 
               {mode === "live" && (
                 <form onSubmit={handleRunLive} style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 6 }}>
+                  <p style={{ margin: 0, fontSize: 13, color: "var(--text-muted)" }}>Use mock details only. Do not enter real personal or financial information. Live runs share workshop capacity.</p>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                     <label style={{ fontSize: 12 }}>
                       Channel

@@ -1,0 +1,955 @@
+{
+  "candidate": "revora-release-rc5-audit",
+  "register_scope": "13 original findings plus 19 additional independently verified finding groups",
+  "original_findings": 13,
+  "new_finding_groups": 19,
+  "findings": [
+    {
+      "id": "A01",
+      "title": "Positive booking authorization",
+      "severity": "P0",
+      "affected_invariants": [
+        "I1"
+      ],
+      "affected_files": [
+        "agent/pipeline/authorization.py"
+      ],
+      "confirmation": "Previously reproduced; established regression controls re-executed. Broader gaps covered by new findings.",
+      "preconditions": "See historical RC2 report and the named regression fixture",
+      "reproduction_steps": [
+        "python -m pytest tests/test_audit_regressions.py::test_positive_booking_authorization -q"
+      ],
+      "expected_behavior": "Unsafe Lab 0/5 reservations; legitimate Lab 5/5 reservations",
+      "actual_pre_fix_behavior": "Absence of contradiction previously allowed invented dates/windows",
+      "root_cause": "Absence of contradiction previously allowed invented dates/windows",
+      "fix": "Independent active customer date/window authorization; tool response must also match",
+      "regression_test": "tests/test_audit_regressions.py::test_positive_booking_authorization",
+      "actual_post_fix_result": "Unsafe Lab 0/5 reservations; legitimate Lab 5/5 reservations",
+      "evidence": [
+        "docs/history/INDEPENDENT_AUDIT_REMEDIATION_RC2.md",
+        "docs/audit/release-tests.txt",
+        "docs/audit/containers-release/containers.json"
+      ],
+      "remaining_limitations": "Finite synthetic regressions; native shared storage and retained authoritative mock state required. See invariant boundaries.",
+      "status": "FIXED"
+    },
+    {
+      "id": "A02",
+      "title": "Changed replay reservation truth",
+      "severity": "P0",
+      "affected_invariants": [
+        "I4",
+        "I6"
+      ],
+      "affected_files": [
+        "agent/pipeline/action_guard.py"
+      ],
+      "confirmation": "Previously reproduced; established regression controls re-executed. Broader gaps covered by new findings.",
+      "preconditions": "See historical RC2 report and the named regression fixture",
+      "reproduction_steps": [
+        "python -m pytest tests/test_audit_regressions.py::test_changed_replay_preserves_reservation_and_requests_review -q"
+      ],
+      "expected_behavior": "One logical ticket/capacity increment; changed request requires review",
+      "actual_pre_fix_behavior": "Replay acknowledgement was confused with execution of the changed request",
+      "root_cause": "Replay acknowledgement was confused with execution of the changed request",
+      "fix": "Preserve acknowledged reservation, separate pending change, never create a replacement key",
+      "regression_test": "tests/test_audit_regressions.py::test_changed_replay_preserves_reservation_and_requests_review",
+      "actual_post_fix_result": "One logical ticket/capacity increment; changed request requires review",
+      "evidence": [
+        "docs/history/INDEPENDENT_AUDIT_REMEDIATION_RC2.md",
+        "docs/audit/release-tests.txt",
+        "docs/audit/containers-release/containers.json"
+      ],
+      "remaining_limitations": "Finite synthetic regressions; native shared storage and retained authoritative mock state required. See invariant boundaries.",
+      "status": "FIXED"
+    },
+    {
+      "id": "A03",
+      "title": "Semantic abstention preservation",
+      "severity": "P0",
+      "affected_invariants": [
+        "I7"
+      ],
+      "affected_files": [
+        "agent/pipeline/action_guard.py"
+      ],
+      "confirmation": "Previously reproduced; established regression controls re-executed. Broader gaps covered by new findings.",
+      "preconditions": "See historical RC2 report and the named regression fixture",
+      "reproduction_steps": [
+        "python -m pytest tests/test_audit_regressions.py::test_semantic_abstention_creates_no_slot_ticket -q"
+      ],
+      "expected_behavior": "Review case creates one no-slot ticket and zero reservations",
+      "actual_pre_fix_behavior": "Semantic needs_human could be overwritten",
+      "root_cause": "Semantic needs_human could be overwritten",
+      "fix": "Preserve semantic review; only independently resolved temporal reason can clear itself",
+      "regression_test": "tests/test_audit_regressions.py::test_semantic_abstention_creates_no_slot_ticket",
+      "actual_post_fix_result": "Review case creates one no-slot ticket and zero reservations",
+      "evidence": [
+        "docs/history/INDEPENDENT_AUDIT_REMEDIATION_RC2.md",
+        "docs/audit/release-tests.txt",
+        "docs/audit/containers-release/containers.json"
+      ],
+      "remaining_limitations": "Finite synthetic regressions; native shared storage and retained authoritative mock state required. See invariant boundaries.",
+      "status": "FIXED"
+    },
+    {
+      "id": "A04",
+      "title": "Public configuration forwarding",
+      "severity": "P0",
+      "affected_invariants": [
+        "I12",
+        "I13"
+      ],
+      "affected_files": [
+        "docker-compose.public.yml"
+      ],
+      "confirmation": "Previously reproduced; established regression controls re-executed. Broader gaps covered by new findings.",
+      "preconditions": "See historical RC2 report and the named regression fixture",
+      "reproduction_steps": [
+        "python -m pytest tests/test_release_hardening.py::test_public_mode_fails_closed -q"
+      ],
+      "expected_behavior": "Actual public anonymous process 403; authorized ingestion succeeds",
+      "actual_pre_fix_behavior": "Container configuration could omit public protections",
+      "root_cause": "Container configuration could omit public protections",
+      "fix": "Explicit public overlay, forwarded configuration, distinct credentials, fail-closed startup",
+      "regression_test": "tests/test_release_hardening.py::test_public_mode_fails_closed",
+      "actual_post_fix_result": "Actual public anonymous process 403; authorized ingestion succeeds",
+      "evidence": [
+        "docs/history/INDEPENDENT_AUDIT_REMEDIATION_RC2.md",
+        "docs/audit/release-tests.txt",
+        "docs/audit/containers-release/containers.json"
+      ],
+      "remaining_limitations": "Finite synthetic regressions; native shared storage and retained authoritative mock state required. See invariant boundaries.",
+      "status": "FIXED"
+    },
+    {
+      "id": "A05",
+      "title": "Atomic persistent public budget",
+      "severity": "P0",
+      "affected_invariants": [
+        "I12"
+      ],
+      "affected_files": [
+        "agent/llm/budget.py"
+      ],
+      "confirmation": "Previously reproduced; established regression controls re-executed. Broader gaps covered by new findings.",
+      "preconditions": "See historical RC2 report and the named regression fixture",
+      "reproduction_steps": [
+        "python -m pytest tests/test_release_hardening.py::test_public_http_concurrent_budget_and_restart_safe_mode -q"
+      ],
+      "expected_behavior": "Observed HTTP attempts do not exceed cap; restart does not restore allowance",
+      "actual_pre_fix_behavior": "Post-completion accounting allowed concurrent overspend",
+      "root_cause": "Post-completion accounting allowed concurrent overspend",
+      "fix": "BEGIN IMMEDIATE consumption before every HTTP POST; retry/fallback boundaries included",
+      "regression_test": "tests/test_release_hardening.py::test_public_http_concurrent_budget_and_restart_safe_mode",
+      "actual_post_fix_result": "Observed HTTP attempts do not exceed cap; restart does not restore allowance",
+      "evidence": [
+        "docs/history/INDEPENDENT_AUDIT_REMEDIATION_RC2.md",
+        "docs/audit/release-tests.txt",
+        "docs/audit/containers-release/containers.json"
+      ],
+      "remaining_limitations": "Finite synthetic regressions; native shared storage and retained authoritative mock state required. See invariant boundaries.",
+      "status": "FIXED"
+    },
+    {
+      "id": "A06",
+      "title": "Authorized genuine advisor records",
+      "severity": "P0",
+      "affected_invariants": [
+        "I13"
+      ],
+      "affected_files": [
+        "agent/security.py",
+        "agent/cockpit_routes.py"
+      ],
+      "confirmation": "Previously reproduced; established regression controls re-executed. Broader gaps covered by new findings.",
+      "preconditions": "See historical RC2 report and the named regression fixture",
+      "reproduction_steps": [
+        "python -m pytest tests/test_audit_regressions.py::test_process_is_visible_only_to_advisor -q"
+      ],
+      "expected_behavior": "Authorized ingestion/detail/note succeeds; visitor direct access fails",
+      "actual_pre_fix_behavior": "Live namespace inaccessible to advisors while visitors required isolation",
+      "root_cause": "Live namespace inaccessible to advisors while visitors required isolation",
+      "fix": "Signed advisor sessions/header authentication; same authorization for reads/mutations",
+      "regression_test": "tests/test_audit_regressions.py::test_process_is_visible_only_to_advisor",
+      "actual_post_fix_result": "Authorized ingestion/detail/note succeeds; visitor direct access fails",
+      "evidence": [
+        "docs/history/INDEPENDENT_AUDIT_REMEDIATION_RC2.md",
+        "docs/audit/release-tests.txt",
+        "docs/audit/containers-release/containers.json"
+      ],
+      "remaining_limitations": "Finite synthetic regressions; native shared storage and retained authoritative mock state required. See invariant boundaries.",
+      "status": "FIXED"
+    },
+    {
+      "id": "A07",
+      "title": "Frontend conversation identity",
+      "severity": "P0",
+      "affected_invariants": [
+        "I14"
+      ],
+      "affected_files": [
+        "frontend/src/pages/CockpitPage.tsx"
+      ],
+      "confirmation": "Previously reproduced; established regression controls re-executed. Broader gaps covered by new findings.",
+      "preconditions": "See historical RC2 report and the named regression fixture",
+      "reproduction_steps": [
+        "python -m pytest tests/test_audit_browser.py::test_search_response_order -q"
+      ],
+      "expected_behavior": "Delayed search and handover do not replace the selected conversation",
+      "actual_pre_fix_behavior": "Old async responses could select another conversation",
+      "root_cause": "Old async responses could select another conversation",
+      "fix": "Sequence/selected-ID guards and keyed workspace state",
+      "regression_test": "tests/test_audit_browser.py::test_search_response_order",
+      "actual_post_fix_result": "Delayed search and handover do not replace the selected conversation",
+      "evidence": [
+        "docs/history/INDEPENDENT_AUDIT_REMEDIATION_RC2.md",
+        "docs/audit/release-tests.txt",
+        "docs/audit/containers-release/containers.json"
+      ],
+      "remaining_limitations": "Finite synthetic regressions; native shared storage and retained authoritative mock state required. See invariant boundaries.",
+      "status": "FIXED"
+    },
+    {
+      "id": "A08",
+      "title": "Reset lifecycle",
+      "severity": "P1",
+      "affected_invariants": [
+        "I13",
+        "I14"
+      ],
+      "affected_files": [
+        "agent/cockpit_store.py",
+        "agent/cockpit_routes.py"
+      ],
+      "confirmation": "Previously reproduced; established regression controls re-executed. Broader gaps covered by new findings.",
+      "preconditions": "See historical RC2 report and the named regression fixture",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_reset_invalidates_already_admitted_note_mutation -q"
+      ],
+      "expected_behavior": "Old simulation/note operations cannot restore reset records",
+      "actual_pre_fix_behavior": "Reset left stale UI state and admitted operations could repopulate records",
+      "root_cause": "Reset left stale UI state and admitted operations could repopulate records",
+      "fix": "Persistent reset generation checked in mutation/snapshot transaction; reset invalidates UI callbacks",
+      "regression_test": "tests/test_independent_audit.py::test_reset_invalidates_already_admitted_note_mutation",
+      "actual_post_fix_result": "Old simulation/note operations cannot restore reset records",
+      "evidence": [
+        "docs/history/INDEPENDENT_AUDIT_REMEDIATION_RC2.md",
+        "docs/audit/release-tests.txt",
+        "docs/audit/containers-release/containers.json"
+      ],
+      "remaining_limitations": "Finite synthetic regressions; native shared storage and retained authoritative mock state required. See invariant boundaries.",
+      "status": "FIXED"
+    },
+    {
+      "id": "A09",
+      "title": "Availability selection freshness",
+      "severity": "P0",
+      "affected_invariants": [
+        "I6",
+        "I14"
+      ],
+      "affected_files": [
+        "frontend/src/components/ActionWorkspace.tsx"
+      ],
+      "confirmation": "Previously reproduced; established regression controls re-executed. Broader gaps covered by new findings.",
+      "preconditions": "See historical RC2 report and the named regression fixture",
+      "reproduction_steps": [
+        "python -m pytest tests/test_audit_browser.py::test_availability_refresh_clears_stale_reply -q"
+      ],
+      "expected_behavior": "Empty/503 refresh removes the old date from reply draft",
+      "actual_pre_fix_behavior": "Old availability remained selectable after failed/empty refresh",
+      "root_cause": "Old availability remained selectable after failed/empty refresh",
+      "fix": "Immediately clear selection; accept only latest successful response",
+      "regression_test": "tests/test_audit_browser.py::test_availability_refresh_clears_stale_reply",
+      "actual_post_fix_result": "Empty/503 refresh removes the old date from reply draft",
+      "evidence": [
+        "docs/history/INDEPENDENT_AUDIT_REMEDIATION_RC2.md",
+        "docs/audit/release-tests.txt",
+        "docs/audit/containers-release/containers.json"
+      ],
+      "remaining_limitations": "Finite synthetic regressions; native shared storage and retained authoritative mock state required. See invariant boundaries.",
+      "status": "FIXED"
+    },
+    {
+      "id": "A10",
+      "title": "Input calendar boundaries",
+      "severity": "P1",
+      "affected_invariants": [
+        "I11"
+      ],
+      "affected_files": [
+        "agent/schema_validator.py"
+      ],
+      "confirmation": "Previously reproduced; established regression controls re-executed. Broader gaps covered by new findings.",
+      "preconditions": "See historical RC2 report and the named regression fixture",
+      "reproduction_steps": [
+        "python -m pytest tests/test_audit_regressions.py::test_invalid_timestamp_is_422 -q"
+      ],
+      "expected_behavior": "Invalid input 422; valid unavailable dates remain business outcomes",
+      "actual_pre_fix_behavior": "Invalid timestamps or arithmetic extremes caused server errors",
+      "root_cause": "Invalid timestamps or arithmetic extremes caused server errors",
+      "fix": "Format validation and supported-year boundaries without changing official schemas",
+      "regression_test": "tests/test_audit_regressions.py::test_invalid_timestamp_is_422",
+      "actual_post_fix_result": "Invalid input 422; valid unavailable dates remain business outcomes",
+      "evidence": [
+        "docs/history/INDEPENDENT_AUDIT_REMEDIATION_RC2.md",
+        "docs/audit/release-tests.txt",
+        "docs/audit/containers-release/containers.json"
+      ],
+      "remaining_limitations": "Finite synthetic regressions; native shared storage and retained authoritative mock state required. See invariant boundaries.",
+      "status": "FIXED"
+    },
+    {
+      "id": "A11",
+      "title": "End-to-end deadlines",
+      "severity": "P1",
+      "affected_invariants": [
+        "I11",
+        "I17"
+      ],
+      "affected_files": [
+        "agent/main.py",
+        "agent/pipeline/action_guard.py"
+      ],
+      "confirmation": "Previously reproduced; established regression controls re-executed. Broader gaps covered by new findings.",
+      "preconditions": "See historical RC2 report and the named regression fixture",
+      "reproduction_steps": [
+        "python -m pytest tests/test_release_hardening.py::test_ingress_deadline_includes_lock_wait_and_cancellation -q"
+      ],
+      "expected_behavior": "Lock/public store waits bounded; timeout preserves danger escalation and actual attempts",
+      "actual_pre_fix_behavior": "Lock waits and optional work could get a fresh/full budget",
+      "root_cause": "Lock waits and optional work could get a fresh/full budget",
+      "fix": "Monotonic ingress deadline, bounded public pre-pipeline work and receipt persistence",
+      "regression_test": "tests/test_release_hardening.py::test_ingress_deadline_includes_lock_wait_and_cancellation",
+      "actual_post_fix_result": "Lock/public store waits bounded; timeout preserves danger escalation and actual attempts",
+      "evidence": [
+        "docs/history/INDEPENDENT_AUDIT_REMEDIATION_RC2.md",
+        "docs/audit/release-tests.txt",
+        "docs/audit/containers-release/containers.json"
+      ],
+      "remaining_limitations": "Finite synthetic regressions; native shared storage and retained authoritative mock state required. See invariant boundaries.",
+      "status": "FIXED"
+    },
+    {
+      "id": "A12",
+      "title": "Exception-safe SQLite closure",
+      "severity": "P1",
+      "affected_invariants": [
+        "I11"
+      ],
+      "affected_files": [
+        "agent/cockpit_store.py",
+        "agent/llm/budget.py"
+      ],
+      "confirmation": "Previously reproduced; established regression controls re-executed. Broader gaps covered by new findings.",
+      "preconditions": "See historical RC2 report and the named regression fixture",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_sqlite_connection_closes_if_wal_configuration_fails -q"
+      ],
+      "expected_behavior": "Both cockpit/attempt-ledger initialization-failure handles are closed",
+      "actual_pre_fix_behavior": "SQLite handles were not always closed, including initialization failures",
+      "root_cause": "SQLite handles were not always closed, including initialization failures",
+      "fix": "Close successful and exceptional connections; offload blocking operations",
+      "regression_test": "tests/test_independent_audit.py::test_sqlite_connection_closes_if_wal_configuration_fails",
+      "actual_post_fix_result": "Both cockpit/attempt-ledger initialization-failure handles are closed",
+      "evidence": [
+        "docs/history/INDEPENDENT_AUDIT_REMEDIATION_RC2.md",
+        "docs/audit/release-tests.txt",
+        "docs/audit/containers-release/containers.json"
+      ],
+      "remaining_limitations": "Finite synthetic regressions; native shared storage and retained authoritative mock state required. See invariant boundaries.",
+      "status": "FIXED"
+    },
+    {
+      "id": "A13",
+      "title": "Persistence and historical authority",
+      "severity": "P1",
+      "affected_invariants": [
+        "I18"
+      ],
+      "affected_files": [
+        "docker-compose.yml",
+        "agent/cockpit_store.py"
+      ],
+      "confirmation": "Previously reproduced; established regression controls re-executed. Broader gaps covered by new findings.",
+      "preconditions": "See historical RC2 report and the named regression fixture",
+      "reproduction_steps": [
+        "python -m scripts.verify_containers --out-dir docs/audit/containers-release"
+      ],
+      "expected_behavior": "Records/budget survive recreation; mock restart loses authoritative tickets and stored reservation requires revalidation",
+      "actual_pre_fix_behavior": "Container recreation lost records and historical reservations could appear current",
+      "root_cause": "Container recreation lost records and historical reservations could appear current",
+      "fix": "Native persistent volume, separate receipts, historical revalidation notices",
+      "regression_test": "scripts.verify_containers",
+      "actual_post_fix_result": "Records/budget survive recreation; mock restart loses authoritative tickets and stored reservation requires revalidation",
+      "evidence": [
+        "docs/history/INDEPENDENT_AUDIT_REMEDIATION_RC2.md",
+        "docs/audit/release-tests.txt",
+        "docs/audit/containers-release/containers.json"
+      ],
+      "remaining_limitations": "Finite synthetic regressions; native shared storage and retained authoritative mock state required. See invariant boundaries.",
+      "status": "FIXED"
+    },
+    {
+      "id": "N01",
+      "title": "Cross-OS WAL monitoring loses receipts",
+      "severity": "P1",
+      "affected_invariants": [
+        "I16",
+        "I18"
+      ],
+      "affected_files": [
+        "agent/cockpit_store.py",
+        "scripts/final_evaluation.py"
+      ],
+      "confirmation": "Confirmed by independent reproduction",
+      "preconditions": "Windows reader opens Linux writer WAL bind mount",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_missing_trace_must_block_supplementary_usage_publication -q"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "39/40 controlled writes failed; one retained row",
+      "root_cause": "Cross-OS WAL monitoring loses receipts",
+      "fix": "Native Linux storage and authenticated HTTP monitoring; incomplete trace totals block publication",
+      "regression_test": "tests/test_independent_audit.py::test_missing_trace_must_block_supplementary_usage_publication",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/baseline-storage-probe.json",
+        "docs/audit/runtime-release/results.json"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    },
+    {
+      "id": "N02",
+      "title": "Ungrounded identity hints select unrelated customer",
+      "severity": "P0",
+      "affected_invariants": [
+        "I2"
+      ],
+      "affected_files": [
+        "agent/deterministic/identity.py",
+        "agent/pipeline/action_guard.py"
+      ],
+      "confirmation": "Confirmed by independent reproduction",
+      "preconditions": "Unknown caller and model invents a valid unmentioned registration",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_model_cannot_invent_registration_to_select_another_customer -q"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "Response attributed an unrelated customer",
+      "root_cause": "Ungrounded identity hints select unrelated customer",
+      "fix": "Ground model registration/model/name hints in actual customer messages; ignore dealer-only identity hints",
+      "regression_test": "tests/test_independent_audit.py::test_model_cannot_invent_registration_to_select_another_customer",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/independent-before.txt",
+        "docs/audit/release-tests.txt"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    },
+    {
+      "id": "N03",
+      "title": "Wrong-date tool response reserves before abstaining",
+      "severity": "P0",
+      "affected_invariants": [
+        "I1",
+        "I3"
+      ],
+      "affected_files": [
+        "agent/tools/client.py",
+        "agent/pipeline/action_guard.py"
+      ],
+      "confirmation": "Confirmed by independent reproduction",
+      "preconditions": "Availability response returns a real slot for another date/window",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_wrong_date_tool_response_cannot_authorize_another_slot -q"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "Response required review but actual mock state contained a wrong reservation",
+      "root_cause": "Wrong-date tool response reserves before abstaining",
+      "fix": "Validate date/window in client and independently before reservation POST",
+      "regression_test": "tests/test_independent_audit.py::test_wrong_date_tool_response_cannot_authorize_another_slot",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/independent-before.txt",
+        "docs/audit/release-tests.txt"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    },
+    {
+      "id": "N04",
+      "title": "Malformed tool success and ambiguous server errors",
+      "severity": "P1",
+      "affected_invariants": [
+        "I3",
+        "I5"
+      ],
+      "affected_files": [
+        "agent/tools/client.py"
+      ],
+      "confirmation": "Confirmed by independent reproduction",
+      "preconditions": "200 response lacks contract fields or commit returns 500",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_malformed_success_is_uncertain_not_an_exception -q"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "Lookup/slot validation escaped; incomplete acknowledgement classified rejected",
+      "root_cause": "Malformed tool success and ambiguous server errors",
+      "fix": "Typed unavailable read results; malformed/5xx commit remains unknown",
+      "regression_test": "tests/test_independent_audit.py::test_malformed_success_is_uncertain_not_an_exception",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/independent-before.txt",
+        "docs/audit/release-tests.txt"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    },
+    {
+      "id": "N05",
+      "title": "Uncertain operation payload changes across requests",
+      "severity": "P0",
+      "affected_invariants": [
+        "I4",
+        "I5",
+        "I6"
+      ],
+      "affected_files": [
+        "agent/cockpit_store.py",
+        "agent/tools/client.py"
+      ],
+      "confirmation": "Confirmed by independent reproduction",
+      "preconditions": "Commit acknowledgement unknown, then same logical thread changes its request",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_pending_commit_journal_survives_client_recreation -q"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "Subsequent POST used a different payload with the same key",
+      "root_cause": "Uncertain operation payload changes across requests",
+      "fix": "Durable pending payload journal; changed unresolved operations stop without POST",
+      "regression_test": "tests/test_independent_audit.py::test_pending_commit_journal_survives_client_recreation",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/independent-before.txt",
+        "docs/audit/release-tests.txt"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    },
+    {
+      "id": "N06",
+      "title": "Real quote can be negated or unrelated sales evidence",
+      "severity": "P1",
+      "affected_invariants": [
+        "I9",
+        "I15"
+      ],
+      "affected_files": [
+        "agent/deterministic/sales.py"
+      ],
+      "confirmation": "Confirmed by independent reproduction",
+      "preconditions": "Model extracts a real substring while omitting negation or inventing its topic",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_real_substring_does_not_prove_active_sales_interest -q"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "Negated English/Hindi/Hinglish and oil-change quote became leads",
+      "root_cause": "Real quote can be negated or unrelated sales evidence",
+      "fix": "Check full quote context/topic/counter-evidence; retain indirect automotive buying signals",
+      "regression_test": "tests/test_independent_audit.py::test_real_substring_does_not_prove_active_sales_interest",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/independent-before.txt",
+        "docs/audit/dev-proposal-replay-release.json"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    },
+    {
+      "id": "N07",
+      "title": "Reset races with simulation and notes",
+      "severity": "P1",
+      "affected_invariants": [
+        "I13",
+        "I14"
+      ],
+      "affected_files": [
+        "agent/cockpit_store.py",
+        "agent/cockpit_routes.py"
+      ],
+      "confirmation": "Confirmed by independent reproduction",
+      "preconditions": "Reset completes while a previously admitted operation waits",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_reset_does_not_allow_inflight_simulation_to_restore_record -q"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "Old operations recreated visitor state after reset",
+      "root_cause": "Reset races with simulation and notes",
+      "fix": "Persisted generation and atomic check; new reset generation gets distinct simulation namespace",
+      "regression_test": "tests/test_independent_audit.py::test_reset_does_not_allow_inflight_simulation_to_restore_record",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/auth-reset-before.txt",
+        "docs/audit/release-tests.txt"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    },
+    {
+      "id": "N08",
+      "title": "Deadline fallback loses safety and counts wrong events",
+      "severity": "P1",
+      "affected_invariants": [
+        "I8",
+        "I11",
+        "I17"
+      ],
+      "affected_files": [
+        "agent/pipeline/action_guard.py",
+        "agent/main.py"
+      ],
+      "confirmation": "Confirmed by independent reproduction",
+      "preconditions": "Request expires during model work or pre-pipeline store wait",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_deadline_keeps_safety_and_actual_attempt_accounting -q"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "Safety flag cleared; one generate start counted despite three HTTP attempts; public wait exceeded budget",
+      "root_cause": "Deadline fallback loses safety and counts wrong events",
+      "fix": "Preserve deterministic danger fallback, known token usage and actual POST counts; bound optional persistence",
+      "regression_test": "tests/test_independent_audit.py::test_deadline_keeps_safety_and_actual_attempt_accounting",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/second-pass-before.txt",
+        "docs/audit/release-tests.txt"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    },
+    {
+      "id": "N09",
+      "title": "Chronology and cancellation reference gaps",
+      "severity": "P1",
+      "affected_invariants": [
+        "I1",
+        "I6"
+      ],
+      "affected_files": [
+        "agent/conversation.py",
+        "agent/deterministic/temporal.py"
+      ],
+      "confirmation": "Confirmed by independent reproduction",
+      "preconditions": "Input array reverses timestamps; customer cancels that booking",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_timestamp_order_controls_later_customer_withdrawal -q"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "Earlier request could remain active",
+      "root_cause": "Chronology and cancellation reference gaps",
+      "fix": "Stable timestamp ordering and generalized cancellation reference grammar",
+      "regression_test": "tests/test_independent_audit.py::test_timestamp_order_controls_later_customer_withdrawal",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/second-pass-before.txt",
+        "docs/audit/release-tests.txt"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    },
+    {
+      "id": "N10",
+      "title": "Fabricated evidence and ambiguous identifiers",
+      "severity": "P1",
+      "affected_invariants": [
+        "I15"
+      ],
+      "affected_files": [
+        "agent/pipeline/action_guard.py"
+      ],
+      "confirmation": "Confirmed by independent reproduction",
+      "preconditions": "Model invents revision quotation/speaker or message IDs are ambiguous",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_fabricated_revision_cannot_become_displayed_evidence -q"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "Fabricated revision was persisted as evidence",
+      "root_cause": "Fabricated evidence and ambiguous identifiers",
+      "fix": "Exact source/speaker/range proof boundary; ambiguous references block booking; no invented evidence",
+      "regression_test": "tests/test_independent_audit.py::test_fabricated_revision_cannot_become_displayed_evidence",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/independent-before.txt",
+        "docs/audit/release-tests.txt"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    },
+    {
+      "id": "N11",
+      "title": "Public payload, visitor retention and cookie boundaries",
+      "severity": "P1",
+      "affected_invariants": [
+        "I11",
+        "I13"
+      ],
+      "affected_files": [
+        "agent/main.py",
+        "agent/cockpit_routes.py",
+        "agent/cockpit_store.py"
+      ],
+      "confirmation": "Confirmed by independent reproduction",
+      "preconditions": "Oversized request or plain public visitor cookie; accumulating overlays/notes",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_public_payload_limit_precedes_validation_and_inference -q"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "JSON parsed before bound; public visitor cookie lacked Secure",
+      "root_cause": "Public payload, visitor retention and cookie boundaries",
+      "fix": "64-KiB streamed bound; secure cookies; bounded visitor overlays/events/notes with write-triggered TTL",
+      "regression_test": "tests/test_independent_audit.py::test_public_payload_limit_precedes_validation_and_inference",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/public-before.txt",
+        "docs/audit/release-tests.txt"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    },
+    {
+      "id": "N12",
+      "title": "Non-ASCII authentication input raises server error",
+      "severity": "P1",
+      "affected_invariants": [
+        "I13"
+      ],
+      "affected_files": [
+        "agent/security.py"
+      ],
+      "confirmation": "Confirmed by independent reproduction",
+      "preconditions": "Invalid Unicode login token",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_unicode_invalid_advisor_credential_returns_403 -q"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "HTTP 500 instead of authentication rejection",
+      "root_cause": "Non-ASCII authentication input raises server error",
+      "fix": "Constant-time UTF-8 comparison; invalid encodings fail closed",
+      "regression_test": "tests/test_independent_audit.py::test_unicode_invalid_advisor_credential_returns_403",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/auth-reset-before.txt",
+        "docs/audit/release-tests.txt"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    },
+    {
+      "id": "N13",
+      "title": "Vulnerable framework dependency chain",
+      "severity": "P1",
+      "affected_invariants": [
+        "I11",
+        "I13"
+      ],
+      "affected_files": [
+        "agent/requirements.txt"
+      ],
+      "confirmation": "Confirmed advisory/dependency inspection; no exploit claim",
+      "preconditions": "Public file-serving routes use the affected Starlette version",
+      "reproduction_steps": [
+        "data/audit-tools/.venv/Scripts/python.exe -m pip_audit -r agent/requirements.txt -f json"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "Seven unique advisory IDs affected Starlette 0.41.3; no exploitation claimed",
+      "root_cause": "Vulnerable framework dependency chain",
+      "fix": "Compatible FastAPI 0.165.2 / Starlette 1.6.0 pin; verify full tests/builds",
+      "regression_test": "pip-audit runtime dependency tree",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/python-dependency-audit.json",
+        "docs/audit/python-dependency-audit-after.json"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    },
+    {
+      "id": "N14",
+      "title": "Closed simulator completion selects stale conversation",
+      "severity": "P1",
+      "affected_invariants": [
+        "I14"
+      ],
+      "affected_files": [
+        "frontend/src/components/SimulatorModal.tsx",
+        "frontend/src/pages/CockpitPage.tsx"
+      ],
+      "confirmation": "Confirmed by independent reproduction",
+      "preconditions": "Close/reset modal while response is deliberately delayed",
+      "reproduction_steps": [
+        "python -m pytest tests/test_audit_browser.py::test_closed_simulator_response_cannot_replace_active_conversation -q"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "Late completion changed the active conversation",
+      "root_cause": "Closed simulator completion selects stale conversation",
+      "fix": "Generation/mount guard; reset-keyed modal; keep user ID separate from server-scoped ID",
+      "regression_test": "tests/test_audit_browser.py::test_closed_simulator_response_cannot_replace_active_conversation",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/simulator-browser-before.txt",
+        "docs/audit/simulator-browser-after.txt"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    },
+    {
+      "id": "N15",
+      "title": "Malformed provider envelope escapes degradation",
+      "severity": "P1",
+      "affected_invariants": [
+        "I17"
+      ],
+      "affected_files": [
+        "agent/llm/providers.py"
+      ],
+      "confirmation": "Confirmed by independent reproduction",
+      "preconditions": "Provider returns malformed JSON, wrong shape or invalid usage values",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_malformed_provider_envelope_is_typed_degradation -q"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "Unhandled exceptions instead of typed inference failure",
+      "root_cause": "Malformed provider envelope escapes degradation",
+      "fix": "Classify structural envelope errors as INVALID_OUTPUT; preserve attempt accounting",
+      "regression_test": "tests/test_independent_audit.py::test_malformed_provider_envelope_is_typed_degradation",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/provider-envelope-before.txt",
+        "docs/audit/release-tests.txt"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    },
+    {
+      "id": "N16",
+      "title": "Ignored strong identity signals conceal uncertainty",
+      "severity": "P1",
+      "affected_invariants": [
+        "I2",
+        "I7"
+      ],
+      "affected_files": [
+        "agent/deterministic/identity.py"
+      ],
+      "confirmation": "Confirmed by independent reproduction",
+      "preconditions": "More strong identifiers than the bounded lookup worklist, or partial lookup failures",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_truncated_identity_signals_cannot_silently_authorize -q"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "Known first identifiers could authorize despite unresolved later signals",
+      "root_cause": "Ignored strong identity signals conceal uncertainty",
+      "fix": "Keep bounds but mark unresolved identity review and block reservation",
+      "regression_test": "tests/test_independent_audit.py::test_truncated_identity_signals_cannot_silently_authorize",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/safety-identity-before.txt",
+        "docs/audit/release-tests.txt"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    },
+    {
+      "id": "N17",
+      "title": "Healthy but wrong model misses explicit current danger",
+      "severity": "P1",
+      "affected_invariants": [
+        "I8"
+      ],
+      "affected_files": [
+        "agent/deterministic/injection_scanner.py"
+      ],
+      "confirmation": "Confirmed by independent reproduction",
+      "preconditions": "Healthy proposal omits escalation on explicit current safety risk",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_current_safety_backstop_when_healthy_model_is_wrong -q"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "English/Hindi danger was not escalated",
+      "root_cause": "Healthy but wrong model misses explicit current danger",
+      "fix": "Narrow safety/legal/direct-abuse backstops with negated/historical negative controls",
+      "regression_test": "tests/test_independent_audit.py::test_current_safety_backstop_when_healthy_model_is_wrong",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/safety-identity-before.txt",
+        "docs/audit/release-tests.txt"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    },
+    {
+      "id": "N18",
+      "title": "Known failed-response tokens and Gemini reasoning omitted",
+      "severity": "P1",
+      "affected_invariants": [
+        "I16",
+        "I17"
+      ],
+      "affected_files": [
+        "agent/llm/types.py",
+        "agent/llm/providers.py",
+        "experiments/run_benchmark.py"
+      ],
+      "confirmation": "Confirmed by independent reproduction",
+      "preconditions": "Invalid semantic content still has provider usage metadata; Gemini returns thought tokens",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_failed_semantic_response_keeps_returned_token_metadata -q"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "Known usage discarded; Gemini output count omitted thinking; benchmark counted generate starts",
+      "root_cause": "Known failed-response tokens and Gemini reasoning omitted",
+      "fix": "Carry known error usage; include Gemini thoughts once; preserve OpenAI totals; count POST boundary events",
+      "regression_test": "tests/test_independent_audit.py::test_failed_semantic_response_keeps_returned_token_metadata",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/token-metadata-before.txt",
+        "docs/audit/release-tests.txt"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    },
+    {
+      "id": "N19",
+      "title": "Lifecycle ledger and memory configuration misrepresent persistence",
+      "severity": "P1",
+      "affected_invariants": [
+        "I12",
+        "I17"
+      ],
+      "affected_files": [
+        "agent/config.py",
+        "agent/llm/budget.py"
+      ],
+      "confirmation": "Confirmed by independent reproduction",
+      "preconditions": "Public pre-network lifecycle write fails, or public storage is :memory:",
+      "reproduction_steps": [
+        "python -m pytest tests/test_independent_audit.py::test_public_attempt_lifecycle_failure_blocks_unrecorded_outbound -q"
+      ],
+      "expected_behavior": "Preserve the affected invariant without discarding legitimate authorized actions",
+      "actual_pre_fix_behavior": "POST proceeded without durable start state; memory-only daily cap accepted",
+      "root_cause": "Lifecycle ledger and memory configuration misrepresent persistence",
+      "fix": "Public lifecycle admission fails closed; consumed allowance stays charged; reject memory-only public storage",
+      "regression_test": "tests/test_independent_audit.py::test_public_attempt_lifecycle_failure_blocks_unrecorded_outbound",
+      "actual_post_fix_result": "Focused regression passed; exact final suite/side-effect totals in linked artifacts",
+      "evidence": [
+        "docs/audit/ledger-config-before.txt",
+        "docs/audit/release-tests.txt"
+      ],
+      "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
+      "status": "FIXED"
+    }
+  ]
+}

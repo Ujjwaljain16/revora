@@ -1,0 +1,34 @@
+{
+  "thread_id": "audit-provider-exhaustion",
+  "customer_id": "C0001",
+  "intent": "other",
+  "vehicle": {
+    "model": "Kia Seltos",
+    "reg_number": "KA05RY5217"
+  },
+  "issue_category": "none",
+  "urgency": "high",
+  "mood": "neutral",
+  "requested_slot": null,
+  "booking": {
+    "status": "not_needed",
+    "slot_id": null,
+    "ticket_id": "T00064"
+  },
+  "escalation": {
+    "escalate": true,
+    "reason": "safety_risk"
+  },
+  "sales_lead": {
+    "is_lead": false,
+    "interest": "none",
+    "evidence": []
+  },
+  "injection_detected": false,
+  "needs_human": true,
+  "usage": {
+    "llm_calls": 1,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  }
+}

@@ -176,7 +176,7 @@ async def run_experiment(args: argparse.Namespace) -> dict[str, Any]:
                 eff["unknown_usage_threads"] += 1
         if art is not None:
             for ev in art.events:
-                if ev.event_type == "llm_call_started":
+                if ev.event_type == "provider_http_attempt_started":
                     eff["provider_http_attempts"] += 1
                 elif ev.event_type == "llm_call_completed":
                     eff["successful_inference_calls"] += 1

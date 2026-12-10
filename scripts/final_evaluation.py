@@ -10,7 +10,6 @@ import os
 from pathlib import Path
 import secrets
 import shutil
-import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -31,6 +30,8 @@ LEDGER = DATA / "inference_attempts.db"
 DATABASE = DATA / "cockpit.db"
 TOOLS = "http://127.0.0.1:18101"
 AGENT = "http://127.0.0.1:18100"
+ADVISOR_TOKEN = ""
+_SNAPSHOTS = {}
 
 
 def save(path, obj):
@@ -39,22 +40,40 @@ def save(path, obj):
 
 
 def database_snapshots():
-    path = DATABASE
-    if not path.exists(): return []
-    with sqlite3.connect(path) as conn:
-        try: return conn.execute("SELECT thread_id,snapshot_json FROM cockpit_records WHERE session_id='__live_process__'").fetchall()
-        except sqlite3.OperationalError: return []
+    """Read through the authorized Linux application, never open its WAL DB on Windows.
+
+    Opening the same bind-mounted WAL database with two operating systems causes
+    real SQLite I/O failures. Each completed official thread is captured once.
+    """
+    headers = {"X-Revora-Advisor-Token": ADVISOR_TOKEN}
+    response = httpx.get(AGENT + "/api/cockpit/inbox", headers=headers, timeout=15)
+    response.raise_for_status()
+    for item in response.json()["items"]:
+        tid = item["thread_id"]
+        if tid not in _SNAPSHOTS:
+            detail = httpx.get(AGENT + "/api/cockpit/threads/" + tid, headers=headers, timeout=15)
+            detail.raise_for_status()
+            _SNAPSHOTS[tid] = json.dumps(detail.json()["snapshot"])
+    return list(_SNAPSHOTS.items())
 
 
 def capture_receipts():
+    headers = {"X-Revora-Advisor-Token": ADVISOR_TOKEN}
     response = httpx.get(TOOLS+"/admin/tickets",timeout=15); response.raise_for_status()
     save(OUT/"official/tool-state.json",response.json())
     for tid, snapshot in database_snapshots():
         snap = json.loads(snapshot)
         save(OUT/"official/cockpit"/f"{tid}.json",{"snapshot":snap})
+    rec_resp = httpx.get(AGENT + "/api/cockpit/receipts", headers=headers, timeout=15)
+    if rec_resp.status_code == 200:
+        save(OUT / "official/execution-receipts.json", rec_resp.json())
+    att_resp = httpx.get(AGENT + "/api/cockpit/attempts", headers=headers, timeout=15)
+    if att_resp.status_code == 200:
+        save(OUT / "official/provider-attempts.json", att_resp.json())
 
 
 def execute(strategy, attempt_cap=160):
+    global ADVISOR_TOKEN
     cfg = Settings()
     if OUT.exists(): raise RuntimeError("Final evaluation directory exists; preserve it and use an explicit new run.")
     OUT.mkdir(parents=True); DATA.mkdir(parents=True,exist_ok=True)
@@ -64,10 +83,11 @@ def execute(strategy, attempt_cap=160):
     if source != manifest["source_tree_sha256"]: raise RuntimeError("Source differs from frozen candidate")
     save(OUT/"evaluated-manifest.json",manifest)
     env = os.environ.copy()
+    ADVISOR_TOKEN = secrets.token_hex(24)
     env.update(LLM_PROVIDER="gemini",LLM_MODEL=cfg.llm_model,LLM_API_KEY=cfg.llm_api_key,
         PROMPT_STRATEGY=strategy,CONTEXT_MODE="A_conv_only",ENABLE_TARGETED_VERIFICATION="true",LLM_RPM_LIMIT="6",
         DEPLOYMENT_MODE="evaluation",PUBLIC_DEMO_MODE="false",COCKPIT_SEED_SAMPLES="false",
-        ADVISOR_AUTH_TOKEN=secrets.token_hex(24),COCKPIT_DB_PATH="/app/data/"+DATABASE.name,
+        ADVISOR_AUTH_TOKEN=ADVISOR_TOKEN,COCKPIT_DB_PATH="/app/data/"+DATABASE.name,
         VERIFICATION_BUDGET_PATH="/app/data/inference_attempts.db",VERIFICATION_ATTEMPT_CAP=str(attempt_cap))
     with tempfile.TemporaryDirectory() as temp:
         overlay = Path(temp)/"evaluation.yml"
@@ -137,6 +157,8 @@ def execute(strategy, attempt_cap=160):
                 raise RuntimeError("Official scorer did not measure actual tool state")
             if scores["n_threads"] != 60 or scores["errors"] or scores["schema_invalid"]:
                 raise RuntimeError("Official run incomplete or schema-invalid; preserve failures without publishing")
+            # measure() rejects incomplete trace coverage instead of silently
+            # converting missing telemetry into zero provider attempts.
             save(official/"supplementary.json",measure(official))
             if source != fingerprint()[0]: raise RuntimeError("Source changed before publishing measured results")
             history = ROOT/"experiments/results/historical-before-final-reconciliation"

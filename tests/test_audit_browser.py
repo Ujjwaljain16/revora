@@ -55,6 +55,21 @@ def test_search_response_order(browser_page):
     expect(page.locator("section[aria-label='Ticket overview'] .badge.mono").first).to_have_text("D032")
 
 
+def test_closed_simulator_response_cannot_replace_active_conversation(browser_page):
+    page = browser_page
+    select(page, "D032")
+    record = page.request.get(page.url.split('/app')[0] + "/api/cockpit/threads/D032").json()
+    record["snapshot"]["thread_id"] = "SYNTHETIC_CLOSED_RUN"
+    page.route("**/api/cockpit/simulate", lambda route: route.fulfill(status=200, json=record))
+    page.evaluate("window.delayRules = [{part:'/simulate',ms:900}]")
+    page.get_by_role("button", name="New Thread", exact=True).click()
+    page.get_by_role("button", name="Run Revora Agent", exact=True).click()
+    page.wait_for_function("window.delayed")
+    page.get_by_role("button", name="Close simulator", exact=True).click()
+    page.wait_for_timeout(1100)
+    expect(page.locator("section[aria-label='Ticket overview'] .badge.mono").first).to_have_text("D032")
+
+
 def test_note_draft_isolation(browser_page):
     page = browser_page
     select(page, "D029")

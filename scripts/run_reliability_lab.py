@@ -315,7 +315,11 @@ async def run_lab() -> dict[str, Any]:
 
 
 if __name__ == "__main__":
-    out_path = ROOT / "docs/verification/reliability_lab_results.json"
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path, default=ROOT / "docs/verification/reliability_lab_results.json")
+    out_path = parser.parse_args().out
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     res = asyncio.run(run_lab())
     out_path.write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(json.dumps({k: v for k, v in res.items() if k != "scenarios"}, indent=2))

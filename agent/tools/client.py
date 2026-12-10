@@ -12,6 +12,8 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import random
+import logging
+import sqlite3
 from typing import Any, Callable, Optional
 
 import httpx
@@ -68,12 +70,15 @@ class MockToolsClient:
         *,
         sleep_fn: Callable[[float], Any] = asyncio.sleep,
         rng: Optional[random.Random] = None,
+        operation_store: Any = None,
     ) -> None:
         self._http = http_client
         self._base_url = settings.mock_tools_url.rstrip("/")
         self._settings = settings
         self._sleep = sleep_fn
         self._rng = rng or random.Random()
+        self._operation_store = operation_store
+        self._pending_commits: dict[str, dict[str, Any]] = {}
 
     def _compute_backoff(self, attempt: int, budget_s: float) -> float:
         base = min(
@@ -245,6 +250,20 @@ class MockToolsClient:
             )
 
         data = self._safe_json(resp)
+        if resp.status_code == 200:
+            try:
+                if isinstance(data, dict) and isinstance(data.get("matches"), list):
+                    for item in data["matches"]:
+                        CustomerRecord.model_validate(item)
+                else:
+                    CustomerRecord.model_validate(data)
+            except (ValueError, TypeError):
+                ctx.record("tool_response_invalid", stage="identity_lookup", outcome="unavailable")
+                return LookupResult(outcome=ActionOutcome.TEMPORARILY_UNAVAILABLE,
+                                    reason="invalid_tool_response", attempts=attempts)
+        elif resp.status_code >= 500:
+            return LookupResult(outcome=ActionOutcome.TEMPORARILY_UNAVAILABLE,
+                                reason="tool_server_error", attempts=attempts)
         if resp.status_code == 200 and isinstance(data, dict):
             if "matches" in data and isinstance(data["matches"], list):
                 matches = [CustomerRecord.model_validate(m) for m in data["matches"]]
@@ -321,6 +340,14 @@ class MockToolsClient:
 
         data = self._safe_json(resp)
         if resp.status_code == 200:
+            try:
+                records = [SlotAvailabilityRecord.model_validate(x) for x in (data if isinstance(data, list) else [data])]
+                if any(s.date != date_str or (window and s.window != window) or not s.slot_id or s.remaining < 0 for s in records):
+                    raise ValueError("Slot response does not match requested date/window")
+            except (ValueError, TypeError):
+                ctx.record("tool_response_invalid", stage="slot_check", outcome="unavailable")
+                return SlotCheckResult(outcome=ActionOutcome.TEMPORARILY_UNAVAILABLE,
+                                       reason="invalid_tool_response", attempts=attempts)
             if window and isinstance(data, dict):
                 slot = SlotAvailabilityRecord.model_validate(data)
                 ctx.record(
@@ -359,7 +386,7 @@ class MockToolsClient:
 
         err_reason = data.get("reason", f"http_{resp.status_code}") if isinstance(data, dict) else f"http_{resp.status_code}"
         return SlotCheckResult(
-            outcome=ActionOutcome.DEFINITIVELY_REJECTED,
+            outcome=ActionOutcome.TEMPORARILY_UNAVAILABLE,
             reason=err_reason,
             attempts=attempts,
         )
@@ -387,6 +414,23 @@ class MockToolsClient:
             "summary": summary,
             "escalate": escalate,
         }
+        proposed_payload = immutable_payload.copy()
+        try:
+            if self._operation_store is not None:
+                immutable_payload = await self._operation_store.claim_commit(idempotency_key, immutable_payload)
+            else:
+                immutable_payload = self._pending_commits.setdefault(idempotency_key, immutable_payload)
+        except (OSError, sqlite3.Error):
+            ctx.record("commit_journal_unavailable", stage="ticket_commit", outcome="unknown")
+            return CreateTicketResult(outcome=ActionOutcome.COMMIT_OUTCOME_UNKNOWN, reason="commit_journal_unavailable")
+        if immutable_payload != proposed_payload:
+            # Replaying an old reservation after a new cancellation could create
+            # that reservation for the first time. Without a query-only recovery
+            # tool, changed requests require human reconciliation, not a POST.
+            ctx.record("pending_commit_conflict", stage="ticket_commit", outcome="unknown",
+                       metadata={"reason": "changed_request_while_commit_unresolved"})
+            return CreateTicketResult(outcome=ActionOutcome.COMMIT_OUTCOME_UNKNOWN,
+                                      reason="changed_request_while_commit_unresolved")
         headers = {"Idempotency-Key": idempotency_key}
 
         resp, attempts, reasons, saw_uncertain = await self._request_with_retry(
@@ -420,8 +464,18 @@ class MockToolsClient:
             )
 
         data = self._safe_json(resp)
-        if resp.status_code == 200 and isinstance(data, dict) and data.get("ticket_id"):
-            ack = TicketCreationAck.model_validate(data)
+        if resp.status_code == 200:
+            try:
+                ack = TicketCreationAck.model_validate(data)
+                if not ack.ticket_id or ack.status not in ("open", "booked") or (bool(ack.slot_id) != (ack.status == "booked")):
+                    raise ValueError("Inconsistent ticket acknowledgement")
+                if not ack.idempotent_replay and ack.slot_id != immutable_payload["slot_id"]:
+                    raise ValueError("Acknowledgement does not match committed payload")
+            except (ValueError, TypeError):
+                ctx.record("tool_response_invalid", stage="ticket_commit", outcome="unknown")
+                return CreateTicketResult(outcome=ActionOutcome.COMMIT_OUTCOME_UNKNOWN,
+                                          reason="invalid_commit_acknowledgement", attempts=attempts)
+            await self._finish_commit(idempotency_key)
             ctx.record(
                 "ticket_creation_acknowledged",
                 stage="ticket_commit",
@@ -442,6 +496,7 @@ class MockToolsClient:
             )
 
         if resp.status_code == 409:
+            await self._finish_commit(idempotency_key)
             ctx.record(
                 "ticket_creation_rejected",
                 stage="ticket_commit",
@@ -454,6 +509,10 @@ class MockToolsClient:
                 attempts=attempts,
             )
 
+        if resp.status_code >= 500 or saw_uncertain:
+            return CreateTicketResult(outcome=ActionOutcome.COMMIT_OUTCOME_UNKNOWN,
+                                      reason=f"http_{resp.status_code}", attempts=attempts)
+        await self._finish_commit(idempotency_key)
         err = data.get("error", f"http_{resp.status_code}") if isinstance(data, dict) else f"http_{resp.status_code}"
         ctx.record(
             "ticket_creation_rejected",
@@ -466,3 +525,12 @@ class MockToolsClient:
             reason=str(err),
             attempts=attempts,
         )
+
+    async def _finish_commit(self, operation_key: str) -> None:
+        self._pending_commits.pop(operation_key, None)
+        if self._operation_store is not None:
+            try:
+                await self._operation_store.finish_commit(operation_key)
+            except (OSError, sqlite3.Error) as exc:
+                # An acknowledged tool result remains authoritative even if journal cleanup fails.
+                logging.getLogger(__name__).error("commit_journal_cleanup_failed error_type=%s", type(exc).__name__)

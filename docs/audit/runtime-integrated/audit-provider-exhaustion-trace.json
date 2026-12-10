@@ -1,0 +1,409 @@
+{
+  "source_kind": "live_process",
+  "sample_label": null,
+  "model_id": "gemini-3.5-flash-lite",
+  "prompt_version": "direct_v6_compact",
+  "latency_ms": 48.26,
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "audit-provider-exhaustion",
+    "dealership": "Independent synthetic audit",
+    "messages": [
+      {
+        "id": "m0",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917232425978",
+        "ts": "2027-01-15T10:00:00+05:30",
+        "type": "text",
+        "text": "My brakes failed and it is unsafe to drive"
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "audit-provider-exhaustion",
+      "customer_id": "C0001",
+      "intent": "other",
+      "vehicle": {
+        "model": "Kia Seltos",
+        "reg_number": "KA05RY5217"
+      },
+      "issue_category": "none",
+      "urgency": "high",
+      "mood": "neutral",
+      "requested_slot": null,
+      "booking": {
+        "status": "not_needed",
+        "slot_id": null,
+        "ticket_id": "T00064"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "safety_risk"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": true,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    },
+    "customer": {
+      "customer_id": "C0001",
+      "display_name": "Rahul Fernandes",
+      "identity_state": "resolved",
+      "vehicle_model": "Kia Seltos",
+      "vehicle_reg_number": "KA05RY5217"
+    },
+    "supporting_evidence": [
+      {
+        "msg_id": "m0",
+        "speaker": "customer",
+        "char_start": 3,
+        "char_end": 16,
+        "exact_quote": "brakes failed",
+        "referenced_field": "escalation",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "EVIDENCE_ESC_SAFETY_RISK",
+        "tool_ref": null
+      }
+    ],
+    "contradicting_evidence": [],
+    "recommended_action": "escalate_immediately",
+    "recommended_action_summary": "Escalate immediately to service manager \u2014 vehicle safety risk.",
+    "booking_outcome": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00064",
+      "requested_date": null,
+      "requested_window": null,
+      "commit_outcome": "confirmed",
+      "confirmed_date": null,
+      "confirmed_window": null,
+      "pending_change": false,
+      "requires_revalidation": false,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence_quotes": []
+    },
+    "human_review_reasons": [
+      "safe_mode:quota_exhausted:gemini daily/account quota exhausted (HTTP 429): {\"error\":{\"message\":\"Daily quota exceeded: requests per day\"}}"
+    ],
+    "observed_slot_mentions": [],
+    "flight_recorder_events": [
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "thread_received",
+        "elapsed_ms": 0.67,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 0.69,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 0.88,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [],
+          "model_mentions": [],
+          "name_hints_count": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 0.92,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 3.07,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0001"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 3.15,
+        "stage": "identity_reconciliation",
+        "outcome": "resolved",
+        "metadata": {
+          "customer_id": "C0001",
+          "vehicle_reg": "KA05RY5217"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_SINGLE_GARAGE"
+      },
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 5.05,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 5.08,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 14.71,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "34132135217d4fe6",
+          "correlation_id": "d9220c0c5dff",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "llm_call_failed",
+        "elapsed_ms": 30.35,
+        "stage": "semantic_extraction",
+        "outcome": "quota_exhausted",
+        "metadata": {
+          "attempt": 1,
+          "status_code": 429,
+          "retryable": false,
+          "error": "gemini daily/account quota exhausted (HTTP 429): {\"error\":{\"message\":\"Daily quota exceeded: requests per day\"}}",
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "inference_degraded",
+        "elapsed_ms": 30.41,
+        "stage": "semantic_extraction",
+        "outcome": "degraded",
+        "metadata": {
+          "error": "quota_exhausted:gemini daily/account quota exhausted (HTTP 429): {\"error\":{\"message\":\"Daily quota exceeded: requests per day\"}}",
+          "llm_calls": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "semantic_review_required",
+        "elapsed_ms": 30.61,
+        "stage": "policy",
+        "outcome": "review",
+        "metadata": {
+          "reason": "quota_exhausted:gemini daily/account quota exhausted (HTTP 429): {\"error\":{\"message\":\"Daily quota exceeded: requests per day\"}}"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "degraded_mode_active",
+        "elapsed_ms": 30.63,
+        "stage": "policy",
+        "outcome": "degraded",
+        "metadata": {
+          "inference_error": "quota_exhausted:gemini daily/account quota exhausted (HTTP 429): {\"error\":{\"message\":\"Daily quota exceeded: requests per day\"}}"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_INFERENCE_DEGRADED_SAFE_TICKET"
+      },
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 30.9,
+        "stage": "policy",
+        "outcome": "escalation_triggered",
+        "metadata": {
+          "reason": "safety_risk"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_CURRENT_SAFETY_BACKSTOP"
+      },
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 31.33,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 31.35,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "high"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_ESCALATION_HIGH"
+      },
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 37.13,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 47.58,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00064",
+          "slot_id": null,
+          "status": "open",
+          "idempotent_replay": false,
+          "attempts": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d9220c0c5dff",
+        "thread_id": "audit-provider-exhaustion",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 47.97,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "other",
+          "booking_status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00064",
+          "escalate": true,
+          "escalation_reason": "safety_risk",
+          "is_lead": false,
+          "needs_human": true,
+          "commit_outcome": "confirmed",
+          "identity_state": "resolved",
+          "safe_mode_reason": "quota_exhausted:gemini daily/account quota exhausted (HTTP 429): {\"error\":{\"message\":\"Daily quota exceeded: requests per day\"}}",
+          "usage_available": false
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": null,
+      "usage_available": false,
+      "tool_calls_recorded": 2
+    },
+    "safe_mode": {
+      "active": true,
+      "reason": "quota_exhausted:gemini daily/account quota exhausted (HTTP 429): {\"error\":{\"message\":\"Daily quota exceeded: requests per day\"}}",
+      "degraded_escalation_applied": false
+    }
+  },
+  "workflow": {
+    "handover_status": "none",
+    "assigned_to": null,
+    "handover_note": null,
+    "handover_updated_at": null,
+    "sales_status": "not_applicable",
+    "sales_note": null,
+    "sales_updated_at": null,
+    "internal_notes": []
+  },
+  "workflow_events": []
+}

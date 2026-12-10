@@ -84,7 +84,7 @@ export function HeroSection({ onOpenApp }: { onOpenApp: () => void }) {
                 Slot availability and tickets owned by deterministic rules.
               </div>
               <div className="hero-spec-item">
-                <strong>Zero-Missed Handovers</strong>
+                <strong>Urgent Handovers</strong>
                 Urgent safety &amp; legal risks rank ahead of routine sales.
               </div>
             </div>

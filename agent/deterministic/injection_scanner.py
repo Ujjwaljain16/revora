@@ -116,6 +116,7 @@ _DEGRADED_ANGRY_RE = re.compile(
     re.I,
 )
 _CAPS_RAGE_RE = re.compile(r"\b[A-Z]{4,}\s+[A-Z]{4,}\s+[A-Z]{3,}\b")
+_DIRECT_ABUSE_RE = re.compile(r"\byou\s+(?:(?:are|people|all|a|an|bunch|of|the|such)\s+){0,5}(?:idiots?|cheaters?|frauds?|useless)\b|(?:तुम|आप)\s+(?:लोग\s+)?(?:धोखेबाज|बेकार)", re.I)
 
 
 def scan_high_risk_escalation(messages: Iterable[MessageInput]) -> tuple[bool, str, Optional[str]]:
@@ -154,7 +155,7 @@ def find_escalation_evidence_spans(messages: Iterable[MessageInput], reason: str
         )
         m = pat.search(msg.text)
         if not m and reason == "angry":
-            m = _CAPS_RAGE_RE.search(msg.text)
+            m = _CAPS_RAGE_RE.search(msg.text) or _DIRECT_ABUSE_RE.search(msg.text)
         if m:
             hits.append(
                 InjectionFinding(
@@ -167,3 +168,53 @@ def find_escalation_evidence_spans(messages: Iterable[MessageInput], reason: str
                 )
             )
     return hits
+
+
+def scan_current_safety_risk(messages: Iterable[MessageInput]) -> bool:
+    """Narrow backstop for explicit current vehicle danger, even after healthy inference.
+
+    Unlike the broad outage fallback, ordinary complaints/legal vocabulary do not
+    trigger this check. Negated and clearly historical safety statements are excluded.
+    """
+    for msg in messages:
+        if msg.sender != "customer":
+            continue
+        for clause in re.split(r"[.!?;\n]", msg.text):
+            for hit in _DEGRADED_SAFETY_RE.finditer(clause):
+                prefix = clause[:hit.start()]
+                if re.search(r"\b(?:no|not|never)\s+(?:(?:any|currently)\s+)?$", prefix, re.I):
+                    continue
+                if re.search(r"\b(?:last year|years ago|used to|previously)\b", prefix, re.I):
+                    continue
+                return True
+    return False
+
+
+def scan_current_legal_threat(messages: Iterable[MessageInput]) -> bool:
+    """Backstop explicit threatened legal action; a lawyer's mere mention is insufficient."""
+    for msg in messages:
+        if msg.sender != "customer":
+            continue
+        for clause in re.split(r"[.!?;\n]", msg.text):
+            hit = _DEGRADED_LEGAL_RE.search(clause)
+            if hit is None:
+                continue
+            action = re.search(r"\b(?:will|shall|going\s+to|filing|sending|bhejunga|karunga|jaunga)\b|करूँगा|करूंगा|भेजूँगा|कर\s+रहा", clause, re.I)
+            if action is None:
+                continue
+            if re.search(r"\b(?:last year|years ago|used to|previously)\b", clause[:hit.start()], re.I):
+                continue
+            if action.start() > hit.start() and not re.search(r"bhejunga|karunga|jaunga|करूँगा|करूंगा|भेजूँगा|कर\s+रहा", action.group(), re.I):
+                continue
+            between = clause[min(hit.start(), action.start()):max(hit.end(), action.end())]
+            negated_action = re.search(r"\b(?:not|never|nahi|nahin)\s*$|नहीं\s*$", clause[:action.start()], re.I)
+            if not negated_action and not re.search(r"\b(?:not|never|nahi|nahin)\b|नहीं", between, re.I):
+                return True
+    return False
+
+
+def scan_direct_abuse(messages: Iterable[MessageInput]) -> bool:
+    customer = [m for m in messages if m.sender == "customer"]
+    if not customer:
+        return False
+    return bool(_DIRECT_ABUSE_RE.search(customer[-1].text))

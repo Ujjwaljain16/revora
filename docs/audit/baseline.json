@@ -1,0 +1,13 @@
+{
+  "base_commit": "5c4066705184641dc828341ba768fe87d90207f3",
+  "source_tree_sha256": "e682a7d43ada298a39cc158fbda0caa8cb11ac4f720aff853f93e041e0ce6d78",
+  "source_files_hashed": 118,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_hash": "direct_v6_compact:ff383b3c4c0d",
+  "semantic_schema_sha256": "65680981acfeda8546af97031f822e394eb1069c6c791183122dcc20a20bd39f",
+  "root_results_sha256": "e557fd6d5bcc21b9469506b4efd60600b338124475fa8283da2b2206edbeb8ae",
+  "tests": "189 passed, 2 warnings",
+  "public_config_without_credentials": "fails closed as expected",
+  "holdout_opened": false
+}

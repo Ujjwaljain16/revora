@@ -1,0 +1,19 @@
+{
+  "profile": "OFFLINE controlled provider + actual HTTP mock server; no Gemini requests",
+  "completed_requests": 64,
+  "retained_traces": 64,
+  "trace_provider_attempts": 65,
+  "observed_provider_attempts": 65,
+  "ledger_attempts": 65,
+  "tickets": 64,
+  "duplicate_tickets": 0,
+  "authorized_reservations": 1,
+  "unauthorized_reservations": 0,
+  "forced_post_commit_failure_recovered": true,
+  "latency_p50_ms": 315.0687999986985,
+  "latency_p95_ms": 376.95659999735653,
+  "external_provider_attempts": 0,
+  "native_linux_volume": true,
+  "host_sqlite_access_while_container_running": false,
+  "retained_after_agent_recreation": 64
+}

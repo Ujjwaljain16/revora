@@ -1,0 +1,29 @@
+{
+  "profile": "OFFLINE Docker bind-mount + concurrent HTTP polling + restart + FAILURE_RATE=0.20",
+  "external_gemini_calls": 0,
+  "requests_submitted": 66,
+  "requests_completed": 66,
+  "tickets_created": 66,
+  "duplicate_tickets": 0,
+  "trace_events_generated": 1159,
+  "snapshots_attempted": 66,
+  "snapshots_persisted": 66,
+  "snapshot_failures": 0,
+  "snapshots_retrieved_after_restart": 66,
+  "missing_snapshots": 0,
+  "duplicate_snapshots": 0,
+  "receipts_persisted": 66,
+  "receipts_retrieved_after_restart": 66,
+  "missing_receipts": 0,
+  "provider_attempts_ledger_count": 68,
+  "provider_attempts_trace_count": 68,
+  "ledger_reconciled": true,
+  "attempt_purposes": {
+    "primary": 65,
+    "retry": 1,
+    "verification": 2
+  },
+  "safe_mode_after_quota_breaker": true,
+  "post_commit_failure_recovered": true,
+  "http_inbox_poll_errors": 0
+}

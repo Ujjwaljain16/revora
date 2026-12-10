@@ -74,7 +74,7 @@ _REJECTION_RE = re.compile(
     re.I,
 )
 _CANCEL_BOOKING_RE = re.compile(
-    r"\b(?:cancel\s+(?:the\s+)?(?:booking|appointment|slot|kar do|karna)|rehne do|mat book|no longer need)\b|"
+    r"\b(?:cancel\s+(?:(?:the|that|this|my|our)\s+)?(?:booking|appointment|slot|it|kar do|karna)|rehne do|mat book|no longer need)\b|"
     r"कैंसिल|रद्द",
     re.I,
 )

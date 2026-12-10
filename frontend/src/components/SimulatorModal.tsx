@@ -1,5 +1,5 @@
 import { Play, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cockpitClient } from "../api/cockpitClient";
 import type { CockpitThreadRecord } from "../types/cockpit";
 
@@ -58,6 +58,14 @@ export function SimulatorModal({ open, onClose, onSimulated }: Props) {
   const [text, setText] = useState<string>(PRESETS[0].text);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const generation = useRef(0);
+  const pending = useRef(false);
+  useEffect(() => {
+    ++generation.current;
+    pending.current = false;
+    setSubmitting(false);
+    return () => { ++generation.current; pending.current = false; };
+  }, [open]);
 
   if (!open) return null;
 
@@ -65,6 +73,9 @@ export function SimulatorModal({ open, onClose, onSimulated }: Props) {
     const found = PRESETS.find((p) => p.id === presetId);
     if (!found) return;
     setSelectedPreset(found.id);
+    ++generation.current;
+    pending.current = false;
+    setSubmitting(false);
     setPhone(found.phone);
     setChannel(found.channel);
     setMsgType(found.type);
@@ -77,7 +88,9 @@ export function SimulatorModal({ open, onClose, onSimulated }: Props) {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!text.trim()) return;
+    if (!text.trim() || pending.current) return;
+    pending.current = true;
+    const requestGeneration = ++generation.current;
     setSubmitting(true);
     setError(null);
     try {
@@ -87,12 +100,13 @@ export function SimulatorModal({ open, onClose, onSimulated }: Props) {
         now: nowIso,
         messages: [{ sender: "customer", channel, type: msgType, phone, text: text.trim() }],
       });
-      setThreadId(rec.snapshot.thread_id);
+      if (requestGeneration !== generation.current) return;
+      // Keep the user-supplied ID: returned IDs already include server workspace scope.
       onSimulated(rec);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Live simulation failed.");
+      if (requestGeneration === generation.current) setError(err instanceof Error ? err.message : "Live simulation failed.");
     } finally {
-      setSubmitting(false);
+      if (requestGeneration === generation.current) { pending.current = false; setSubmitting(false); }
     }
   }
 
@@ -110,6 +124,7 @@ export function SimulatorModal({ open, onClose, onSimulated }: Props) {
             <div style={{ fontSize: 12, color: "var(--ink-secondary)" }}>
               Simulated Workshop Calendar: Jan 12–25, 2027 · Executes real backend &amp; mock-tools
             </div>
+            <p style={{ fontSize: 12 }}>Use mock details only. Live runs share workshop capacity. Closing this view does not cancel workshop actions.</p>
           </div>
           <button type="button" className="btn btn-sm" onClick={onClose} aria-label="Close simulator">
             <X size={14} />
@@ -166,7 +181,7 @@ export function SimulatorModal({ open, onClose, onSimulated }: Props) {
           </div>
 
           <label style={{ fontSize: 12 }}>
-            Customer Message (English, Hinglish, or Hindi Devanagari · max 2000 chars)
+            Customer Message (English, Hinglish, or Hindi Devanagari · max 800 chars)
             <textarea
               value={text}
               maxLength={800}

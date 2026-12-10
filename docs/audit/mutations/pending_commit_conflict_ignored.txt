@@ -1,0 +1,38 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+________ test_unknown_commit_payload_survives_changed_process_request _________
+
+    @pytest.mark.asyncio
+    async def test_unknown_commit_payload_survives_changed_process_request():
+        bodies = []
+        def handler(request):
+            bodies.append(json.loads(request.content))
+            if len(bodies) == 1:
+                return httpx.Response(503, json={"reason": "failed_after_commit"})
+            return httpx.Response(200, json={"ticket_id": "synthetic-ticket", "slot_id": "old-slot", "status": "booked", "idempotent_replay": True})
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as http:
+            tools = MockToolsClient(http, Settings(tool_max_retries=0))
+            results = []
+            for slot in ["old-slot", "new-slot"]:
+                results.append(await tools.create_ticket(RequestContext(thread_id="synthetic", dealership="audit"),
+                    customer_id=None, intent="service_booking", slot_id=slot, summary=slot,
+                    escalate=False, idempotency_key="same-logical-operation"))
+>       assert len(bodies) == 1, "Changed requests must not POST after an unresolved commit"
+E       AssertionError: Changed requests must not POST after an unresolved commit
+E       assert 2 == 1
+E        +  where 2 = len([{'customer_id': None, 'escalate': False, 'intent': 'service_booking', 'slot_id': 'old-slot', ...}, {'customer_id': None, 'escalate': False, 'intent': 'service_booking', 'slot_id': 'old-slot', ...}])
+
+tests\test_independent_audit.py:61: AssertionError
+============================== warnings summary ===============================
+D:\Projects\Hack\Revora\data\audit-tools\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Projects\Hack\Revora\data\audit-tools\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+D:\Projects\Hack\Revora\data\audit-tools\.venv\Lib\site-packages\starlette\testclient.py:53
+  D:\Projects\Hack\Revora\data\audit-tools\.venv\Lib\site-packages\starlette\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_independent_audit.py::test_unknown_commit_payload_survives_changed_process_request
+1 failed, 2 warnings in 1.46s

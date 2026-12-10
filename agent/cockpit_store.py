@@ -3,9 +3,11 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import sqlite3
 import uuid
 import threading
+import time
 from contextlib import contextmanager
 from functools import wraps
 from datetime import datetime, timezone
@@ -15,6 +17,9 @@ from typing import Any, Literal, Optional
 from pydantic import BaseModel, Field
 
 from agent.cockpit import CockpitThreadSnapshot
+from agent.flight_recorder import classify_storage_error, format_persistence_diagnostic
+
+logger = logging.getLogger("revora.cockpit_store")
 
 
 def async_store_operation(fn):
@@ -25,6 +30,10 @@ def async_store_operation(fn):
 
 SHARED_SAMPLE_SESSION = "__shared_sample__"
 LIVE_PROCESS_SESSION = "__live_process__"
+
+
+class SessionResetConflict(Exception):
+    """A completed operation belongs to an obsolete visitor reset generation."""
 
 HandoverStatus = Literal["none", "assigned_manager", "acknowledged"]
 SalesFollowUpStatus = Literal["new", "handed_to_sales", "follow_up_scheduled", "closed_won", "not_applicable"]
@@ -203,25 +212,47 @@ class CockpitStore:
         self._db_path = Path(db_path)
         self._seed_path = seed_path or (Path(__file__).resolve().parent / "sample_cockpit_seeds.json")
         self._lock = threading.RLock()
+        self._journal_configured = False
+        self._schema_ready = False
 
     def _connect(self) -> sqlite3.Connection:
         self._db_path.parent.mkdir(parents=True, exist_ok=True)
         conn = sqlite3.connect(str(self._db_path), timeout=10.0, check_same_thread=False)
-        conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA journal_mode=WAL;")
-        conn.execute("PRAGMA busy_timeout=5000;")
-        return conn
+        try:
+            conn.row_factory = sqlite3.Row
+            conn.execute("PRAGMA busy_timeout=5000;")
+            if not self._journal_configured:
+                try:
+                    conn.execute("PRAGMA journal_mode=WAL;")
+                except sqlite3.OperationalError:
+                    # Fallback only if busy_timeout succeeded and the filesystem refuses WAL shm;
+                    # if DELETE also fails, re-raise after closing connection.
+                    conn.execute("PRAGMA journal_mode=DELETE;")
+                self._journal_configured = True
+            return conn
+        except Exception:
+            conn.close()
+            raise
 
     @contextmanager
-    def _connection(self):
+    def _connection(self, *, prune_visitors: bool = False):
         conn = self._connect()
         try:
             with conn:
                 yield conn
+                if prune_visitors:
+                    self._prune_visitors(conn)
         finally:
             conn.close()
 
+    @staticmethod
+    def _is_transient_lock_error(exc: sqlite3.OperationalError) -> bool:
+        msg = str(exc).lower()
+        return "locked" in msg or "busy" in msg
+
     def _ensure_schema(self, conn: sqlite3.Connection) -> None:
+        if self._schema_ready:
+            return
         # Migrate legacy M5 schema without session_id cleanly if present
         cols = {
             r["name"] for r in conn.execute("PRAGMA table_info(cockpit_records)").fetchall()
@@ -236,6 +267,13 @@ class CockpitStore:
 
         conn.executescript(
             """
+            CREATE TABLE IF NOT EXISTS visitor_generations (
+                session_id TEXT PRIMARY KEY, generation INTEGER NOT NULL DEFAULT 0,
+                updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            );
+            CREATE TABLE IF NOT EXISTS pending_tool_commits (
+                operation_key TEXT PRIMARY KEY, payload_json TEXT NOT NULL
+            );
             CREATE TABLE IF NOT EXISTS cockpit_records (
                 session_id TEXT NOT NULL,
                 thread_id TEXT NOT NULL,
@@ -276,17 +314,27 @@ class CockpitStore:
             """
         )
 
-        # Clean up legacy backup tables if migration ran cleanly
-        legacy_exists = conn.execute(
-            "SELECT name FROM sqlite_master WHERE type='table' AND name='cockpit_records_legacy'"
-        ).fetchone()
-        if legacy_exists:
-            conn.executescript(
-                """
-                DROP TABLE IF EXISTS cockpit_records_legacy;
-                DROP TABLE IF EXISTS cockpit_workflow_events_legacy;
-                """
-            )
+        # Remove legacy backups only after the new schema exists.
+        if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='cockpit_records_legacy'").fetchone():
+            conn.executescript("DROP TABLE cockpit_records_legacy; DROP TABLE cockpit_workflow_events_legacy;")
+        self._schema_ready = True
+
+    @staticmethod
+    def _prune_visitors(conn):
+        """Bound public demo retention; never expire live advisor records or pending commits."""
+        scopes = (SHARED_SAMPLE_SESSION, LIVE_PROCESS_SESSION)
+        conn.execute("DELETE FROM cockpit_records WHERE session_id NOT IN (?,?) AND julianday(updated_at)<julianday('now','-7 days')", scopes)
+        conn.execute("""DELETE FROM cockpit_records WHERE rowid IN (
+            SELECT rowid FROM cockpit_records WHERE session_id NOT IN (?,?)
+            ORDER BY updated_at DESC, rowid DESC LIMIT -1 OFFSET 1000)""", scopes)
+        conn.execute("""DELETE FROM cockpit_workflow_events WHERE session_id NOT IN (?,?) AND
+            NOT EXISTS (SELECT 1 FROM cockpit_records r WHERE r.session_id=cockpit_workflow_events.session_id
+                        AND r.thread_id=cockpit_workflow_events.thread_id)""", scopes)
+        conn.execute("""DELETE FROM cockpit_workflow_events WHERE id IN (
+            SELECT id FROM cockpit_workflow_events WHERE session_id NOT IN (?,?)
+            ORDER BY id DESC LIMIT -1 OFFSET 5000)""", scopes)
+        conn.execute("DELETE FROM visitor_generations WHERE julianday(updated_at)<julianday('now','-7 days')")
+        conn.execute("DELETE FROM visitor_generations WHERE rowid IN (SELECT rowid FROM visitor_generations ORDER BY updated_at DESC, rowid DESC LIMIT -1 OFFSET 5000)")
 
     def _seed_locked(self, conn: sqlite3.Connection) -> int:
         if not self._seed_path.exists():
@@ -340,13 +388,48 @@ class CockpitStore:
                 conn.commit()
 
     @async_store_operation
+    def claim_commit(self, operation_key: str, payload: dict) -> dict:
+        """Durably retain the first payload until a definitive result is known."""
+        with self._lock, self._connection() as conn:
+            self._ensure_schema(conn)
+            conn.execute("BEGIN IMMEDIATE")
+            conn.execute("INSERT OR IGNORE INTO pending_tool_commits VALUES (?, ?)",
+                         (operation_key, json.dumps(payload, sort_keys=True)))
+            row = conn.execute("SELECT payload_json FROM pending_tool_commits WHERE operation_key=?",
+                               (operation_key,)).fetchone()
+            return json.loads(row[0])
+
+    @async_store_operation
+    def finish_commit(self, operation_key: str) -> None:
+        with self._lock, self._connection() as conn:
+            self._ensure_schema(conn)
+            conn.execute("DELETE FROM pending_tool_commits WHERE operation_key=?", (operation_key,))
+
+    @async_store_operation
+    def session_generation(self, session_id: str) -> int:
+        with self._lock, self._connection() as conn:
+            self._ensure_schema(conn)
+            row = conn.execute("SELECT generation FROM visitor_generations WHERE session_id=?", (session_id,)).fetchone()
+            return row[0] if row else 0
+
+    @staticmethod
+    def _check_generation(conn, session_id: str, expected_generation: Optional[int]) -> None:
+        if expected_generation is not None:
+            row = conn.execute("SELECT generation FROM visitor_generations WHERE session_id=?", (session_id,)).fetchone()
+            if (row[0] if row else 0) != expected_generation:
+                raise SessionResetConflict()
+
+    @async_store_operation
     def reset_session_demo(self, session_id: str) -> int:
         """Reset ONLY the caller visitor's session mutations; never touches shared samples or other visitors."""
         if session_id in (SHARED_SAMPLE_SESSION, LIVE_PROCESS_SESSION):
             raise ValueError("Cannot reset protected system scope.")
         with self._lock:
-            with self._connection() as conn:
+            with self._connection(prune_visitors=True) as conn:
                 self._ensure_schema(conn)
+                conn.execute("BEGIN IMMEDIATE")
+                conn.execute("""INSERT INTO visitor_generations (session_id,generation) VALUES (?,1)
+                    ON CONFLICT(session_id) DO UPDATE SET generation=generation+1, updated_at=CURRENT_TIMESTAMP""", (session_id,))
                 conn.execute("DELETE FROM cockpit_workflow_events WHERE session_id = ?", (session_id,))
                 conn.execute("DELETE FROM cockpit_records WHERE session_id = ?", (session_id,))
                 cnt = conn.execute(
@@ -378,69 +461,83 @@ class CockpitStore:
         model_id: Optional[str] = None,
         prompt_version: Optional[str] = None,
         latency_ms: Optional[float] = None,
+        expected_generation: Optional[int] = None,
+        serialized_snapshot: Optional[str] = None,
     ) -> None:
         latest_ts = snapshot.messages[-1].ts if snapshot.messages else _utc_now()
         now = _utc_now()
         sales_default: SalesFollowUpStatus = "new" if snapshot.official_ticket.sales_lead.is_lead else "not_applicable"
-        with self._lock:
-            with self._connection() as conn:
-                self._ensure_schema(conn)
-                existing = conn.execute(
-                    "SELECT sales_status FROM cockpit_records WHERE session_id = ? AND thread_id = ?",
-                    (session_id, snapshot.thread_id),
-                ).fetchone()
-                if existing:
-                    sales_status = existing["sales_status"]
-                    if snapshot.official_ticket.sales_lead.is_lead and sales_status == "not_applicable":
-                        sales_status = "new"
-                    conn.execute(
-                        """
-                        UPDATE cockpit_records
-                        SET dealership=?, source_kind=?, sample_label=?, model_id=?, prompt_version=?,
-                            latency_ms=?, latest_msg_ts=?, snapshot_json=?, sales_status=?, updated_at=?
-                        WHERE session_id=? AND thread_id=?
-                        """,
-                        (
-                            snapshot.dealership,
-                            source_kind,
-                            sample_label,
-                            model_id,
-                            prompt_version,
-                            latency_ms,
-                            latest_ts,
-                            snapshot.model_dump_json(),
-                            sales_status,
-                            now,
-                            session_id,
-                            snapshot.thread_id,
-                        ),
-                    )
-                else:
-                    conn.execute(
-                        """
-                        INSERT INTO cockpit_records (
-                            session_id, thread_id, dealership, source_kind, sample_label, model_id, prompt_version,
-                            latency_ms, latest_msg_ts, snapshot_json,
-                            handover_status, sales_status, internal_notes_json, created_at, updated_at
-                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'none', ?, '[]', ?, ?)
-                        """,
-                        (
-                            session_id,
-                            snapshot.thread_id,
-                            snapshot.dealership,
-                            source_kind,
-                            sample_label,
-                            model_id,
-                            prompt_version,
-                            latency_ms,
-                            latest_ts,
-                            snapshot.model_dump_json(),
-                            sales_default,
-                            now,
-                            now,
-                        ),
-                    )
-                conn.commit()
+        payload_json = serialized_snapshot if serialized_snapshot is not None else snapshot.model_dump_json()
+        prune = session_id not in (SHARED_SAMPLE_SESSION, LIVE_PROCESS_SESSION)
+        for attempt in range(3):
+            try:
+                with self._lock:
+                    with self._connection(prune_visitors=prune) as conn:
+                        self._ensure_schema(conn)
+                        conn.execute("BEGIN IMMEDIATE")
+                        self._check_generation(conn, session_id, expected_generation)
+                        existing = conn.execute(
+                            "SELECT sales_status FROM cockpit_records WHERE session_id = ? AND thread_id = ?",
+                            (session_id, snapshot.thread_id),
+                        ).fetchone()
+                        if existing:
+                            sales_status = existing["sales_status"]
+                            if snapshot.official_ticket.sales_lead.is_lead and sales_status == "not_applicable":
+                                sales_status = "new"
+                            conn.execute(
+                                """
+                                UPDATE cockpit_records
+                                SET dealership=?, source_kind=?, sample_label=?, model_id=?, prompt_version=?,
+                                    latency_ms=?, latest_msg_ts=?, snapshot_json=?, sales_status=?, updated_at=?
+                                WHERE session_id=? AND thread_id=?
+                                """,
+                                (
+                                    snapshot.dealership,
+                                    source_kind,
+                                    sample_label,
+                                    model_id,
+                                    prompt_version,
+                                    latency_ms,
+                                    latest_ts,
+                                    payload_json,
+                                    sales_status,
+                                    now,
+                                    session_id,
+                                    snapshot.thread_id,
+                                ),
+                            )
+                        else:
+                            conn.execute(
+                                """
+                                INSERT INTO cockpit_records (
+                                    session_id, thread_id, dealership, source_kind, sample_label, model_id, prompt_version,
+                                    latency_ms, latest_msg_ts, snapshot_json,
+                                    handover_status, sales_status, internal_notes_json, created_at, updated_at
+                                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'none', ?, '[]', ?, ?)
+                                """,
+                                (
+                                    session_id,
+                                    snapshot.thread_id,
+                                    snapshot.dealership,
+                                    source_kind,
+                                    sample_label,
+                                    model_id,
+                                    prompt_version,
+                                    latency_ms,
+                                    latest_ts,
+                                    payload_json,
+                                    sales_default,
+                                    now,
+                                    now,
+                                ),
+                            )
+                        conn.commit()
+                return
+            except sqlite3.OperationalError as exc:
+                if attempt < 2 and self._is_transient_lock_error(exc):
+                    time.sleep(0.02 * (attempt + 1))
+                    continue
+                raise
 
     def _ensure_visitor_copy_locked(self, conn: sqlite3.Connection, session_id: str, thread_id: str) -> bool:
         """Copy-on-write clone a shared sample into visitor's session before mutating workflow state."""
@@ -513,17 +610,29 @@ class CockpitStore:
         query: str = "",
     ) -> CockpitInboxResponse:
         q_low = query.strip().lower()
-        with self._lock:
-            with self._connection() as conn:
-                self._ensure_schema(conn)
-                shared_rows = conn.execute(
-                    "SELECT * FROM cockpit_records WHERE session_id = ?", (SHARED_SAMPLE_SESSION,)
-                ).fetchall()
-                if session_id == LIVE_PROCESS_SESSION:
-                    shared_rows = []
-                visitor_rows = conn.execute(
-                    "SELECT * FROM cockpit_records WHERE session_id = ?", (session_id,)
-                ).fetchall()
+        try:
+            with self._lock:
+                with self._connection(prune_visitors=(session_id != LIVE_PROCESS_SESSION)) as conn:
+                    self._ensure_schema(conn)
+                    shared_rows = conn.execute(
+                        "SELECT * FROM cockpit_records WHERE session_id = ?", (SHARED_SAMPLE_SESSION,)
+                    ).fetchall()
+                    if session_id == LIVE_PROCESS_SESSION:
+                        shared_rows = []
+                    visitor_rows = conn.execute(
+                        "SELECT * FROM cockpit_records WHERE session_id = ?", (session_id,)
+                    ).fetchall()
+        except Exception as exc:
+            logger.error(
+                format_persistence_diagnostic(
+                    event="cockpit_retrieval_failed",
+                    correlation_id="inbox_query",
+                    thread_id="*",
+                    stage="inbox_retrieval",
+                    error_category=classify_storage_error(exc),
+                )
+            )
+            raise
 
         merged: dict[str, sqlite3.Row] = {r["thread_id"]: r for r in shared_rows}
         for r in visitor_rows:
@@ -579,28 +688,39 @@ class CockpitStore:
         return CockpitInboxResponse(counts=counts, items=filtered)
 
     def _get_thread(self, thread_id: str, *, session_id: str) -> Optional[CockpitThreadRecord]:
-        with self._lock:
-            with self._connection() as conn:
-                self._ensure_schema(conn)
-                row = conn.execute(
-                    "SELECT * FROM cockpit_records WHERE session_id = ? AND thread_id = ?",
-                    (session_id, thread_id),
-                ).fetchone()
-                event_sid = session_id
-                if not row:
+        try:
+            with self._lock:
+                with self._connection(prune_visitors=(session_id != LIVE_PROCESS_SESSION)) as conn:
+                    self._ensure_schema(conn)
                     row = conn.execute(
                         "SELECT * FROM cockpit_records WHERE session_id = ? AND thread_id = ?",
-                        (SHARED_SAMPLE_SESSION, thread_id),
+                        (session_id, thread_id),
                     ).fetchone()
-                    event_sid = SHARED_SAMPLE_SESSION
-                if not row:
-                    return None
-                ev_rows = conn.execute(
-                    "SELECT * FROM cockpit_workflow_events WHERE session_id = ? AND thread_id = ? ORDER BY id DESC",
-                    (event_sid, thread_id),
-                ).fetchall()
-
-        snap = CockpitThreadSnapshot.model_validate_json(row["snapshot_json"])
+                    event_sid = session_id
+                    if not row:
+                        row = conn.execute(
+                            "SELECT * FROM cockpit_records WHERE session_id = ? AND thread_id = ?",
+                            (SHARED_SAMPLE_SESSION, thread_id),
+                        ).fetchone()
+                        event_sid = SHARED_SAMPLE_SESSION
+                    if not row:
+                        return None
+                    ev_rows = conn.execute(
+                        "SELECT * FROM cockpit_workflow_events WHERE session_id = ? AND thread_id = ? ORDER BY id DESC",
+                        (event_sid, thread_id),
+                    ).fetchall()
+            snap = CockpitThreadSnapshot.model_validate_json(row["snapshot_json"])
+        except Exception as exc:
+            logger.error(
+                format_persistence_diagnostic(
+                    event="cockpit_retrieval_failed",
+                    correlation_id="thread_lookup",
+                    thread_id=thread_id,
+                    stage="thread_retrieval",
+                    error_category=classify_storage_error(exc),
+                )
+            )
+            raise
         if snap.booking_outcome.slot_id:
             snap.booking_outcome.requires_revalidation = True
         wf = self._row_to_workflow(row)
@@ -636,11 +756,14 @@ class CockpitStore:
         status: HandoverStatus,
         assigned_to: Optional[str],
         note: Optional[str],
+        expected_generation: Optional[int] = None,
     ) -> Optional[CockpitThreadRecord]:
         now = _utc_now()
         with self._lock:
-            with self._connection() as conn:
+            with self._connection(prune_visitors=session_id not in (SHARED_SAMPLE_SESSION, LIVE_PROCESS_SESSION)) as conn:
                 self._ensure_schema(conn)
+                conn.execute("BEGIN IMMEDIATE")
+                self._check_generation(conn, session_id, expected_generation)
                 if not self._ensure_visitor_copy_locked(conn, session_id, thread_id):
                     return None
                 conn.execute(
@@ -675,11 +798,14 @@ class CockpitStore:
         session_id: str,
         status: SalesFollowUpStatus,
         note: Optional[str],
+        expected_generation: Optional[int] = None,
     ) -> Optional[CockpitThreadRecord]:
         now = _utc_now()
         with self._lock:
-            with self._connection() as conn:
+            with self._connection(prune_visitors=session_id not in (SHARED_SAMPLE_SESSION, LIVE_PROCESS_SESSION)) as conn:
                 self._ensure_schema(conn)
+                conn.execute("BEGIN IMMEDIATE")
+                self._check_generation(conn, session_id, expected_generation)
                 if not self._ensure_visitor_copy_locked(conn, session_id, thread_id):
                     return None
                 conn.execute(
@@ -714,6 +840,7 @@ class CockpitStore:
         session_id: str,
         text: str,
         author: str = "Service Advisor",
+        expected_generation: Optional[int] = None,
     ) -> Optional[CockpitThreadRecord]:
         clean = text.strip()
         if not clean:
@@ -721,8 +848,10 @@ class CockpitStore:
         now = _utc_now()
         note = InternalAdvisorNote(id=uuid.uuid4().hex[:10], author=author, text=clean, created_at=now)
         with self._lock:
-            with self._connection() as conn:
+            with self._connection(prune_visitors=session_id not in (SHARED_SAMPLE_SESSION, LIVE_PROCESS_SESSION)) as conn:
                 self._ensure_schema(conn)
+                conn.execute("BEGIN IMMEDIATE")
+                self._check_generation(conn, session_id, expected_generation)
                 if not self._ensure_visitor_copy_locked(conn, session_id, thread_id):
                     return None
                 row = conn.execute(
@@ -731,6 +860,8 @@ class CockpitStore:
                 ).fetchone()
                 notes = json.loads((row["internal_notes_json"] if row else None) or "[]")
                 notes.append(note.model_dump())
+                if session_id not in (SHARED_SAMPLE_SESSION, LIVE_PROCESS_SESSION):
+                    notes = notes[-100:]
                 conn.execute(
                     "UPDATE cockpit_records SET internal_notes_json=?, updated_at=? WHERE session_id=? AND thread_id=?",
                     (json.dumps(notes), now, session_id, thread_id),

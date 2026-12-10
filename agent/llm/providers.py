@@ -13,7 +13,7 @@ import httpx
 from agent.config import Settings
 from agent.context import RequestContext
 from agent.llm.capabilities import credential_fingerprint, get_model_capabilities
-from agent.llm.budget import provider_post, ATTEMPT_COUNTER, PUBLIC_BUDGET
+from agent.llm.budget import provider_post, finalize_attempt_record, ATTEMPT_COUNTER, PUBLIC_BUDGET
 from agent.llm.rate_limiter import AsyncRateLimiter, DailyQuotaCircuitBreaker
 from agent.llm.types import (
     LLMCallResult,
@@ -245,8 +245,17 @@ class GeminiProvider:
         headers = {"Content-Type": "application/json", "x-goog-api-key": self._api_key}
         attempts_made = 1
         t0 = time.perf_counter()
+        counter_ctx = ATTEMPT_COUNTER.get()
         try:
-            resp = await provider_post(self._http, url, json=body, headers=headers, timeout=httpx.Timeout(timeout_s))
+            resp = await provider_post(
+                self._http,
+                url,
+                json=body,
+                headers=headers,
+                timeout=httpx.Timeout(timeout_s),
+                attempt_provider=self.provider_name,
+                attempt_model=self.model_name,
+            )
         except httpx.TimeoutException as exc:
             raise LLMProviderError(
                 LLMErrorCategory.TIMEOUT,
@@ -260,40 +269,63 @@ class GeminiProvider:
                 retryable=True,
             ) from exc
 
+        active_aid = counter_ctx.get("last_attempt_id") if isinstance(counter_ctx, dict) else None
         if resp.status_code != 200:
             # Graceful fallback if model rejects thinkingConfig (some return generic 400 INVALID_ARGUMENT)
             if resp.status_code == 400 and "thinkingConfig" in gen_cfg and "api key" not in resp.text.lower():
+                await finalize_attempt_record(active_aid, outcome="failed", http_status=resp.status_code, error_category="compatibility_rejected")
                 gen_cfg.pop("thinkingConfig", None)
                 self._disable_thinking_cfg = True
                 attempts_made += 1
                 try:
-                    resp = await provider_post(self._http, url, json=body, headers=headers, timeout=httpx.Timeout(timeout_s))
+                    resp = await provider_post(
+                        self._http,
+                        url,
+                        json=body,
+                        headers=headers,
+                        timeout=httpx.Timeout(timeout_s),
+                        attempt_purpose="compatibility_fallback",
+                        attempt_provider=self.provider_name,
+                        attempt_model=self.model_name,
+                    )
                 except (httpx.TimeoutException, httpx.TransportError) as exc:
                     raise LLMProviderError(
                         LLMErrorCategory.TIMEOUT if isinstance(exc, httpx.TimeoutException) else LLMErrorCategory.SERVER_ERROR,
                         f"Gemini fallback request failed: {type(exc).__name__}",
                         retryable=True,
                     ) from exc
+                active_aid = counter_ctx.get("last_attempt_id") if isinstance(counter_ctx, dict) else None
             if resp.status_code != 200:
-                raise _classify_http_error(
+                classified = _classify_http_error(
                     provider="gemini",
                     status_code=resp.status_code,
                     body_text=resp.text,
                     headers=resp.headers,
                     secret=self._api_key,
                 )
+                await finalize_attempt_record(
+                    active_aid,
+                    outcome="failed",
+                    http_status=resp.status_code,
+                    error_category=classified.category.value,
+                )
+                raise classified
 
         latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         data = resp.json()
         meta = data.get("usageMetadata") or {}
         has_usage = isinstance(meta, dict) and ("promptTokenCount" in meta or "candidatesTokenCount" in meta)
+        prompt_tok = int(meta.get("promptTokenCount", 0) or 0)
+        comp_tok = int(meta.get("candidatesTokenCount", 0) or 0)
+        reas_tok = int(meta["thoughtsTokenCount"]) if "thoughtsTokenCount" in meta else None
+        # Gemini reports visible candidates and thinking separately. Include
+        # thinking once in the official total output count; retain its breakdown.
+        comp_tok += reas_tok or 0
         usage = LLMUsage(
             calls=attempts_made,
-            prompt_tokens=int(meta.get("promptTokenCount", 0) or 0),
-            completion_tokens=int(meta.get("candidatesTokenCount", 0) or 0),
-            reasoning_tokens=(
-                int(meta["thoughtsTokenCount"]) if "thoughtsTokenCount" in meta else None
-            ),
+            prompt_tokens=prompt_tok,
+            completion_tokens=comp_tok,
+            reasoning_tokens=reas_tok,
             usage_available=has_usage if attempts_made == 1 else False,
         )
 
@@ -302,11 +334,33 @@ class GeminiProvider:
         raw_text = "".join(str(p.get("text", "")) for p in parts)
         parsed = _extract_json_object(raw_text)
         if parsed is None:
+            await finalize_attempt_record(
+                active_aid,
+                outcome="failed",
+                http_status=resp.status_code,
+                error_category=LLMErrorCategory.INVALID_OUTPUT.value,
+                prompt_tokens=prompt_tok,
+                completion_tokens=comp_tok,
+                reasoning_tokens=reas_tok,
+                usage_available=has_usage,
+            )
             raise LLMProviderError(
                 LLMErrorCategory.INVALID_OUTPUT,
                 "Gemini returned non-JSON or empty content.",
                 retryable=True,
+                status_code=200,
+                usage=usage,
             )
+        await finalize_attempt_record(
+            active_aid,
+            outcome="succeeded",
+            http_status=resp.status_code,
+            error_category=None,
+            prompt_tokens=prompt_tok,
+            completion_tokens=comp_tok,
+            reasoning_tokens=reas_tok,
+            usage_available=has_usage,
+        )
 
         return LLMCallResult(
             raw_text=raw_text,
@@ -374,8 +428,17 @@ class OpenAICompatibleProvider:
 
         attempts_made = 1
         t0 = time.perf_counter()
+        counter_ctx = ATTEMPT_COUNTER.get()
         try:
-            resp = await provider_post(self._http, url, json=body, headers=headers, timeout=httpx.Timeout(timeout_s))
+            resp = await provider_post(
+                self._http,
+                url,
+                json=body,
+                headers=headers,
+                timeout=httpx.Timeout(timeout_s),
+                attempt_provider=self.provider_name,
+                attempt_model=self.model_name,
+            )
         except httpx.TimeoutException as exc:
             raise LLMProviderError(
                 LLMErrorCategory.TIMEOUT,
@@ -389,6 +452,7 @@ class OpenAICompatibleProvider:
                 retryable=True,
             ) from exc
 
+        active_aid = counter_ctx.get("last_attempt_id") if isinstance(counter_ctx, dict) else None
         # Graceful fallback if specific model rejects json_schema or reasoning_effort
         if resp.status_code == 400:
             low = resp.text.lower()
@@ -400,32 +464,60 @@ class OpenAICompatibleProvider:
                 body["response_format"] = {"type": "json_object"}
                 retried_compat = True
             if retried_compat:
+                await finalize_attempt_record(active_aid, outcome="failed", http_status=resp.status_code, error_category="compatibility_rejected")
                 attempts_made += 1
-                resp = await provider_post(self._http, url, json=body, headers=headers, timeout=httpx.Timeout(timeout_s))
+                try:
+                    resp = await provider_post(
+                        self._http,
+                        url,
+                        json=body,
+                        headers=headers,
+                        timeout=httpx.Timeout(timeout_s),
+                        attempt_purpose="compatibility_fallback",
+                        attempt_provider=self.provider_name,
+                        attempt_model=self.model_name,
+                    )
+                except (httpx.TimeoutException, httpx.TransportError) as exc:
+                    raise LLMProviderError(
+                        LLMErrorCategory.TIMEOUT if isinstance(exc, httpx.TimeoutException) else LLMErrorCategory.SERVER_ERROR,
+                        f"{self.provider_name} fallback request failed: {type(exc).__name__}",
+                        retryable=True,
+                    ) from exc
+                active_aid = counter_ctx.get("last_attempt_id") if isinstance(counter_ctx, dict) else None
 
         latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         if resp.status_code != 200:
-            raise _classify_http_error(
+            classified = _classify_http_error(
                 provider=self.provider_name,
                 status_code=resp.status_code,
                 body_text=resp.text,
                 headers=resp.headers,
                 secret=self._api_key,
             )
+            await finalize_attempt_record(
+                active_aid,
+                outcome="failed",
+                http_status=resp.status_code,
+                error_category=classified.category.value,
+            )
+            raise classified
 
         data = resp.json()
         u = data.get("usage")
         has_usage = isinstance(u, dict) and ("prompt_tokens" in u or "completion_tokens" in u)
         details = (u.get("completion_tokens_details") or {}) if isinstance(u, dict) else {}
+        prompt_tok = int(u.get("prompt_tokens", 0) or 0) if isinstance(u, dict) else 0
+        comp_tok = int(u.get("completion_tokens", 0) or 0) if isinstance(u, dict) else 0
+        reas_tok = (
+            int(details["reasoning_tokens"])
+            if isinstance(details, dict) and "reasoning_tokens" in details
+            else None
+        )
         usage = LLMUsage(
             calls=attempts_made,
-            prompt_tokens=int(u.get("prompt_tokens", 0) or 0) if isinstance(u, dict) else 0,
-            completion_tokens=int(u.get("completion_tokens", 0) or 0) if isinstance(u, dict) else 0,
-            reasoning_tokens=(
-                int(details["reasoning_tokens"])
-                if isinstance(details, dict) and "reasoning_tokens" in details
-                else None
-            ),
+            prompt_tokens=prompt_tok,
+            completion_tokens=comp_tok,
+            reasoning_tokens=reas_tok,
             usage_available=has_usage if attempts_made == 1 else False,
         )
 
@@ -434,11 +526,33 @@ class OpenAICompatibleProvider:
         raw_text = str(msg.get("content") or "")
         parsed = _extract_json_object(raw_text)
         if parsed is None:
+            await finalize_attempt_record(
+                active_aid,
+                outcome="failed",
+                http_status=resp.status_code,
+                error_category=LLMErrorCategory.INVALID_OUTPUT.value,
+                prompt_tokens=prompt_tok,
+                completion_tokens=comp_tok,
+                reasoning_tokens=reas_tok,
+                usage_available=has_usage,
+            )
             raise LLMProviderError(
                 LLMErrorCategory.INVALID_OUTPUT,
                 f"{self.provider_name} returned non-JSON content.",
                 retryable=True,
+                status_code=200,
+                usage=usage,
             )
+        await finalize_attempt_record(
+            active_aid,
+            outcome="succeeded",
+            http_status=resp.status_code,
+            error_category=None,
+            prompt_tokens=prompt_tok,
+            completion_tokens=comp_tok,
+            reasoning_tokens=reas_tok,
+            usage_available=has_usage,
+        )
 
         return LLMCallResult(
             raw_text=raw_text,
@@ -631,15 +745,37 @@ class ResilientLLMClient:
                     "attempt": attempt,
                 },
             )
-            counter = {"calls": 0, "ctx": ctx, "stage": stage}
+            purpose = (
+                "retry"
+                if attempt > 1
+                else (
+                    "verification"
+                    if stage == "semantic_verification"
+                    else ("repair" if "repair" in stage else "primary")
+                )
+            )
+            counter = {
+                "calls": 0,
+                "ctx": ctx,
+                "stage": stage,
+                "purpose": purpose,
+                "provider": self._provider.provider_name,
+                "model": self._provider.model_name,
+            }
             counter_token = ATTEMPT_COUNTER.set(counter)
             try:
-                res = await asyncio.wait_for(self._provider.generate_json(
-                    system_prompt=system_prompt,
-                    user_prompt=user_prompt,
-                    json_schema=json_schema,
-                    timeout_s=timeout_s,
-                ), timeout=timeout_s)
+                try:
+                    res = await asyncio.wait_for(self._provider.generate_json(
+                        system_prompt=system_prompt,
+                        user_prompt=user_prompt,
+                        json_schema=json_schema,
+                        timeout_s=timeout_s,
+                    ), timeout=timeout_s)
+                except (ValueError, TypeError, AttributeError, IndexError) as exc:
+                    # Envelope/usage/choice validation errors are external response
+                    # failures, not uncontrolled API exceptions. Never log the body.
+                    raise LLMProviderError(LLMErrorCategory.INVALID_OUTPUT,
+                        "Provider returned malformed response data.", retryable=True, status_code=200) from exc
                 if counter["calls"]:
                     res.usage.calls = counter["calls"]
                 total_usage.add(res.usage)
@@ -663,9 +799,21 @@ class ResilientLLMClient:
                 if isinstance(exc, TimeoutError):
                     exc = LLMProviderError(LLMErrorCategory.TIMEOUT, "Provider exceeded remaining inference budget.", retryable=True)
                 last_err = exc
-                # Failed call still counts as an HTTP attempt; token usage unavailable
-                total_usage.calls += counter["calls"] if counter["calls"] or PUBLIC_BUDGET.get() else 1
-                total_usage.usage_available = False
+                # Invalid semantic text can still have genuine token metadata.
+                if exc.usage is not None:
+                    failed_usage = exc.usage.model_copy()
+                    if counter["calls"]: failed_usage.calls = counter["calls"]
+                    total_usage.add(failed_usage)
+                else:
+                    total_usage.calls += counter["calls"] if counter["calls"] or PUBLIC_BUDGET.get() else 1
+                    total_usage.usage_available = False
+                if exc.status_code is not None:
+                    await finalize_attempt_record(counter.get("last_attempt_id"), outcome="failed",
+                        http_status=exc.status_code, error_category=exc.category.value,
+                        prompt_tokens=exc.usage.prompt_tokens if exc.usage else None,
+                        completion_tokens=exc.usage.completion_tokens if exc.usage else None,
+                        reasoning_tokens=exc.usage.reasoning_tokens if exc.usage else None,
+                        usage_available=bool(exc.usage and exc.usage.usage_available))
                 ctx.record(
                     "llm_call_failed",
                     stage=stage,
@@ -675,6 +823,8 @@ class ResilientLLMClient:
                         "status_code": exc.status_code,
                         "retryable": exc.retryable,
                         "error": exc.safe_message,
+                        "prompt_tokens": exc.usage.prompt_tokens if exc.usage else 0,
+                        "completion_tokens": exc.usage.completion_tokens if exc.usage else 0,
                     },
                 )
                 if not exc.retryable or attempt >= max_attempts:

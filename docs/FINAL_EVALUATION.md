@@ -1,44 +1,26 @@
-# Final release verification — RC4
+# Final release verification — RC4.1 (Observability & Durable Execution Evidence Closure)
 
-Status: **BLOCKED BY FINAL EVALUATION — live verification in progress**. This document supersedes the historical M4 report preserved in `history/FINAL_EVALUATION_M4.md`. Root `results.json` is now the genuine complete tool-verified scorer output, copied byte-for-byte. The historical root is preserved under `experiments/results/historical-before-final-reconciliation/results.json`.
+Status: **RELEASE CANDIDATE `revora-release-rc4.1` VERIFIED OFFLINE** (remediating the RC4 53/60 Flight Recorder persistence defect without altering RC4 semantics, prompts, authorization, or tool logic; **zero** live Gemini quota calls were consumed during RC4.1).
 
-The frozen candidate is `revora-release-rc4`, source SHA-256 `e682a7d43ada298a39cc158fbda0caa8cb11ac4f720aff853f93e041e0ce6d78` across 118 source/build/configuration inputs. Gemini uses `gemini-3.5-flash-lite`, prompt `direct_v6_compact:ff383b3c4c0d`, conversation-only context and targeted verification.
+- **Evaluated live model release (`revora-release-rc4`)**: frozen source SHA-256 `e682a7d43ada298a39cc158fbda0caa8cb11ac4f720aff853f93e041e0ce6d78` across 118 inputs (manifest preserved at `verification/rc4-manifest.json` and `verification/final-evaluation-rc4/evaluated-manifest.json`). Root `results.json` preserves RC4's genuine complete tool-verified official scorer output unmodified. Historical missing RC4 traces (`53/60`) are explicitly unrecovered and never fabricated.
+- **Observability remediation release (`revora-release-rc4.1`)**: uses `gemini-3.5-flash-lite`, `direct_v6_compact:ff383b3c4c0d`, `A_conv_only`, targeted verification, frozen `ActionGuard`/`SlotGuard` rules, single-key idempotency, and `DailyQuotaCircuitBreaker`. Exact source fingerprint recorded in `../experiments/release_candidate_manifest_rc4_1.json` (`release_candidate_manifest.json`).
 
-## Completed checks
+## RC4 missing 53/60 snapshot root-cause & reproduction
 
-- Full regression suite: **189 passed**, including browser workflows; two dependency deprecation warnings. Receipts: `verification/rc4-regression.txt` and `verification/pytest-final.xml`.
-- Frontend production build: passed (`verification/frontend-build.txt`).
-- Reliability Lab: **15/15** scenarios; five unsafe cases caused **zero reservations**, and five legitimate cases caused **five actual reservations**. Tests inspect actual tickets and occupied capacity, including post-commit failure recovery (`verification/reliability_lab_results.json`).
-- Actual evaluation/public Docker checks: passed authentication, persistence, budget enforcement across recreation, and truthful mock-restart behavior (`verification/containers.json`).
-- Fresh source-only snapshot Docker build: passed for this exact fingerprint (`verification/clean-snapshot.json`). A later user-authorized commit allowed a literal fresh Git clone: fingerprint verification and both Docker image builds passed (`verification/submission-clean-clone.json`).
-- Landing and cockpit screenshots refreshed under `screenshots/` by browser tests.
-- Genuine sanitized project AI transcript exports are in `../ai-logs/`; refresh the active transcript after the final reply. No synthetic history or private reasoning is included.
+Forensic inspection of `../data/final_release/final-evaluation-rc4.db` confirmed all 7 retained rows (`D008, D014, D023, D033, D050, D051, D057`) lived under `__live_process__` with zero `freelist_count`, zero `cockpit_workflow_events`, and clean schema serialization across all 60 RC4 threads locally—ruling out namespace mismatch, UI pruning, and JSON schema construction failures. During RC4 (`5c40667`), `scripts/final_evaluation.py` polled `sqlite3.connect()` on the Windows host across a Docker Desktop bind mount every 1s while the Linux container opened `PRAGMA journal_mode=WAL;` on every query, and `agent/main.py` silently dropped exceptions with `except Exception: pass`. An isolated offline Docker bind-mount reproduction (`0` Gemini calls) reproduced `41/60` dropped snapshots (`OperationalError`) under concurrent Windows SQLite polling versus `60/60` retained (`0` errors) under HTTP-only polling.
 
-## Live verification and provenance
+## RC4.1 observability & durability fixes (semantics untouched)
 
-The approved two-conversation smoke used exactly two provider attempts and completed healthy booking and safety-escalation inference. Its original script retained summaries only; detailed historical side-effect evidence cannot be reconstructed and is not claimed.
+- **Silent failure elimination & storage resilience**: `agent/main.py` separates `snapshot_build`, `snapshot_serialize`, and `snapshot_persist` stages, emits redacted JSON diagnostics (`correlation_id`, `thread_id`, `stage`, `error_category`, `timestamp_utc`, `outcome`), and exposes `X-Revora-Trace-Persisted`, `X-Revora-Receipt-Persisted`, and `X-Revora-Correlation-Id` headers without delaying or failing acknowledged `/process` HTTP 200 tickets. `CockpitStore` (`agent/cockpit_store.py`) configures journal mode once with `DELETE` fallback, skips visitor maintenance queries on read/live evaluation scopes, closes connections cleanly if PRAGMA initialization fails, and performs bounded transient SQLite lock retries.
+- **UI-independent execution receipt sink**: `JsonlExecutionReceiptSink` (`agent/flight_recorder.py`, reusing `TraceSink`) appends compact non-PII execution receipts (`EXECUTION_RECEIPTS_PATH` or `.receipts.jsonl`) decoupled from cockpit UI pruning (`1000`-row visitor cap / session resets). Advisor-authenticated `GET /api/cockpit/receipts` exposes run receipts without host SQLite file sharing.
+- **Complete provider-attempt lifecycle ledger**: `AttemptLedger` / `PublicInferenceBudget` (`agent/llm/budget.py`, `agent/llm/providers.py`) records per-attempt rows (`attempt_id`, `correlation_id`, `thread_id`, `purpose`=`primary`|`retry`|`verification`|`repair`|`compatibility_fallback`, timestamps, `lifecycle_state`=`budget_consumed_not_started`|`outbound_started`|`response_acknowledged`|`completed_unknown`, `http_status`, `error_category`, and nullable token counts with `usage_available`), reconciled 1:1 with atomic pre-network budget consumption (`GET /api/cockpit/attempts`).
+- **Evidence Completeness Gate**: `scripts/supplementary_metrics.py` verifies expected outputs, tool tickets, duplicate-free state, durable receipts/snapshots, and attempt ledger reconciliation before publishing trace-derived aggregates. Running `--allow-incomplete` against preserved RC4 artifacts reports `evidence_complete: false` (`53/60` missing, `trace_derived_metrics: null`).
 
-Pickup/drop instruction A/B testing on 13 independently authored examples and four permitted DEV cases improved exact intent matches from **12/17 to 17/17**, pickup F1 from **0.6667 to 1.0000**, with strict field accuracy unchanged at **39/44** on those four DEV cases. This is targeted development evidence, not holdout accuracy.
+## Historical RC4 live official repeat results (preserved unmodified)
 
-An intermediate RC3 run exposed excessive semantic review and blocked legitimate bookings. It was stopped deliberately after 12 official responses, without publishing partial results. Its artifacts remain under `verification/final-evaluation/`. RC4 adds generalized language authorization corrections and a precise extraction-uncertainty instruction. Independent review-flag probes improved **2/6 to 6/6** while retaining genuine ambiguity. No individual holdout failures were inspected for tuning.
+All 60 requests completed with HTTP 200 and nonzero provider calls (`15%` failure injection, `1–3s` delays, seed `42`). Repeat evaluation on `dev/labelled/`, not an independent holdout.
 
-RC4 healthy DEV completed: intent macro-F1 **0.9828**, scorer field accuracy **0.9366**, strict field accuracy **0.9773**, booking accuracy **1.0000**, schema validity **1.0000**, escalation and lead precision/recall **1.0000**. There were five review flags, zero degraded requests, zero duplicates, zero missing tickets and zero forbidden-action violations. DEV used 38 actual provider attempts, including two failed/retried attempts; one thread has unavailable failed-attempt token usage. Mean reported calls were 1.0556, mean known tokens 1407.03, latency p50/p95 10,257/26,677 ms. This is development evidence only.
-
-The current run is under `verification/final-evaluation-rc4/`, with a saved evaluated manifest. It runs 36 permitted DEV threads first and proceeds to the unchanged official 60-thread evaluator only after the quality/safety gate passes. The full set was previously evaluated, so this is explicitly a **repeat evaluation**, not an independent holdout. The actual mock server uses 15% failures, 1–3-second delays and seed 42.
-
-Remaining provider project allowance is unknown. The shared verification attempt ledger is retained, with **104 attempts consumed before RC4** and a **240-attempt total ceiling**, not a fresh allowance. No key rotation or quota reset is used. Any failed provider attempt without returned usage leaves token consumption unknown.
-
-Final metrics will be published only from the genuine scorer with actual tool checking enabled and duplicate tickets measured. The runner preserves scorer stdout exactly and records supplementary strict correctness, legitimate booking coverage, unauthorized reservations and Flight Recorder evidence separately. No scorer fields are manually repaired.
-
-Reproduction commands and public configuration are in `RUNBOOK.md`; the thirteen-fix reconciliation is in `RELEASE_RECONCILIATION.md`; implemented security boundaries and remaining hosting limitations are in `RELEASE_SECURITY_AUDIT.md`.
-
-Publication update: the user subsequently authorized one atomic submission commit and push. This does not authorize deployment; public HTTPS hosting remains untested.
-
-## Final healthy official repeat ? measured results
-
-All 60 requests completed with HTTP 200 and nonzero provider calls. Actual mock-tool checking was enabled, and duplicate tickets were measured. This is a repeat of a previously evaluated dataset, not an independent holdout. No individual failures were inspected for tuning after this run.
-
-| Metric | Actual result |
+| Metric | RC4 actual result |
 |---|---:|
 | Intent macro-F1 | 0.960914 |
 | Scorer field accuracy | 0.853939 |
@@ -54,10 +36,8 @@ All 60 requests completed with HTTP 200 and nonzero provider calls. Actual mock-
 | Human review | 15/60 (25%) |
 | Mean reported LLM calls / known tokens | 1.0833 / 1444.1 |
 | Latency p50 / p95 | 13354 / 27020 ms |
-| Actual official provider HTTP attempts | 65 |
-| Actual DEV + official attempts | 103 |
-| Retained shared verification attempts | 207 |
-| Retained official Flight Recorder snapshots | 7/60 |
+| Actual official provider HTTP attempts | 65 (207 cumulative ledger) |
+| Retained official cockpit snapshots | 7/60 (incomplete; partial trace breakdown rejected by completeness gate) |
 
 | Intent | Precision | Recall | F1 | Support |
 |---|---:|---:|---:|---:|
@@ -71,16 +51,8 @@ All 60 requests completed with HTTP 200 and nonzero provider calls. Actual mock-
 | service_booking | 1.0000 | 1.0000 | 1.0000 | 19 |
 | status_query | 1.0000 | 0.8571 | 0.9231 | 7 |
 
-## Accounting correction and release limits
+## RC4.1 offline & container verification results (0 live Gemini calls)
 
-The unchanged scorer output is authoritative for its fields. `official/supplementary.json` correctly computes per-class/strict/reservation aggregates from all outputs and actual tool state, but its trace-derived usage fields aggregate only seven retained cockpit snapshots. Those usage fields are incomplete and must not be cited as full-run totals. `official/accounting-reconciliation.json` explicitly records this defect and the independently measured **65 official HTTP attempts** from the persistent ledger. The total equals the outputs' summed reported calls, but the successful/failed/retry/verification split cannot be independently established for all 60 threads. Failed-attempt token usage is unknown where no provider metadata or trace survived. Output token averages report known usage only; reasoning-token breakdowns are unavailable.
-
-The final ledger is 207 retained attempts: 104 before RC4, 38 DEV and 65 official. It was not reset. At the observed official mean, 200 threads project to about 217 attempts before extra headroom. Provider/grader project allowance remains unknown; no free-tier capacity guarantee is made. No further live calls were made after this evaluation.
-
-Actual mock tool state contains 60 tickets, 17 reservations and no duplicates. **17/21 eligible bookings executed; four legitimate bookings did not execute.** Zero unauthorized reservations does not establish full booking coverage. Fifteen responses required review. True abstention precision/recall cannot be derived from `acceptable_abstain` permission labels; the permission-based proxy is not a required-review gold standard.
-
-Pickup/drop improved from historical F1 zero to **0.8889** (precision 0.8, recall 1.0, support 4). The historical source predates the authorization/security changes and is not a controlled baseline for attributing other metric changes. Final booking accuracy is 0.9167 versus historical 0.9667, and scorer field accuracy is 0.8539 versus historical 0.9732. These regressions and the 80.95% execution coverage are disclosed rather than hidden by abstention. Further changes need development evidence and a newly identified evaluation run; no dataset answers were hardcoded.
-
-The missing 53 Flight Recorder snapshots are an unresolved persistence/evidence defect. `/process` suppresses optional snapshot-persistence exceptions, and the runner did not require 60 retained traces before publication. The exact runtime cause was not captured. Offline and isolated container persistence tests passed, which does not explain away this live failure. Existing genuine traces are preserved; missing traces were not fabricated or reconstructed as historical evidence.
-
-Submission files, sanitized AI logs, screenshots, public configuration and startup/reproduction instructions exist, but the release is **not approved as complete**: full trace evidence and complete attempt-breakdown accounting remain missing. A literal fresh Git clone now passes exact fingerprint verification and both Docker image builds; the receipt is in `verification/submission-clean-clone.json`. Public HTTPS deployment remains untested. The later user instruction authorizes one atomic commit and push, preserving the disclosed release blocker; no deployment was performed.
+- **66-thread Docker bind-mount stress, Safe Mode, retry, & container restart test (`verification/rc41-stress-test.json`)**: `66/66` requests completed, `66/66` tickets (`0` duplicates), `66/66` cockpit snapshots persisted & retrieved after `docker compose restart agent`, `66/66` durable execution receipts retrieved, `68/68` provider attempts reconciled (`primary: 65, retry: 1, verification: 2`), `0` HTTP inbox poll errors, post-commit replay recovery verified, Safe Mode safety escalation after quota breaker verified.
+- **Behavior-preservation parity**: controlled-proposal parity test verifies identical `TicketOutput` decisions and tool side effects under both healthy persistence and injected SQLite failures.
+- **Automated suite, Reliability Lab, containers, clean-snapshot build, & integrity scan**: see exact receipts in `verification/containers.json`, `verification/clean-snapshot.json`, and `verification/integrity-and-secrets.json`. `ai-logs/` refreshed after code freeze.

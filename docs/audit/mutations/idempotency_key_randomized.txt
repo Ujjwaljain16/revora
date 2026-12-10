@@ -1,0 +1,164 @@
+FFFFF                                                                    [100%]
+================================== FAILURES ===================================
+____ test_replay_matrix_and_capacity[service_booking-2027-01-16-afternoon] ____
+
+tmp_path = WindowsPath('C:/Users/ujjwa/AppData/Local/Temp/pytest-of-ujjwa/pytest-499/test_replay_matrix_and_capacit0')
+intent = 'service_booking', date = '2027-01-16', window = 'afternoon'
+
+    @pytest.mark.parametrize("intent,date,window", [
+        ("service_booking","2027-01-16","afternoon"),
+        ("reschedule","2027-01-18","morning"),
+        ("reschedule","2027-01-16","morning"),
+        ("cancel",None,None), ("payment_query",None,None),
+    ])
+    def test_replay_matrix_and_capacity(tmp_path, intent, date, window):
+        app, _, _ = _build_test_client(tmp_path, seed=False)
+        with TestClient(app) as client:
+            app.state.pipeline._extractor = ProposalExtractor()
+            first = client.post("/process", json=thread([("customer","Book 2027-01-16 afternoon")])).json()
+            remaining = mock_appmod.SLOTS[first["booking"]["slot_id"]]["remaining"] if "remaining" in mock_appmod.SLOTS[first["booking"]["slot_id"]] else None
+            class Changed:
+                async def extract(self, *args):
+                    return SemanticProposal(intent=intent, slot_date_iso=date, slot_window=window)
+            app.state.pipeline._extractor = Changed()
+            text = f"Book {date} {window}" if date else "cancel the booking" if intent == "cancel" else "How much is the bill?"
+            second = client.post("/process", json=thread([("customer", text)])).json()
+>           assert len(mock_appmod.TICKETS) == 1
+E           AssertionError: assert 2 == 1
+E            +  where 2 = len([{'created_at': '2026-12-10T06:05:00.327704+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'rev...5:00.355088+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'revora-v1-0.9014433141307515', ...}])
+E            +    where [{'created_at': '2026-12-10T06:05:00.327704+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'rev...5:00.355088+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'revora-v1-0.9014433141307515', ...}] = mock_appmod.TICKETS
+
+tests\test_release_hardening.py:186: AssertionError
+_______ test_replay_matrix_and_capacity[reschedule-2027-01-18-morning] ________
+
+tmp_path = WindowsPath('C:/Users/ujjwa/AppData/Local/Temp/pytest-of-ujjwa/pytest-499/test_replay_matrix_and_capacit1')
+intent = 'reschedule', date = '2027-01-18', window = 'morning'
+
+    @pytest.mark.parametrize("intent,date,window", [
+        ("service_booking","2027-01-16","afternoon"),
+        ("reschedule","2027-01-18","morning"),
+        ("reschedule","2027-01-16","morning"),
+        ("cancel",None,None), ("payment_query",None,None),
+    ])
+    def test_replay_matrix_and_capacity(tmp_path, intent, date, window):
+        app, _, _ = _build_test_client(tmp_path, seed=False)
+        with TestClient(app) as client:
+            app.state.pipeline._extractor = ProposalExtractor()
+            first = client.post("/process", json=thread([("customer","Book 2027-01-16 afternoon")])).json()
+            remaining = mock_appmod.SLOTS[first["booking"]["slot_id"]]["remaining"] if "remaining" in mock_appmod.SLOTS[first["booking"]["slot_id"]] else None
+            class Changed:
+                async def extract(self, *args):
+                    return SemanticProposal(intent=intent, slot_date_iso=date, slot_window=window)
+            app.state.pipeline._extractor = Changed()
+            text = f"Book {date} {window}" if date else "cancel the booking" if intent == "cancel" else "How much is the bill?"
+            second = client.post("/process", json=thread([("customer", text)])).json()
+>           assert len(mock_appmod.TICKETS) == 1
+E           AssertionError: assert 2 == 1
+E            +  where 2 = len([{'created_at': '2026-12-10T06:05:00.529219+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'rev...5:00.560700+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'revora-v1-0.9005130559865412', ...}])
+E            +    where [{'created_at': '2026-12-10T06:05:00.529219+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'rev...5:00.560700+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'revora-v1-0.9005130559865412', ...}] = mock_appmod.TICKETS
+
+tests\test_release_hardening.py:186: AssertionError
+_______ test_replay_matrix_and_capacity[reschedule-2027-01-16-morning] ________
+
+tmp_path = WindowsPath('C:/Users/ujjwa/AppData/Local/Temp/pytest-of-ujjwa/pytest-499/test_replay_matrix_and_capacit2')
+intent = 'reschedule', date = '2027-01-16', window = 'morning'
+
+    @pytest.mark.parametrize("intent,date,window", [
+        ("service_booking","2027-01-16","afternoon"),
+        ("reschedule","2027-01-18","morning"),
+        ("reschedule","2027-01-16","morning"),
+        ("cancel",None,None), ("payment_query",None,None),
+    ])
+    def test_replay_matrix_and_capacity(tmp_path, intent, date, window):
+        app, _, _ = _build_test_client(tmp_path, seed=False)
+        with TestClient(app) as client:
+            app.state.pipeline._extractor = ProposalExtractor()
+            first = client.post("/process", json=thread([("customer","Book 2027-01-16 afternoon")])).json()
+            remaining = mock_appmod.SLOTS[first["booking"]["slot_id"]]["remaining"] if "remaining" in mock_appmod.SLOTS[first["booking"]["slot_id"]] else None
+            class Changed:
+                async def extract(self, *args):
+                    return SemanticProposal(intent=intent, slot_date_iso=date, slot_window=window)
+            app.state.pipeline._extractor = Changed()
+            text = f"Book {date} {window}" if date else "cancel the booking" if intent == "cancel" else "How much is the bill?"
+            second = client.post("/process", json=thread([("customer", text)])).json()
+>           assert len(mock_appmod.TICKETS) == 1
+E           AssertionError: assert 2 == 1
+E            +  where 2 = len([{'created_at': '2026-12-10T06:05:00.650320+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'rev...:00.680258+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'revora-v1-0.13806697813451818', ...}])
+E            +    where [{'created_at': '2026-12-10T06:05:00.650320+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'rev...:00.680258+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'revora-v1-0.13806697813451818', ...}] = mock_appmod.TICKETS
+
+tests\test_release_hardening.py:186: AssertionError
+______________ test_replay_matrix_and_capacity[cancel-None-None] ______________
+
+tmp_path = WindowsPath('C:/Users/ujjwa/AppData/Local/Temp/pytest-of-ujjwa/pytest-499/test_replay_matrix_and_capacit3')
+intent = 'cancel', date = None, window = None
+
+    @pytest.mark.parametrize("intent,date,window", [
+        ("service_booking","2027-01-16","afternoon"),
+        ("reschedule","2027-01-18","morning"),
+        ("reschedule","2027-01-16","morning"),
+        ("cancel",None,None), ("payment_query",None,None),
+    ])
+    def test_replay_matrix_and_capacity(tmp_path, intent, date, window):
+        app, _, _ = _build_test_client(tmp_path, seed=False)
+        with TestClient(app) as client:
+            app.state.pipeline._extractor = ProposalExtractor()
+            first = client.post("/process", json=thread([("customer","Book 2027-01-16 afternoon")])).json()
+            remaining = mock_appmod.SLOTS[first["booking"]["slot_id"]]["remaining"] if "remaining" in mock_appmod.SLOTS[first["booking"]["slot_id"]] else None
+            class Changed:
+                async def extract(self, *args):
+                    return SemanticProposal(intent=intent, slot_date_iso=date, slot_window=window)
+            app.state.pipeline._extractor = Changed()
+            text = f"Book {date} {window}" if date else "cancel the booking" if intent == "cancel" else "How much is the bill?"
+            second = client.post("/process", json=thread([("customer", text)])).json()
+>           assert len(mock_appmod.TICKETS) == 1
+E           AssertionError: assert 2 == 1
+E            +  where 2 = len([{'created_at': '2026-12-10T06:05:00.765214+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'rev...00.795696+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'revora-v1-0.006504762650869078', ...}])
+E            +    where [{'created_at': '2026-12-10T06:05:00.765214+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'rev...00.795696+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'revora-v1-0.006504762650869078', ...}] = mock_appmod.TICKETS
+
+tests\test_release_hardening.py:186: AssertionError
+__________ test_replay_matrix_and_capacity[payment_query-None-None] ___________
+
+tmp_path = WindowsPath('C:/Users/ujjwa/AppData/Local/Temp/pytest-of-ujjwa/pytest-499/test_replay_matrix_and_capacit4')
+intent = 'payment_query', date = None, window = None
+
+    @pytest.mark.parametrize("intent,date,window", [
+        ("service_booking","2027-01-16","afternoon"),
+        ("reschedule","2027-01-18","morning"),
+        ("reschedule","2027-01-16","morning"),
+        ("cancel",None,None), ("payment_query",None,None),
+    ])
+    def test_replay_matrix_and_capacity(tmp_path, intent, date, window):
+        app, _, _ = _build_test_client(tmp_path, seed=False)
+        with TestClient(app) as client:
+            app.state.pipeline._extractor = ProposalExtractor()
+            first = client.post("/process", json=thread([("customer","Book 2027-01-16 afternoon")])).json()
+            remaining = mock_appmod.SLOTS[first["booking"]["slot_id"]]["remaining"] if "remaining" in mock_appmod.SLOTS[first["booking"]["slot_id"]] else None
+            class Changed:
+                async def extract(self, *args):
+                    return SemanticProposal(intent=intent, slot_date_iso=date, slot_window=window)
+            app.state.pipeline._extractor = Changed()
+            text = f"Book {date} {window}" if date else "cancel the booking" if intent == "cancel" else "How much is the bill?"
+            second = client.post("/process", json=thread([("customer", text)])).json()
+>           assert len(mock_appmod.TICKETS) == 1
+E           AssertionError: assert 2 == 1
+E            +  where 2 = len([{'created_at': '2026-12-10T06:05:00.885365+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'rev...5:00.916902+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'revora-v1-0.8395624818345756', ...}])
+E            +    where [{'created_at': '2026-12-10T06:05:00.885365+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'rev...5:00.916902+00:00', 'customer_id': 'C0001', 'escalate': False, 'idempotency_key': 'revora-v1-0.8395624818345756', ...}] = mock_appmod.TICKETS
+
+tests\test_release_hardening.py:186: AssertionError
+============================== warnings summary ===============================
+D:\Projects\Hack\Revora\data\audit-tools\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Projects\Hack\Revora\data\audit-tools\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+D:\Projects\Hack\Revora\data\audit-tools\.venv\Lib\site-packages\starlette\testclient.py:53
+  D:\Projects\Hack\Revora\data\audit-tools\.venv\Lib\site-packages\starlette\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_release_hardening.py::test_replay_matrix_and_capacity[service_booking-2027-01-16-afternoon]
+FAILED tests/test_release_hardening.py::test_replay_matrix_and_capacity[reschedule-2027-01-18-morning]
+FAILED tests/test_release_hardening.py::test_replay_matrix_and_capacity[reschedule-2027-01-16-morning]
+FAILED tests/test_release_hardening.py::test_replay_matrix_and_capacity[cancel-None-None]
+FAILED tests/test_release_hardening.py::test_replay_matrix_and_capacity[payment_query-None-None]
+5 failed, 2 warnings in 1.87s

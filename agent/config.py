@@ -84,6 +84,8 @@ class Settings(BaseSettings):
     deployment_mode: Literal["evaluation", "public_demo"] = "evaluation"
     advisor_auth_token: str = ""
     public_budget_db_path: str = "data/public_budget.db"
+    execution_receipts_path: Optional[str] = None
+    attempt_ledger_db_path: Optional[str] = None
 
     @property
     def is_public_mode(self) -> bool:
@@ -91,6 +93,8 @@ class Settings(BaseSettings):
 
     def validate_deployment(self) -> None:
         if self.is_public_mode:
+            if self.cockpit_db_path == ":memory:" or self.public_budget_db_path == ":memory:":
+                raise ValueError("Public mode requires persistent file-backed cockpit and budget storage.")
             if len(self.process_auth_token) < 16 or len(self.advisor_auth_token) < 16:
                 raise ValueError("Public mode requires separate PROCESS_AUTH_TOKEN and ADVISOR_AUTH_TOKEN (16+ characters).")
             if self.process_auth_token == self.advisor_auth_token:

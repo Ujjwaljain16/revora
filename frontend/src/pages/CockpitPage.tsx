@@ -361,6 +361,7 @@ export function CockpitPage({ initialThreadId, onNavigate }: CockpitPageProps) {
       />
 
       <SimulatorModal
+        key={resetEpoch}
         open={simulatorOpen}
         onClose={() => setSimulatorOpen(false)}
         onSimulated={handleSimulated}

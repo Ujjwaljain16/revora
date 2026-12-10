@@ -136,6 +136,8 @@ def test_landing_page_workflows_isolation_and_screenshots(tmp_path: Path):
             assert extractor.calls == 0
 
             # Capture desktop above-the-fold hero screenshot
+            expect(page.get_by_text("Urgent Handovers", exact=True)).to_be_visible()
+            expect(page.get_by_text("Zero-Missed Handovers", exact=True)).to_have_count(0)
             page.screenshot(path=str(SCREENSHOT_DIR / "landing_desktop_hero.png"))
 
             # Verify no horizontal overflow on 1440x900
@@ -174,6 +176,7 @@ def test_landing_page_workflows_isolation_and_screenshots(tmp_path: Path):
 
             # Switch to Live Pipeline, verify saved badge clears, run live pipeline cleanly
             page.get_by_role("tab", name="Run Live Pipeline").click()
+            expect(page.get_by_text("Use mock details only. Do not enter real personal or financial information. Live runs share workshop capacity.", exact=True)).to_be_visible()
             expect(page.get_by_test_id("demo-mode-badge")).to_contain_text("Ready for Live Run")
             page.get_by_role("button", name="Run Live Pipeline").click()
             expect(page.get_by_test_id("demo-mode-badge")).to_contain_text("Live Pipeline Output")

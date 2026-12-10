@@ -1,0 +1,25 @@
+{
+  "evaluation_effective_config": {
+    "status": "ok",
+    "provider": "stub",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_strategy": "direct_v6_compact",
+    "deployment_mode": "evaluation",
+    "public_daily_attempt_cap": "17",
+    "advisor_auth_configured": "true"
+  },
+  "agent_recreation_and_env_change": "passed: record and note persisted, cap changed 17 -> 19",
+  "mock_restart": "passed: authoritative tickets lost; persisted snapshot requires revalidation",
+  "public_effective_config": {
+    "status": "ok",
+    "provider": "stub",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_strategy": "direct_v6_compact",
+    "deployment_mode": "public_demo",
+    "public_daily_attempt_cap": "2",
+    "advisor_auth_configured": "true"
+  },
+  "public_budget_recreation": "passed: two attempts across recreation; third rejected",
+  "public_process_auth": "passed: anonymous 403; authorized ingestion 200",
+  "public_mock_ports": "none"
+}

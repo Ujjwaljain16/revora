@@ -190,6 +190,19 @@ def _pick_vehicle_for_customer(
     return None, "VEH_AMBIGUOUS_MULTI_VEHICLE", []
 
 
+def ground_identity_hints(messages, explicit_reg=None, explicit_model=None, explicit_name=None):
+    """Model hints may select only identifiers actually supplied by the customer."""
+    customer = [m for m in messages if m.sender == "customer"]
+    regs = {norm_reg(p.reg_number) for p in extract_plate_candidates(customer)}
+    models = {model.casefold() for model, _ in extract_model_mentions(customer)}
+    literal = "\n".join(m.text for m in customer).casefold()
+    reg = explicit_reg if explicit_reg and norm_reg(explicit_reg) in regs else None
+    model = explicit_model if explicit_model and (explicit_model.casefold() in models or
+        re.search(r"(?<!\w)" + re.escape(explicit_model.casefold()) + r"(?!\w)", literal)) else None
+    name = explicit_name if explicit_name and re.search(r"(?<!\w)" + re.escape(explicit_name.casefold()) + r"(?!\w)", literal) else None
+    return reg, model, name
+
+
 async def reconcile_identity(
     ctx: RequestContext,
     tools: MockToolsClient,
@@ -201,6 +214,8 @@ async def reconcile_identity(
     intent_hint: Optional[str] = None,
 ) -> IdentityReconciliation:
     """Reconcile customer identity across phones, plates, models, and name hints."""
+    messages = [m for m in messages if m.sender == "customer"]
+    explicit_reg, explicit_model, explicit_name = ground_identity_hints(messages, explicit_reg, explicit_model, explicit_name)
     phones = list(dict.fromkeys(norm_phone(m.phone) for m in messages if m.sender == "customer"))
     plate_candidates = extract_plate_candidates(messages)
     model_mentions = extract_model_mentions(messages)
@@ -264,6 +279,11 @@ async def reconcile_identity(
             unique_regs.append(pc.reg_number)
 
     reg_targets = unique_regs[:4]
+    if len(phones) > len(phone_targets) or len(unique_regs) > len(reg_targets):
+        # Bounded lookup work must never turn ignored strong identifiers into
+        # apparent certainty. Preserve the resource bound and require clarification.
+        transient_failure = True
+        ctx.record("identity_signals_unresolved", stage="identity_lookup", outcome="lookup_bound_exceeded")
     reg_results = (
         await asyncio.gather(*(tools.customer_lookup(ctx, reg_number=r) for r in reg_targets))
         if reg_targets

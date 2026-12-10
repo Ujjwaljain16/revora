@@ -1,0 +1,366 @@
+{
+  "source_kind": "live_process",
+  "sample_label": null,
+  "model_id": "gemini-3.5-flash-lite",
+  "prompt_version": "direct_v6_compact",
+  "latency_ms": 1326.69,
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "LIVE_SMOKE_1",
+    "dealership": "Sharma Motors Service",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917232425978",
+        "ts": "2027-01-15T10:00:00+05:30",
+        "type": "text",
+        "text": "My brakes have failed and it is unsafe to drive. Please help urgently."
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "LIVE_SMOKE_1",
+      "customer_id": "C0001",
+      "intent": "complaint",
+      "vehicle": {
+        "model": "Kia Seltos",
+        "reg_number": "KA05RY5217"
+      },
+      "issue_category": "brakes",
+      "urgency": "high",
+      "mood": "frustrated",
+      "requested_slot": null,
+      "booking": {
+        "status": "not_needed",
+        "slot_id": null,
+        "ticket_id": "T00002"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "safety_risk"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": false,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 982,
+        "completion_tokens": 252
+      }
+    },
+    "customer": {
+      "customer_id": "C0001",
+      "display_name": "Rahul Fernandes",
+      "identity_state": "resolved",
+      "vehicle_model": "Kia Seltos",
+      "vehicle_reg_number": "KA05RY5217"
+    },
+    "supporting_evidence": [
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "char_start": 32,
+        "char_end": 47,
+        "exact_quote": "unsafe to drive",
+        "referenced_field": "escalation",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "EVIDENCE_ESC_SAFETY_RISK",
+        "tool_ref": null
+      }
+    ],
+    "contradicting_evidence": [],
+    "recommended_action": "escalate_immediately",
+    "recommended_action_summary": "Escalate immediately to service manager \u2014 vehicle safety risk.",
+    "booking_outcome": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00002",
+      "requested_date": null,
+      "requested_window": null,
+      "commit_outcome": "confirmed",
+      "confirmed_date": null,
+      "confirmed_window": null,
+      "pending_change": false,
+      "requires_revalidation": false,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence_quotes": []
+    },
+    "human_review_reasons": [],
+    "observed_slot_mentions": [],
+    "flight_recorder_events": [
+      {
+        "trace_id": "881cd547bb29",
+        "thread_id": "LIVE_SMOKE_1",
+        "event_type": "thread_received",
+        "elapsed_ms": 2.04,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "881cd547bb29",
+        "thread_id": "LIVE_SMOKE_1",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 2.08,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "881cd547bb29",
+        "thread_id": "LIVE_SMOKE_1",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 2.67,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [],
+          "model_mentions": [],
+          "name_hints_count": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "881cd547bb29",
+        "thread_id": "LIVE_SMOKE_1",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 2.77,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "881cd547bb29",
+        "thread_id": "LIVE_SMOKE_1",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 7.48,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0001"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "881cd547bb29",
+        "thread_id": "LIVE_SMOKE_1",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 7.75,
+        "stage": "identity_reconciliation",
+        "outcome": "resolved",
+        "metadata": {
+          "customer_id": "C0001",
+          "vehicle_reg": "KA05RY5217"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_SINGLE_GARAGE"
+      },
+      {
+        "trace_id": "881cd547bb29",
+        "thread_id": "LIVE_SMOKE_1",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 12.67,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "881cd547bb29",
+        "thread_id": "LIVE_SMOKE_1",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 12.73,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "881cd547bb29",
+        "thread_id": "LIVE_SMOKE_1",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 31.94,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "bf2950d4672b40bd",
+          "correlation_id": "881cd547bb29",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "881cd547bb29",
+        "thread_id": "LIVE_SMOKE_1",
+        "event_type": "llm_call_completed",
+        "elapsed_ms": 1299.07,
+        "stage": "semantic_extraction",
+        "outcome": "confirmed",
+        "metadata": {
+          "attempt": 1,
+          "latency_ms": 1278.58,
+          "prompt_tokens": 982,
+          "completion_tokens": 252,
+          "reasoning_tokens": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "881cd547bb29",
+        "thread_id": "LIVE_SMOKE_1",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 1300.56,
+        "stage": "policy",
+        "outcome": "escalation_triggered",
+        "metadata": {
+          "reason": "safety_risk"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_CURRENT_SAFETY_BACKSTOP"
+      },
+      {
+        "trace_id": "881cd547bb29",
+        "thread_id": "LIVE_SMOKE_1",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 1303.47,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "881cd547bb29",
+        "thread_id": "LIVE_SMOKE_1",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 1303.53,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "high"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_ESCALATION_HIGH"
+      },
+      {
+        "trace_id": "881cd547bb29",
+        "thread_id": "LIVE_SMOKE_1",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 1312.15,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "881cd547bb29",
+        "thread_id": "LIVE_SMOKE_1",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 1326.41,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00002",
+          "slot_id": null,
+          "status": "open",
+          "idempotent_replay": false,
+          "attempts": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "881cd547bb29",
+        "thread_id": "LIVE_SMOKE_1",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 1327.14,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "complaint",
+          "booking_status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00002",
+          "escalate": true,
+          "escalation_reason": "safety_risk",
+          "is_lead": false,
+          "needs_human": false,
+          "commit_outcome": "confirmed",
+          "identity_state": "resolved",
+          "safe_mode_reason": null,
+          "usage_available": true
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 982,
+      "completion_tokens": 252,
+      "reasoning_tokens": null,
+      "usage_available": true,
+      "tool_calls_recorded": 2
+    },
+    "safe_mode": {
+      "active": false,
+      "reason": null,
+      "degraded_escalation_applied": false
+    }
+  },
+  "workflow": {
+    "handover_status": "none",
+    "assigned_to": null,
+    "handover_note": null,
+    "handover_updated_at": null,
+    "sales_status": "not_applicable",
+    "sales_note": null,
+    "sales_updated_at": null,
+    "internal_notes": []
+  },
+  "workflow_events": []
+}

@@ -30,22 +30,24 @@ class LLMProviderError(RuntimeError):
         status_code: Optional[int] = None,
         retryable: bool = False,
         retry_after_s: Optional[float] = None,
+        usage: Optional["LLMUsage"] = None,
     ) -> None:
         self.category = category
         self.safe_message = safe_message
         self.status_code = status_code
         self.retryable = retryable
         self.retry_after_s = retry_after_s
+        self.usage = usage
         super().__init__(f"[{category.value}] {safe_message}")
 
 
 class LLMUsage(BaseModel):
     """Honest provider-reported token & attempt accounting."""
 
-    calls: int = 0
-    prompt_tokens: int = 0
-    completion_tokens: int = 0
-    reasoning_tokens: Optional[int] = None
+    calls: int = Field(default=0, ge=0)
+    prompt_tokens: int = Field(default=0, ge=0)
+    completion_tokens: int = Field(default=0, ge=0)
+    reasoning_tokens: Optional[int] = Field(default=None, ge=0)
     usage_available: bool = True
 
     def add(self, other: "LLMUsage") -> None:

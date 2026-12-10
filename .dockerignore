@@ -11,3 +11,7 @@ frontend/node_modules/
 agent/static/app/
 docs/screenshots/
 experiments/results/
+data/
+ai-logs/
+docs/audit/
+docs/history/

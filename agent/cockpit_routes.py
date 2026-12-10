@@ -3,10 +3,10 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
-import hmac
 import re
 import time
 import uuid
+import sqlite3
 from collections import deque
 from datetime import date, datetime, timedelta
 from typing import Literal, Optional
@@ -15,6 +15,7 @@ from fastapi import APIRouter, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
 
 from agent.cockpit import build_cockpit_snapshot
+from agent.conversation import ordered_thread
 from agent.cockpit_store import (
     LIVE_PROCESS_SESSION,
     SHARED_SAMPLE_SESSION,
@@ -25,6 +26,7 @@ from agent.cockpit_store import (
     QueueKey,
     SalesFollowUpStatus,
     CockpitWorkflowState,
+    SessionResetConflict,
 )
 from agent.config import Settings
 from agent.context import RequestContext
@@ -33,6 +35,8 @@ from agent.models import ActionOutcome, ThreadInput
 from agent.pipeline.action_guard import ActionGuardPipeline
 from agent.schema_validator import SchemaValidationError
 from agent.tools.client import MockToolsClient
+from agent.flight_recorder import JsonlExecutionReceiptSink, latest_receipts_by_thread
+from agent.llm.budget import AttemptLedger, PUBLIC_BUDGET
 from agent.security import advisor_authorized, advisor_login, AdvisorLogin, ADVISOR_COOKIE
 
 router = APIRouter(prefix="/api/cockpit", tags=["cockpit"])
@@ -126,6 +130,7 @@ def _resolve_visitor_session(request: Request, response: Response) -> str:
         samesite="lax",
         path="/",
         max_age=86400 * 7,
+        secure=request.app.state.settings.is_public_mode,
     )
     return new_sid
 
@@ -160,7 +165,7 @@ async def cockpit_meta(request: Request, response: Response) -> CockpitMetaRespo
         model=cfg.llm_model,
         quota_breaker_open=breaker_reason is not None,
         quota_breaker_reason="Daily AI quota reached; preserving requests via Safe Mode." if breaker_reason else None,
-        demo_mode_notice="Simulated dealership timeline (Jan 12–25, 2027). Saved samples come from verified dev_tune baseline runs.",
+        demo_mode_notice="Synthetic dealership timeline. Visitor records are private to the workspace; live runs share mock workshop capacity. Use mock details only, never real personal or financial information.",
         session_isolated=True,
     )
 
@@ -196,12 +201,14 @@ async def cockpit_handover(
 ) -> CockpitThreadRecord:
     sid = _resolve_visitor_session(request, response)
     store = _get_store(request)
+    generation = await store.session_generation(sid)
     rec = await store.update_handover(
         thread_id,
         session_id=sid,
         status=body.status,
         assigned_to=body.assigned_to.strip() if body.assigned_to else None,
         note=body.note.strip() if body.note else None,
+        expected_generation=generation,
     )
     if rec is None:
         raise HTTPException(status_code=404, detail=f"Thread {thread_id!r} not found.")
@@ -217,11 +224,13 @@ async def cockpit_sales_update(
 ) -> CockpitThreadRecord:
     sid = _resolve_visitor_session(request, response)
     store = _get_store(request)
+    generation = await store.session_generation(sid)
     rec = await store.update_sales(
         thread_id,
         session_id=sid,
         status=body.status,
         note=body.note.strip() if body.note else None,
+        expected_generation=generation,
     )
     if rec is None:
         raise HTTPException(status_code=404, detail=f"Thread {thread_id!r} not found.")
@@ -237,7 +246,8 @@ async def cockpit_add_note(
 ) -> CockpitThreadRecord:
     sid = _resolve_visitor_session(request, response)
     store = _get_store(request)
-    rec = await store.add_note(thread_id, session_id=sid, text=body.text, author=body.author)
+    generation = await store.session_generation(sid)
+    rec = await store.add_note(thread_id, session_id=sid, text=body.text, author=body.author, expected_generation=generation)
     if rec is None:
         raise HTTPException(status_code=404, detail=f"Thread {thread_id!r} not found.")
     return rec
@@ -341,6 +351,10 @@ def _enforce_public_sim_limits(request: Request, sid: str, payload_sig: str) -> 
 
     # Per-session 1h budget
     session_hits_map: dict[str, deque[float]] = getattr(request.app.state, "sim_session_hits", {})
+    for old_sid, hits in list(session_hits_map.items()):
+        if not hits or now_mono - hits[-1] >= 3600:
+            session_hits_map.pop(old_sid, None)
+            session_last.pop(old_sid, None)
     s_hits = session_hits_map.setdefault(sid, deque())
     while s_hits and (now_mono - s_hits[0]) >= 3600.0:
         s_hits.popleft()
@@ -364,6 +378,25 @@ async def cockpit_simulate(request: Request, response: Response, body: Simulator
     sid = _resolve_visitor_session(request, response)
     cfg: Settings = request.app.state.settings
     store = _get_store(request)
+    started_at = getattr(request.state, "started_at", time.monotonic())
+    remaining_s = max(0.001, cfg.request_deadline_s - (time.monotonic() - started_at))
+    try:
+        async with asyncio.timeout(remaining_s):
+            return await _execute_simulate(request, response, body, sid=sid, cfg=cfg, store=store, started_at=started_at)
+    except TimeoutError as exc:
+        raise HTTPException(status_code=504, detail="Simulator request deadline exceeded.") from exc
+
+
+async def _execute_simulate(
+    request: Request,
+    response: Response,
+    body: SimulatorRequest,
+    *,
+    sid: str,
+    cfg: Settings,
+    store: CockpitStore,
+    started_at: float,
+) -> CockpitThreadRecord:
 
     if len(body.messages) > cfg.cockpit_sim_max_messages:
         raise HTTPException(
@@ -376,6 +409,7 @@ async def cockpit_simulate(request: Request, response: Response, body: Simulator
             status_code=422,
             detail=f"Total conversation length ({total_chars} chars) exceeds demo cap ({cfg.cockpit_sim_max_chars} chars).",
         )
+    generation = await store.session_generation(sid)
 
     payload_sig = hashlib.sha256(body.model_dump_json().encode("utf-8")).hexdigest()[:12]
     _enforce_public_sim_limits(request, sid, payload_sig)
@@ -385,7 +419,7 @@ async def cockpit_simulate(request: Request, response: Response, body: Simulator
         prefix = f"SIM_{(body.scenario_id or 'CUSTOM').upper()[:12]}"
         tid = f"{prefix}_{payload_sig[:6]}"
     # Namespace internal execution key per visitor session so concurrent visitors never collide on mock-tools
-    scoped_tid = f"{tid}__{sid}"
+    scoped_tid = f"{tid}__{sid}__g{generation}"
 
     try:
         anchor_dt = datetime.fromisoformat(body.now)
@@ -432,7 +466,7 @@ async def cockpit_simulate(request: Request, response: Response, body: Simulator
             raise HTTPException(status_code=422, detail=str(exc)) from exc
     latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
 
-    th_obj = ThreadInput.model_validate(raw_thread)
+    th_obj = ordered_thread(raw_thread)
     snap = build_cockpit_snapshot(th_obj, artifacts)
     prompt_ver = f"{cfg.prompt_strategy}"
     try:
@@ -440,9 +474,12 @@ async def cockpit_simulate(request: Request, response: Response, body: Simulator
             await store.upsert_snapshot(
                 snap, session_id=sid, source_kind="live_simulator", sample_label="Live Simulator Run",
                 model_id=cfg.llm_model, prompt_version=prompt_ver, latency_ms=latency_ms,
+                expected_generation=generation,
             )
             rec = await store.get_thread(scoped_tid, session_id=sid)
-    except (TimeoutError, OSError):
+    except SessionResetConflict:
+        raise HTTPException(409, "This run finished after the demo was reset and was not saved. Any workshop action may still have completed.")
+    except (TimeoutError, OSError, sqlite3.Error):
         return CockpitThreadRecord(snapshot=snap, workflow=CockpitWorkflowState(), source_kind="live_simulator",
             sample_label="Live run; cockpit persistence unconfirmed", model_id=cfg.llm_model,
             prompt_version=prompt_ver, latency_ms=latency_ms)
@@ -459,3 +496,28 @@ async def cockpit_reset_demo(request: Request, response: Response) -> dict[str, 
     store = _get_store(request)
     count = await store.reset_session_demo(sid)
     return {"seeded_count": count, "session_reset_only": True}
+
+
+@router.get("/receipts")
+async def cockpit_execution_receipts(request: Request):
+    """Advisor-only retrieval of durable run-scoped execution receipts (separate from UI retention)."""
+    if not advisor_authorized(request):
+        raise HTTPException(403, "Advisor authentication required for execution receipts.")
+    sink = getattr(request.app.state, "receipt_sink", None)
+    if isinstance(sink, JsonlExecutionReceiptSink):
+        by_thread = await asyncio.to_thread(latest_receipts_by_thread, sink.path)
+        return {"count": len(by_thread), "items": by_thread}
+    return {"count": 0, "items": {}}
+
+
+@router.get("/attempts")
+async def cockpit_provider_attempts(request: Request):
+    """Advisor-only retrieval of durable per-attempt provider lifecycle records."""
+    if not advisor_authorized(request):
+        raise HTTPException(403, "Advisor authentication required for attempt ledger.")
+    scope = PUBLIC_BUDGET.get()
+    ledger = scope[0] if scope else getattr(request.app.state, "attempt_ledger", None)
+    if isinstance(ledger, AttemptLedger):
+        rows = await asyncio.to_thread(ledger.list_attempts)
+        return {"count": len(rows), "items": rows}
+    return {"count": 0, "items": []}

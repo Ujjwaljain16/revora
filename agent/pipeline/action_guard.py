@@ -1,17 +1,26 @@
 """ActionGuard — deterministic policy invariants, temporal/vehicle reconciliation, and safe execution."""
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime, timezone
 import asyncio
+import json
+import logging
 import time
 from typing import Optional
 
+logger = logging.getLogger("revora.action_guard")
+
 from agent.config import Settings
+from agent.conversation import ordered_thread
 from agent.context import RequestContext
-from agent.deterministic.identity import norm_reg, reconcile_identity
+from agent.deterministic.identity import norm_reg, reconcile_identity, ground_identity_hints
+from agent.deterministic.sales import sales_quote_is_active
 from agent.deterministic.injection_scanner import (
     find_escalation_evidence_spans,
     scan_high_risk_escalation,
+    scan_current_safety_risk,
+    scan_current_legal_threat,
+    scan_direct_abuse,
     scan_messages_for_injection,
 )
 from agent.deterministic.temporal import (
@@ -20,7 +29,7 @@ from agent.deterministic.temporal import (
     recover_booking_slot_candidates,
     resolve_temporal_expression,
 )
-from agent.flight_recorder import NullTraceSink, TraceSink
+from agent.flight_recorder import NullTraceSink, TraceSink, classify_storage_error, format_persistence_diagnostic
 from agent.models import (
     ActionOutcome,
     BookingOutput,
@@ -63,9 +72,7 @@ def _verify_customer_quote(
     if not quote or not quote.strip():
         return None
     q = quote.strip()
-    msgs = [m for m in thread.messages if m.sender == "customer"]
-    if preferred_msg_id:
-        msgs.sort(key=lambda m: 0 if m.id == preferred_msg_id else 1)
+    msgs = [m for m in thread.messages if m.sender == "customer" and (not preferred_msg_id or m.id == preferred_msg_id)]
 
     for m in msgs:
         idx = m.text.find(q)
@@ -124,6 +131,31 @@ class ActionGuardPipeline:
         # Acknowledged slot metadata only; never used to skip server-side ticket creation.
         self._confirmed_reservations: dict[str, RequestedSlotOutput] = {}
 
+    async def _save_trace_safely(self, *, ctx: RequestContext, thread_id: str) -> tuple[bool, Optional[str]]:
+        try:
+            if ctx.remaining_s() <= .01:
+                raise TimeoutError("No receipt persistence budget remains")
+            async with asyncio.timeout(min(2.0, ctx.remaining_s() - .01)):
+                await self._trace_sink.save_trace(
+                    ctx.trace_id,
+                    thread_id,
+                    ctx.recorder.events,
+                    ctx.recorder.evidence,
+                )
+            return True, None
+        except Exception as exc:
+            err_cat = classify_storage_error(exc)
+            logger.error(
+                format_persistence_diagnostic(
+                    event="execution_receipt_persistence_failed",
+                    correlation_id=ctx.trace_id,
+                    thread_id=thread_id,
+                    stage="execution_receipt_persist",
+                    error_category=err_cat,
+                )
+            )
+            return False, err_cat
+
     async def process_thread(
         self,
         raw_payload: dict,
@@ -137,24 +169,37 @@ class ActionGuardPipeline:
                              commit_reserve_s=self._settings.commit_reserve_s,
                              trace_id=trace_id, started_at=started_at)
         self._validator.validate_thread(raw_payload)
-        thread = ThreadInput.model_validate(raw_payload)
+        thread = ordered_thread(raw_payload)
         try:
             async with asyncio.timeout(ctx.remaining_s()):
                 async with self._coordinator.acquire(thread.dealership, thread.thread_id):
                     return await self._process_locked(thread, ctx=ctx)
         except TimeoutError:
             # An in-flight commit may have reached the server. Never fabricate an acknowledgement.
-            ctx.record("request_deadline_exhausted", stage="deadline", outcome="unknown")
+            ctx.record("request_deadline_exhausted", stage="deadline", outcome="unknown",
+                       metadata={"intent": "other", "booking_status": "not_needed", "needs_human": True,
+                                 "commit_outcome": ActionOutcome.COMMIT_OUTCOME_UNKNOWN.value,
+                                 "identity_state": IdentityState.LOOKUP_UNAVAILABLE.value,
+                                 "safe_mode_reason": "request_deadline_exhausted", "usage_available": False})
+            esc, reason, _ = scan_high_risk_escalation(thread.messages)
+            usage = UsageOutput(
+                llm_calls=sum(e.event_type == "provider_http_attempt_started" for e in ctx.recorder.events),
+                prompt_tokens=sum(e.metadata.get("prompt_tokens", 0) for e in ctx.recorder.events if e.event_type in ("llm_call_completed", "llm_call_failed")),
+                completion_tokens=sum(e.metadata.get("completion_tokens", 0) for e in ctx.recorder.events if e.event_type in ("llm_call_completed", "llm_call_failed")))
+            r_ok, r_err = await self._save_trace_safely(ctx=ctx, thread_id=thread.thread_id)
             return ProcessArtifacts(
                 ticket=TicketOutput(thread_id=thread.thread_id, intent="other", vehicle=VehicleOutput(),
-                    issue_category="none", urgency="low", mood="neutral", requested_slot=None,
-                    booking=BookingOutput(status="not_needed"), escalation=EscalationOutput(escalate=False, reason="none"),
-                    sales_lead=SalesLeadOutput(is_lead=False, interest="none"), injection_detected=False,
-                    needs_human=True, usage=UsageOutput(llm_calls=sum(e.event_type == "llm_call_started" for e in ctx.recorder.events),
-                                                       prompt_tokens=0, completion_tokens=0)),
+                    issue_category="none", urgency="high" if esc else "low", mood="neutral", requested_slot=None,
+                    booking=BookingOutput(status="not_needed"), escalation=EscalationOutput(escalate=esc, reason=reason),
+                    sales_lead=SalesLeadOutput(is_lead=False, interest="none"),
+                    injection_detected=scan_messages_for_injection(thread.messages).suspicious,
+                    needs_human=True, usage=usage),
+                raw_proposal=SemanticProposal(inference_error="request_deadline_exhausted", usage_available=False,
+                    llm_calls=usage.llm_calls, prompt_tokens=usage.prompt_tokens, completion_tokens=usage.completion_tokens),
                 events=ctx.recorder.events, evidence=ctx.recorder.evidence,
                 identity_state=IdentityState.LOOKUP_UNAVAILABLE, commit_outcome=ActionOutcome.COMMIT_OUTCOME_UNKNOWN,
-                safe_mode_reason="request_deadline_exhausted")
+                safe_mode_reason="request_deadline_exhausted",
+                receipt_persisted=r_ok, receipt_error_category=r_err)
 
     async def _process_locked(
         self,
@@ -193,6 +238,10 @@ class ActionGuardPipeline:
 
         # 3. Semantic extraction proposal (M1 stub / M2 LLM)
         proposal = await self._extractor.extract(ctx, thread, identity, inj_scan)
+        grounded_reg, grounded_model, grounded_name = ground_identity_hints(
+            thread.messages, proposal.vehicle_reg_mention, proposal.vehicle_model_mention, proposal.customer_name_hint)
+        proposal = proposal.model_copy(update={"vehicle_reg_mention": grounded_reg,
+            "vehicle_model_mention": grounded_model, "customer_name_hint": grounded_name})
 
         # Re-run vehicle/identity disambiguation if proposal surfaced a new reg/model/intent hint
         if (
@@ -223,6 +272,13 @@ class ActionGuardPipeline:
         injection_detected = bool(inj_scan.suspicious or proposal.injection_detected)
         intent = proposal.intent
         needs_human = proposal.needs_human
+        ambiguous_message_ids = len({m.id for m in thread.messages}) != len(thread.messages)
+        if ambiguous_message_ids:
+            needs_human = True
+            ctx.record("message_references_ambiguous", stage="policy", outcome="review")
+        if identity.lookup_had_transient_failure:
+            needs_human = True
+            ctx.record("identity_review_required", stage="policy", outcome="partial_lookup_unavailable")
         if needs_human:
             ctx.record("semantic_review_required", stage="policy", outcome="review",
                        metadata={"reason": proposal.ambiguity_reason or "semantic_abstention"})
@@ -280,6 +336,15 @@ class ActionGuardPipeline:
             ctx.record("policy_check_adjusted", stage="policy", outcome="adjusted", rule_id=issue_rule)
 
         escalation, esc_rule = _resolve_escalation(proposal)
+        if scan_current_legal_threat(thread.messages):
+            escalation = EscalationOutput(escalate=True, reason="legal_threat")
+            esc_rule = "RULE_CURRENT_LEGAL_BACKSTOP"
+        elif escalation.reason != "legal_threat" and scan_current_safety_risk(thread.messages):
+            escalation = EscalationOutput(escalate=True, reason="safety_risk")
+            esc_rule = "RULE_CURRENT_SAFETY_BACKSTOP"
+        elif not escalation.escalate and scan_direct_abuse(thread.messages):
+            escalation = EscalationOutput(escalate=True, reason="angry")
+            esc_rule = "RULE_DIRECT_ABUSE_BACKSTOP"
         if proposal.inference_error is not None and not escalation.escalate:
             deg_esc, deg_reason, deg_rule = scan_high_risk_escalation(thread.messages)
             if deg_esc:
@@ -296,6 +361,11 @@ class ActionGuardPipeline:
 
         # Record ThreadSense slot revisions & escalation quote provenance
         for rev in proposal.slot_revisions:
+            source = next((m for m in thread.messages if m.id == rev.msg_id and m.sender == rev.speaker
+                           and rev.raw_expression and rev.raw_expression in m.text), None)
+            if source is None:
+                ctx.record("evidence_rejected", stage="policy", outcome="ungrounded_revision")
+                continue
             ctx.add_evidence(
                 EvidenceItem(
                     msg_id=rev.msg_id,
@@ -425,9 +495,9 @@ class ActionGuardPipeline:
         # Sales lead quote verification (existence in customer text)
         sales_lead = SalesLeadOutput(is_lead=False, interest="none", evidence=[])
         verified_sales_ev: Optional[EvidenceItem] = None
-        if proposal.sales_is_lead and proposal.sales_interest != "none":
+        if proposal.sales_is_lead and proposal.sales_interest != "none" and not ambiguous_message_ids:
             ev = _verify_customer_quote(thread, proposal.sales_quote, proposal.sales_msg_id)
-            if ev and ev.exact_quote:
+            if ev and ev.exact_quote and sales_quote_is_active(thread, ev, proposal.sales_interest):
                 verified_sales_ev = ev
                 ctx.add_evidence(ev)
                 sales_lead = SalesLeadOutput(
@@ -546,11 +616,15 @@ class ActionGuardPipeline:
                 window=requested_slot.window,
             )
             if slot_res.outcome == ActionOutcome.CONFIRMED and slot_res.slot:
-                if slot_res.slot.available:
+                if (slot_res.slot.available and slot_res.slot.remaining > 0
+                    and slot_res.slot.date == requested_slot.date and slot_res.slot.window == requested_slot.window):
                     target_slot_id = slot_res.slot.slot_id
                     checked_reservation = RequestedSlotOutput(date=slot_res.slot.date, window=slot_res.slot.window)
                 else:
                     target_slot_id = None
+                    if slot_res.slot.date != requested_slot.date or slot_res.slot.window != requested_slot.window:
+                        needs_human = True
+                        ctx.record("slot_response_mismatch", stage="slot_check", outcome="blocked")
             elif slot_res.outcome == ActionOutcome.TEMPORARILY_UNAVAILABLE:
                 target_slot_id = None
                 needs_human = True
@@ -674,14 +748,43 @@ class ActionGuardPipeline:
 
         ticket_dict = ticket.model_dump(mode="json")
         self._validator.validate_ticket(ticket_dict)
-        ctx.record("final_response_validated", stage="egress", outcome="valid")
-
-        await self._trace_sink.save_trace(
-            ctx.trace_id,
-            thread.thread_id,
-            ctx.recorder.events,
-            ctx.recorder.evidence,
+        # Final proof boundary: every quoted message reference must be unique,
+        # have the correct speaker and point to the actual original substring.
+        grounded = []
+        for ev in ctx.recorder.evidence:
+            if ev.msg_id is None:
+                grounded.append(ev)
+                continue
+            sources = [m for m in thread.messages if m.id == ev.msg_id]
+            if len(sources) != 1 or sources[0].sender != ev.speaker or not ev.exact_quote or ev.exact_quote not in sources[0].text:
+                continue
+            source = sources[0]
+            start = ev.char_start if ev.char_start is not None else source.text.find(ev.exact_quote)
+            end = ev.char_end if ev.char_end is not None else start + len(ev.exact_quote)
+            if 0 <= start < end <= len(source.text) and source.text[start:end] == ev.exact_quote:
+                grounded.append(ev.model_copy(update={"char_start": start, "char_end": end}))
+        ctx.recorder.evidence = grounded
+        ctx.record(
+            "final_response_validated",
+            stage="egress",
+            outcome="valid",
+            metadata={
+                "intent": intent,
+                "booking_status": booking_status,
+                "slot_id": final_slot_id,
+                "ticket_id": final_ticket_id,
+                "escalate": escalation.escalate,
+                "escalation_reason": escalation.reason,
+                "is_lead": sales_lead.is_lead,
+                "needs_human": needs_human,
+                "commit_outcome": commit_res.outcome.value,
+                "identity_state": identity.state.value,
+                "safe_mode_reason": proposal.inference_error,
+                "usage_available": proposal.usage_available,
+            },
         )
+
+        receipt_ok, receipt_err = await self._save_trace_safely(ctx=ctx, thread_id=thread.thread_id)
 
         return ProcessArtifacts(
             ticket=ticket,
@@ -694,4 +797,6 @@ class ActionGuardPipeline:
             safe_mode_reason=proposal.inference_error,
             pending_reservation_change=bool(reservation_conflict),
             confirmed_reservation=self._confirmed_reservations.get(final_slot_id or ""),
+            receipt_persisted=receipt_ok,
+            receipt_error_category=receipt_err,
         )

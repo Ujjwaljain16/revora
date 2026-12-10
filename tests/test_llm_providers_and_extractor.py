@@ -146,7 +146,7 @@ async def test_gemini_and_groq_valid_responses_and_usage_accounting():
         assert res.parsed_json is not None and res.parsed_json["intent"] == "service_booking"
         assert res.usage.calls == 1
         assert res.usage.prompt_tokens == 510
-        assert res.usage.completion_tokens == 140
+        assert res.usage.completion_tokens == 172  # 140 visible + 32 thoughts, counted once
         assert res.usage.reasoning_tokens == 32
         assert res.usage.usage_available is True
 

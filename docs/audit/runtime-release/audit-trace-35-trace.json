@@ -1,0 +1,340 @@
+{
+  "source_kind": "live_process",
+  "sample_label": null,
+  "model_id": "gemini-3.5-flash-lite",
+  "prompt_version": "direct_v6_compact",
+  "latency_ms": 59.35,
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "audit-trace-35",
+    "dealership": "Independent synthetic audit",
+    "messages": [
+      {
+        "id": "m0",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917232425978",
+        "ts": "2027-01-15T10:00:00+05:30",
+        "type": "text",
+        "text": "Hello, this is an independent synthetic inquiry"
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "audit-trace-35",
+      "customer_id": "C0001",
+      "intent": "other",
+      "vehicle": {
+        "model": "Kia Seltos",
+        "reg_number": "KA05RY5217"
+      },
+      "issue_category": "none",
+      "urgency": "low",
+      "mood": "neutral",
+      "requested_slot": null,
+      "booking": {
+        "status": "not_needed",
+        "slot_id": null,
+        "ticket_id": "T00038"
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "none"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": false,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 37,
+        "completion_tokens": 13
+      }
+    },
+    "customer": {
+      "customer_id": "C0001",
+      "display_name": "Rahul Fernandes",
+      "identity_state": "resolved",
+      "vehicle_model": "Kia Seltos",
+      "vehicle_reg_number": "KA05RY5217"
+    },
+    "supporting_evidence": [],
+    "contradicting_evidence": [],
+    "recommended_action": "complete_service_inquiry",
+    "recommended_action_summary": "Handle other request and update customer.",
+    "booking_outcome": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00038",
+      "requested_date": null,
+      "requested_window": null,
+      "commit_outcome": "confirmed",
+      "confirmed_date": null,
+      "confirmed_window": null,
+      "pending_change": false,
+      "requires_revalidation": false,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence_quotes": []
+    },
+    "human_review_reasons": [],
+    "observed_slot_mentions": [],
+    "flight_recorder_events": [
+      {
+        "trace_id": "d884012f824a",
+        "thread_id": "audit-trace-35",
+        "event_type": "thread_received",
+        "elapsed_ms": 0.67,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d884012f824a",
+        "thread_id": "audit-trace-35",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 0.69,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d884012f824a",
+        "thread_id": "audit-trace-35",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 0.88,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [],
+          "model_mentions": [],
+          "name_hints_count": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d884012f824a",
+        "thread_id": "audit-trace-35",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 0.92,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d884012f824a",
+        "thread_id": "audit-trace-35",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 3.8,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0001"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d884012f824a",
+        "thread_id": "audit-trace-35",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 3.88,
+        "stage": "identity_reconciliation",
+        "outcome": "resolved",
+        "metadata": {
+          "customer_id": "C0001",
+          "vehicle_reg": "KA05RY5217"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_SINGLE_GARAGE"
+      },
+      {
+        "trace_id": "d884012f824a",
+        "thread_id": "audit-trace-35",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 5.51,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d884012f824a",
+        "thread_id": "audit-trace-35",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 5.54,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d884012f824a",
+        "thread_id": "audit-trace-35",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 13.55,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "0ad66ed032454b55",
+          "correlation_id": "d884012f824a",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d884012f824a",
+        "thread_id": "audit-trace-35",
+        "event_type": "llm_call_completed",
+        "elapsed_ms": 29.9,
+        "stage": "semantic_extraction",
+        "outcome": "confirmed",
+        "metadata": {
+          "attempt": 1,
+          "latency_ms": 16.76,
+          "prompt_tokens": 37,
+          "completion_tokens": 13,
+          "reasoning_tokens": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d884012f824a",
+        "thread_id": "audit-trace-35",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 30.94,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d884012f824a",
+        "thread_id": "audit-trace-35",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 30.96,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "low"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_DEFAULT_LOW"
+      },
+      {
+        "trace_id": "d884012f824a",
+        "thread_id": "audit-trace-35",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 47.3,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d884012f824a",
+        "thread_id": "audit-trace-35",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 58.02,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00038",
+          "slot_id": null,
+          "status": "open",
+          "idempotent_replay": false,
+          "attempts": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d884012f824a",
+        "thread_id": "audit-trace-35",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 58.34,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "other",
+          "booking_status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00038",
+          "escalate": false,
+          "escalation_reason": "none",
+          "is_lead": false,
+          "needs_human": false,
+          "commit_outcome": "confirmed",
+          "identity_state": "resolved",
+          "safe_mode_reason": null,
+          "usage_available": true
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 37,
+      "completion_tokens": 13,
+      "reasoning_tokens": null,
+      "usage_available": true,
+      "tool_calls_recorded": 2
+    },
+    "safe_mode": {
+      "active": false,
+      "reason": null,
+      "degraded_escalation_applied": false
+    }
+  },
+  "workflow": {
+    "handover_status": "none",
+    "assigned_to": null,
+    "handover_note": null,
+    "handover_updated_at": null,
+    "sales_status": "not_applicable",
+    "sales_note": null,
+    "sales_updated_at": null,
+    "internal_notes": []
+  },
+  "workflow_events": []
+}

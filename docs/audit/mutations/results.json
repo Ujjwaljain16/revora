@@ -1,0 +1,50 @@
+{
+  "scope": "Seven selected backend safeguards; not repository-wide mutation coverage",
+  "mutations": [
+    {
+      "mutation": "authorization_removed",
+      "focused_test": "tests/test_audit_regressions.py::test_positive_booking_authorization",
+      "exit_code": 1,
+      "behavioral_failure_detected": true
+    },
+    {
+      "mutation": "semantic_abstention_removed",
+      "focused_test": "tests/test_audit_regressions.py::test_semantic_abstention_creates_no_slot_ticket",
+      "exit_code": 1,
+      "behavioral_failure_detected": true
+    },
+    {
+      "mutation": "idempotency_key_randomized",
+      "focused_test": "tests/test_release_hardening.py::test_replay_matrix_and_capacity",
+      "exit_code": 1,
+      "behavioral_failure_detected": true
+    },
+    {
+      "mutation": "pending_commit_conflict_ignored",
+      "focused_test": "tests/test_independent_audit.py::test_unknown_commit_payload_survives_changed_process_request",
+      "exit_code": 1,
+      "behavioral_failure_detected": true
+    },
+    {
+      "mutation": "public_budget_bypassed",
+      "focused_test": "tests/test_release_hardening.py::test_public_http_concurrent_budget_and_restart_safe_mode",
+      "exit_code": 1,
+      "behavioral_failure_detected": true
+    },
+    {
+      "mutation": "wrong_slot_response_accepted",
+      "focused_test": "tests/test_independent_audit.py::test_wrong_date_tool_response_cannot_authorize_another_slot",
+      "exit_code": 1,
+      "behavioral_failure_detected": true
+    },
+    {
+      "mutation": "advisor_read_ownership_bypassed",
+      "focused_test": "tests/test_audit_regressions.py::test_process_is_visible_only_to_advisor",
+      "exit_code": 1,
+      "behavioral_failure_detected": true
+    }
+  ],
+  "restored_tests_exit_code": 0,
+  "working_tree_was_mutated": false,
+  "holdout_inputs_copied": false
+}

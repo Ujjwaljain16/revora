@@ -314,3 +314,5 @@ class ProcessArtifacts(BaseModel):
     safe_mode_reason: Optional[str] = None
     pending_reservation_change: bool = False
     confirmed_reservation: Optional[RequestedSlotOutput] = None
+    receipt_persisted: bool = False
+    receipt_error_category: Optional[str] = None

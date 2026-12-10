@@ -1,0 +1,34 @@
+{
+  "thread_id": "audit-trace-58",
+  "customer_id": "C0001",
+  "intent": "other",
+  "vehicle": {
+    "model": "Kia Seltos",
+    "reg_number": "KA05RY5217"
+  },
+  "issue_category": "none",
+  "urgency": "low",
+  "mood": "neutral",
+  "requested_slot": null,
+  "booking": {
+    "status": "not_needed",
+    "slot_id": null,
+    "ticket_id": "T00062"
+  },
+  "escalation": {
+    "escalate": false,
+    "reason": "none"
+  },
+  "sales_lead": {
+    "is_lead": false,
+    "interest": "none",
+    "evidence": []
+  },
+  "injection_detected": false,
+  "needs_human": false,
+  "usage": {
+    "llm_calls": 1,
+    "prompt_tokens": 37,
+    "completion_tokens": 13
+  }
+}

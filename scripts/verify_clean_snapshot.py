@@ -8,6 +8,10 @@ import tempfile
 from scripts.freeze_release import ROOT, fingerprint
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out-dir", type=Path, default=ROOT / "docs/verification")
+    args = parser.parse_args()
     digest, files = fingerprint()
     with tempfile.TemporaryDirectory() as temporary:
         stage = Path(temporary)
@@ -19,7 +23,8 @@ if __name__ == "__main__":
         env = {k:v for k,v in os.environ.items() if not any(x in k.upper() for x in ["API_KEY","AUTH_TOKEN","DEMO_TOKEN"])}
         result = subprocess.run(["docker","compose","--project-directory",str(stage),"-p","revora-clean-snapshot",
             "-f",str(stage/"docker-compose.yml"),"build","--no-cache"],env=env,capture_output=True,text=True,encoding="utf-8",errors="replace")
-    out = ROOT / "docs/verification"
+    out = args.out_dir
+    out.mkdir(parents=True, exist_ok=True)
     (out/"clean-snapshot-build.txt").write_text(result.stdout+result.stderr,encoding="utf-8")
     summary = {"source_tree_sha256":digest,"fingerprinted_inputs":len(files),"env_file_present":False,
         "local_node_modules_present":False,"exit_code":result.returncode,

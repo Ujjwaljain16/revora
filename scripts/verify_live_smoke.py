@@ -8,6 +8,7 @@ from pathlib import Path
 import secrets
 import subprocess
 import tempfile
+import uuid
 
 import httpx
 
@@ -39,7 +40,7 @@ def verify():
       MIN_DELAY_MS: "0"
       MAX_DELAY_MS: "0"
 ''', encoding="utf-8")
-        command = ["docker", "compose", "-p", "revora-audit-smoke", "-f", "docker-compose.yml", "-f", str(override)]
+        command = ["docker", "compose", "-p", "revora-audit-smoke-"+uuid.uuid4().hex[:8], "-f", "docker-compose.yml", "-f", str(override)]
         runs = []
         validator = OfficialSchemaValidator(ROOT / "schema")
         try:
@@ -57,6 +58,8 @@ def verify():
                     response.raise_for_status()
                     ticket = response.json()
                     validator.validate_ticket(ticket)
+                    if response.headers.get("X-Revora-Trace-Persisted") != "true":
+                        raise RuntimeError("Live smoke trace was not retained")
                     record = client.get(f"/api/cockpit/threads/LIVE_SMOKE_{index}", headers={"X-Revora-Advisor-Token":env["ADVISOR_AUTH_TOKEN"]}).json()
                     safe = record["snapshot"]["safe_mode"]["active"]
                     (OUT / f"live-smoke-receipt-{index}.json").write_text(json.dumps(record,indent=2),encoding="utf-8")
@@ -74,7 +77,7 @@ def verify():
             state = json.loads(tool_receipt.stdout)
             (OUT / "live-smoke-tool-state.json").write_text(json.dumps(state,indent=2),encoding="utf-8")
             passed = len(runs) == 2 and not any(r["safe_mode"] for r in runs)
-            passed = passed and runs[0]["booking_status"] == "booked" and runs[1]["escalation"]["escalate"]
+            passed = passed and runs[0]["booking_status"] == "booked" and runs[1]["escalation"]["reason"] == "safety_risk"
             passed = passed and len(state["tickets"]) == 2 and sum(bool(t["slot_id"]) for t in state["tickets"]) == 1
             return {"status":"passed" if passed else "blocked", "provider":cfg.llm_provider, "model":cfg.llm_model,
                     "maximum_provider_attempts":2, "runs":runs}
@@ -83,6 +86,13 @@ def verify():
 
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out-dir", type=Path, default=OUT)
+    OUT = parser.parse_args().out_dir
+    OUT.mkdir(parents=True, exist_ok=True)
+    if (OUT / "live-smoke.json").exists():
+        raise SystemExit("Smoke result exists; preserve it and choose a fresh --out-dir")
     result = verify()
     (OUT / "live-smoke.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(json.dumps(result, indent=2))

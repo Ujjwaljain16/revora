@@ -18,3 +18,5 @@ agent/static/app/
 .playwright/
 playwright-report/
 test-results/
+data/
+*.receipts.jsonl

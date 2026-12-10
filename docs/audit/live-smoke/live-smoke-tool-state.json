@@ -1,0 +1,29 @@
+{
+  "count": 2,
+  "tickets": [
+    {
+      "ticket_id": "T00001",
+      "slot_id": "S0116A",
+      "status": "booked",
+      "thread_id": "LIVE_SMOKE_0",
+      "customer_id": "C0001",
+      "intent": "service_booking",
+      "summary": "intent=service_booking; issue=periodic_service; urg=high",
+      "escalate": false,
+      "idempotency_key": "revora-v1-d9e5f13d80121f97be318463",
+      "created_at": "2026-12-10T06:08:22.722467+00:00"
+    },
+    {
+      "ticket_id": "T00002",
+      "slot_id": null,
+      "status": "open",
+      "thread_id": "LIVE_SMOKE_1",
+      "customer_id": "C0001",
+      "intent": "complaint",
+      "summary": "intent=complaint; issue=brakes; urg=high",
+      "escalate": true,
+      "idempotency_key": "revora-v1-16ca60d3a0c1100d59a30311",
+      "created_at": "2026-12-10T06:08:24.093457+00:00"
+    }
+  ]
+}

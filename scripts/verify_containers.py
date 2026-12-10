@@ -141,6 +141,10 @@ def verify():
 
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out-dir", type=Path, default=OUT)
+    OUT = parser.parse_args().out_dir
     OUT.mkdir(parents=True, exist_ok=True)
     try:
         result = verify()
