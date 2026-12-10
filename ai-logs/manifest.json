@@ -1,27 +1,27 @@
 {
-  "exported_at_utc": "2026-12-10T06:18:15.185655+00:00",
+  "exported_at_utc": "2026-12-10T06:23:03.548141+00:00",
   "sources": [
     {
       "source_kind": "antigravity",
       "source_basename": "transcript.jsonl",
-      "source_sha256": "7cbb448c6e69cc727d0dd4e556e965de34705e740a39f80791c4686f6bbf80e6",
-      "source_bytes_at_export": 3130130,
+      "source_sha256": "3948d7d29024b387850e94a4935c36bac43ae11abe196eb324a91cc75df9f0b5",
+      "source_bytes_at_export": 3158155,
       "export": "session_transcript_sanitized.jsonl",
-      "export_sha256": "7e99198928a736f39194b0b9cd85fc9f94e6be8140e90f7b7b0f15971644b0cc",
-      "records": 1623,
+      "export_sha256": "cdbde5a592ba562fea25ac3c9a083e576c23ec59695dca1329f8834acfb348ce",
+      "records": 1638,
       "incomplete_or_invalid_records_not_exported": 0,
       "internal_only_records_omitted": 85
     },
     {
       "source_kind": "codex",
       "source_basename": "rollout-2026-12-10T01-06-06-01a25c4e-50fe-70c2-bd9b-10d690db0ef9.jsonl",
-      "source_sha256": "ff97671b3124386378e822624a0ddc082a41664eee379a634c4dbf1427a5a5c8",
-      "source_bytes_at_export": 11314598,
+      "source_sha256": "c71fa4a5936c96147c64788bec094b4caf3231a0e3e69e644d86db3a1800a04a",
+      "source_bytes_at_export": 11477961,
       "export": "codex_session_01_sanitized.jsonl",
-      "export_sha256": "a2142061c414c92bd6c22a3ff6a680daf9aa1f93f8fb0af72d9541c56d658739",
-      "records": 900,
+      "export_sha256": "72f7463c02ee9e65c4069146e154130ca16635f330a394a20c161e15856edf7f",
+      "records": 913,
       "incomplete_or_invalid_records_not_exported": 0,
-      "internal_only_records_omitted": 1893
+      "internal_only_records_omitted": 1914
     },
     {
       "source_kind": "codex",
@@ -70,13 +70,13 @@
     {
       "source_kind": "codex",
       "source_basename": "rollout-2026-12-10T11-46-18-01a25e98-6e75-7cc3-81b8-12eca0621fa7.jsonl",
-      "source_sha256": "cb78a3972ae9ddd2b97bf4b60d04f133587adc0db3ed9bdebaee3b9c2300ab70",
-      "source_bytes_at_export": 352453,
+      "source_sha256": "8d353f552c6ddf198f2af35b9f17f69edca8f47e093fa1f8c78d8772cb2d1ae6",
+      "source_bytes_at_export": 405012,
       "export": "codex_session_06_sanitized.jsonl",
-      "export_sha256": "5217913cb453d346d6562c2894a6fe018539226cf0698179221005f846182466",
-      "records": 9,
+      "export_sha256": "c711a7892a8a44df1ae3b68f22acb53405ecdbe82aefeb46a08d0798e02b5923",
+      "records": 10,
       "incomplete_or_invalid_records_not_exported": 0,
-      "internal_only_records_omitted": 47
+      "internal_only_records_omitted": 52
     }
   ],
   "transformation": "Preserve original user-visible messages/tool records in order; redact secrets and local user paths; omit internal-only prompts/telemetry; no invented turns or retrospective summaries.",
