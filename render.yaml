@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: revora
+    runtime: docker
+    dockerfilePath: ./Dockerfile.render
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DEPLOYMENT_MODE
+        value: public_demo
+      - key: PUBLIC_DEMO_MODE
+        value: "true"
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_MODEL
+        value: gemini-3.5-flash-lite
+      - key: LLM_API_KEY
+        sync: false
+      - key: PROCESS_AUTH_TOKEN
+        generateValue: true
+      - key: ADVISOR_AUTH_TOKEN
+        generateValue: true
+      - key: COCKPIT_DB_PATH
+        value: /tmp/revora_data/cockpit.db
+      - key: PUBLIC_BUDGET_DB_PATH
+        value: /tmp/revora_data/public_budget.db
+      - key: EXECUTION_RECEIPTS_PATH
+        value: /tmp/revora_data/execution-receipts.jsonl
+      - key: ATTEMPT_LEDGER_DB_PATH
+        value: /tmp/revora_data/attempts.db
+      - key: COCKPIT_SIM_GLOBAL_DAILY_LLM_CAP
+        value: "120"
+      - key: COCKPIT_SIM_REVIEWER_RESERVE_CALLS
+        value: "20"
