@@ -1,0 +1,11 @@
+# Explicit public overlay. Required tokens are injected at runtime, never included in the image.
+# Run: docker compose -f docker-compose.yml -f docker-compose.public.yml up --build
+services:
+  agent:
+    environment:
+      DEPLOYMENT_MODE: public_demo
+      PUBLIC_DEMO_MODE: "true"
+      PROCESS_AUTH_TOKEN: ${PROCESS_AUTH_TOKEN:?Public mode requires PROCESS_AUTH_TOKEN}
+      ADVISOR_AUTH_TOKEN: ${ADVISOR_AUTH_TOKEN:?Public mode requires ADVISOR_AUTH_TOKEN}
+  mock-tools:
+    ports: !reset []

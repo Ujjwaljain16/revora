@@ -56,9 +56,50 @@ class Settings(BaseSettings):
         "threadsense_v2_compact",
         "direct_v3_compact",
         "direct_v4_compact",
-    ] = "direct_v4_compact"
+        "direct_v5_compact",
+        "direct_v6_compact",
+    ] = "direct_v6_compact"
     context_mode: Literal["A_conv_only", "B_crm", "C_crm_norm"] = "A_conv_only"
     enable_targeted_verification: bool = True
 
     # Assumed urgency for days 7-9 (unspecified in ticket.schema.json)
     urgency_days_7_to_9: Literal["low", "medium", "high"] = "medium"
+
+    # Cockpit persistence & demo simulator guardrails
+    cockpit_db_path: str = "data/revora_cockpit.db"
+    cockpit_seed_samples: bool = True
+    cockpit_sim_max_messages: int = 10
+    cockpit_sim_max_chars: int = 2000
+    cockpit_sim_min_interval_s: float = 1.5
+    cockpit_sim_global_rpm: int = 8
+    cockpit_sim_session_hourly_limit: int = 15
+    cockpit_sim_global_daily_llm_cap: int = 120
+    cockpit_sim_reviewer_reserve_calls: int = 20
+    cockpit_sim_max_concurrent: int = 2
+
+    # Deployment-specific public demo safeguards (local evaluation keeps public_demo_mode=False)
+    public_demo_mode: bool = False
+    process_auth_token: str = ""
+    reviewer_demo_token: str = ""
+    deployment_mode: Literal["evaluation", "public_demo"] = "evaluation"
+    advisor_auth_token: str = ""
+    public_budget_db_path: str = "data/public_budget.db"
+
+    @property
+    def is_public_mode(self) -> bool:
+        return self.public_demo_mode or self.deployment_mode == "public_demo"
+
+    def validate_deployment(self) -> None:
+        if self.is_public_mode:
+            if len(self.process_auth_token) < 16 or len(self.advisor_auth_token) < 16:
+                raise ValueError("Public mode requires separate PROCESS_AUTH_TOKEN and ADVISOR_AUTH_TOKEN (16+ characters).")
+            if self.process_auth_token == self.advisor_auth_token:
+                raise ValueError("Public process and advisor credentials must differ.")
+            if self.cockpit_sim_global_daily_llm_cap <= 0:
+                raise ValueError("Public mode requires a positive daily provider-attempt cap.")
+            if not 0 <= self.cockpit_sim_reviewer_reserve_calls < self.cockpit_sim_global_daily_llm_cap:
+                raise ValueError("Reviewer reserve must leave a positive anonymous attempt budget.")
+            if min(self.cockpit_sim_global_rpm, self.cockpit_sim_session_hourly_limit,
+                   self.cockpit_sim_max_concurrent, self.cockpit_sim_max_messages,
+                   self.cockpit_sim_max_chars) <= 0:
+                raise ValueError("Public mode requires positive simulator rate, concurrency and size limits.")

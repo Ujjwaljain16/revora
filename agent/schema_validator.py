@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import json
+import re
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 
 
 class SchemaValidationError(ValueError):
@@ -23,8 +25,17 @@ class OfficialSchemaValidator:
     def __init__(self, schema_dir: Path) -> None:
         thread_schema = json.loads((schema_dir / "thread.schema.json").read_text(encoding="utf-8"))
         ticket_schema = json.loads((schema_dir / "ticket.schema.json").read_text(encoding="utf-8"))
-        self._thread_validator = Draft202012Validator(thread_schema)
-        self._ticket_validator = Draft202012Validator(ticket_schema)
+        checker = FormatChecker()
+        @checker.checks("date-time", raises=(ValueError, OverflowError))
+        def timestamp(value):
+            if not isinstance(value, str):
+                return True
+            if not re.fullmatch(r"\d{4}-\d\d-\d\d[Tt]\d\d:\d\d:\d\d(?:\.\d+)?(?:[Zz]|[+-]\d\d:\d\d)", value):
+                return False
+            dt = datetime.fromisoformat(value.upper())
+            return dt.tzinfo is not None and 1900 <= dt.year <= 9998
+        self._thread_validator = Draft202012Validator(thread_schema, format_checker=checker)
+        self._ticket_validator = Draft202012Validator(ticket_schema, format_checker=FormatChecker())
 
     def validate_thread(self, payload: dict[str, Any]) -> None:
         errors = [

@@ -18,6 +18,7 @@ class SingleFlightCoordinator:
     def __init__(self) -> None:
         self._locks: dict[tuple[str, str], asyncio.Lock] = {}
         self._guard = asyncio.Lock()
+        self._users: dict[tuple[str, str], int] = {}
 
     @asynccontextmanager
     async def acquire(self, dealership: str, thread_id: str) -> AsyncIterator[None]:
@@ -27,8 +28,17 @@ class SingleFlightCoordinator:
             if lock is None:
                 lock = asyncio.Lock()
                 self._locks[key] = lock
-        await lock.acquire()
+            self._users[key] = self._users.get(key, 0) + 1
+        acquired = False
         try:
+            await lock.acquire()
+            acquired = True
             yield
         finally:
-            lock.release()
+            if acquired:
+                lock.release()
+            async with self._guard:
+                self._users[key] -= 1
+                if self._users[key] == 0:
+                    self._users.pop(key)
+                    self._locks.pop(key)

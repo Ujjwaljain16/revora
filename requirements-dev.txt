@@ -1,0 +1,6 @@
+-r agent/requirements.txt
+requests==2.33.0
+pytest==8.4.2
+pytest-asyncio==0.26.0
+playwright==1.62.0
+tzdata==2025.2

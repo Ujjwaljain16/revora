@@ -1,0 +1,44 @@
+{
+  "output": {
+    "thread_id": "D004",
+    "customer_id": "C0048",
+    "intent": "service_booking",
+    "vehicle": {
+      "model": "Kia Seltos",
+      "reg_number": "KA04PG1047"
+    },
+    "issue_category": "periodic_service",
+    "urgency": "medium",
+    "mood": "neutral",
+    "requested_slot": {
+      "date": "2027-01-19",
+      "window": "evening"
+    },
+    "booking": {
+      "status": "booked",
+      "slot_id": "S0119E",
+      "ticket_id": "T00004"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": true,
+      "interest": "extended_warranty",
+      "evidence": [
+        "gaadi 74k cross kar gayi hai, extended warranty le sakte hai kya abhi? kitne ka padega"
+      ]
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1221,
+      "completion_tokens": 301
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 9552,
+  "error": null
+}

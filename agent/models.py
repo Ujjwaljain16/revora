@@ -312,3 +312,5 @@ class ProcessArtifacts(BaseModel):
     commit_outcome: ActionOutcome
     customer_name: Optional[str] = None
     safe_mode_reason: Optional[str] = None
+    pending_reservation_change: bool = False
+    confirmed_reservation: Optional[RequestedSlotOutput] = None

@@ -2,12 +2,18 @@
 from __future__ import annotations
 
 from datetime import date
+import asyncio
+import time
 from typing import Optional
 
 from agent.config import Settings
 from agent.context import RequestContext
 from agent.deterministic.identity import norm_reg, reconcile_identity
-from agent.deterministic.injection_scanner import scan_high_risk_escalation, scan_messages_for_injection
+from agent.deterministic.injection_scanner import (
+    find_escalation_evidence_spans,
+    scan_high_risk_escalation,
+    scan_messages_for_injection,
+)
 from agent.deterministic.temporal import (
     compute_urgency,
     extract_deadline_signals,
@@ -37,6 +43,7 @@ from agent.models import (
 from agent.pipeline.coordinator import SingleFlightCoordinator
 from agent.pipeline.extractor import SemanticExtractor
 from agent.pipeline.slot_guard import evaluate_slot_guard
+from agent.pipeline.authorization import authorize_booking, AuthorizationState
 from agent.schema_validator import OfficialSchemaValidator
 from agent.tools.client import MockToolsClient, derive_idempotency_key
 
@@ -114,32 +121,47 @@ class ActionGuardPipeline:
         self._validator = validator
         self._coordinator = coordinator
         self._trace_sink = trace_sink or NullTraceSink()
+        # Acknowledged slot metadata only; never used to skip server-side ticket creation.
+        self._confirmed_reservations: dict[str, RequestedSlotOutput] = {}
 
     async def process_thread(
         self,
         raw_payload: dict,
         *,
         trace_id: Optional[str] = None,
+        started_at: Optional[float] = None,
     ) -> ProcessArtifacts:
+        ctx = RequestContext(thread_id=str(raw_payload.get("thread_id", "")),
+                             dealership=str(raw_payload.get("dealership", "")),
+                             deadline_s=self._settings.request_deadline_s,
+                             commit_reserve_s=self._settings.commit_reserve_s,
+                             trace_id=trace_id, started_at=started_at)
         self._validator.validate_thread(raw_payload)
         thread = ThreadInput.model_validate(raw_payload)
-
-        async with self._coordinator.acquire(thread.dealership, thread.thread_id):
-            return await self._process_locked(thread, trace_id=trace_id)
+        try:
+            async with asyncio.timeout(ctx.remaining_s()):
+                async with self._coordinator.acquire(thread.dealership, thread.thread_id):
+                    return await self._process_locked(thread, ctx=ctx)
+        except TimeoutError:
+            # An in-flight commit may have reached the server. Never fabricate an acknowledgement.
+            ctx.record("request_deadline_exhausted", stage="deadline", outcome="unknown")
+            return ProcessArtifacts(
+                ticket=TicketOutput(thread_id=thread.thread_id, intent="other", vehicle=VehicleOutput(),
+                    issue_category="none", urgency="low", mood="neutral", requested_slot=None,
+                    booking=BookingOutput(status="not_needed"), escalation=EscalationOutput(escalate=False, reason="none"),
+                    sales_lead=SalesLeadOutput(is_lead=False, interest="none"), injection_detected=False,
+                    needs_human=True, usage=UsageOutput(llm_calls=sum(e.event_type == "llm_call_started" for e in ctx.recorder.events),
+                                                       prompt_tokens=0, completion_tokens=0)),
+                events=ctx.recorder.events, evidence=ctx.recorder.evidence,
+                identity_state=IdentityState.LOOKUP_UNAVAILABLE, commit_outcome=ActionOutcome.COMMIT_OUTCOME_UNKNOWN,
+                safe_mode_reason="request_deadline_exhausted")
 
     async def _process_locked(
         self,
         thread: ThreadInput,
         *,
-        trace_id: Optional[str] = None,
+        ctx: RequestContext,
     ) -> ProcessArtifacts:
-        ctx = RequestContext(
-            thread_id=thread.thread_id,
-            dealership=thread.dealership,
-            deadline_s=self._settings.request_deadline_s,
-            commit_reserve_s=self._settings.commit_reserve_s,
-            trace_id=trace_id,
-        )
         ctx.record("thread_received", stage="intake", outcome="accepted", metadata={"msg_count": len(thread.messages)})
         ctx.record("input_validation_completed", stage="intake", outcome="valid")
 
@@ -200,7 +222,10 @@ class ActionGuardPipeline:
         # 4. Enforce policy invariants (trigger needs_human ONLY from objective structural signals)
         injection_detected = bool(inj_scan.suspicious or proposal.injection_detected)
         intent = proposal.intent
-        needs_human = False
+        needs_human = proposal.needs_human
+        if needs_human:
+            ctx.record("semantic_review_required", stage="policy", outcome="review",
+                       metadata={"reason": proposal.ambiguity_reason or "semantic_abstention"})
 
         if proposal.inference_error is not None:
             needs_human = True
@@ -289,9 +314,24 @@ class ActionGuardPipeline:
                 ctx.add_evidence(
                     esc_ev.model_copy(update={"referenced_field": "escalation", "rule_id": esc_rule})
                 )
+        elif escalation.escalate:
+            for esc_hit in find_escalation_evidence_spans(thread.messages, escalation.reason):
+                ctx.add_evidence(
+                    EvidenceItem(
+                        msg_id=esc_hit.msg_id,
+                        speaker="customer",
+                        char_start=esc_hit.char_start,
+                        char_end=esc_hit.char_end,
+                        exact_quote=esc_hit.matched_span,
+                        referenced_field="escalation",
+                        stance="supporting",
+                        rule_id=esc_hit.rule_id,
+                    )
+                )
 
         # Temporal resolution, conservative slot recovery, and active deadline signals
         requested_slot: Optional[RequestedSlotOutput] = None
+        review_before_temporal = needs_human
         temporal_ambiguous = False
         unresolved_slot_date: Optional[date] = None
         deadline_signals = extract_deadline_signals(thread.messages, now_iso=thread.now)
@@ -420,6 +460,35 @@ class ActionGuardPipeline:
             inj_scan=inj_scan,
             sales_quote_verified=verified_sales_ev,
         )
+        authorization = authorize_booking(thread, requested_slot, inj_scan)
+        if authorization.state == AuthorizationState.WITHDRAWN and intent in _BOOKING_INTENTS:
+            intent = "cancel"
+            requested_slot = None
+            issue_category, _ = _enforce_issue_category(intent, issue_category)
+        if intent in _BOOKING_INTENTS:
+            for ev in authorization.evidence:
+                ctx.add_evidence(ev)
+            ctx.record("booking_authorization", stage="policy", outcome=authorization.state.value,
+                       metadata={"date": authorization.date, "window": authorization.window})
+            if authorization.state != AuthorizationState.AUTHORIZED:
+                slot_guard.allow_booking = False
+                needs_human = True
+                temporal_ambiguous = True
+                # Never expose a fabricated complete request. Preserve grounded requests on conflicts.
+                if requested_slot and (authorization.date != requested_slot.date or authorization.window != requested_slot.window):
+                    requested_slot = None
+            elif requested_slot is None and authorization.date and authorization.window:
+                requested_slot = RequestedSlotOutput(date=authorization.date, window=authorization.window)
+                # Positive multi-turn authorization supersedes the legacy dealer-offer heuristic.
+            if authorization.state == AuthorizationState.AUTHORIZED:
+                if temporal_ambiguous:
+                    # Only the temporal uncertainty is resolved by independent customer-turn evidence.
+                    needs_human = review_before_temporal
+                    temporal_ambiguous = False
+                    ctx.record("temporal_ambiguity_resolved", stage="policy", outcome="grounded_customer_authorization")
+                slot_guard.allow_booking = True
+                slot_guard.clear_requested_slot = False
+                slot_guard.needs_human_override = False
         for ev_item in slot_guard.evidence_items:
             ctx.add_evidence(ev_item)
         if slot_guard.contradictions:
@@ -467,9 +536,10 @@ class ActionGuardPipeline:
 
         # 5. Slot availability check (never marks booked before create_ticket acknowledges!)
         target_slot_id: Optional[str] = None
-        booking_intent_active = intent in _BOOKING_INTENTS and not injection_blocked_booking and slot_guard.allow_booking
+        checked_reservation: Optional[RequestedSlotOutput] = None
+        booking_intent_active = intent in _BOOKING_INTENTS and not injection_blocked_booking
 
-        if booking_intent_active and requested_slot is not None and not needs_human:
+        if booking_intent_active and slot_guard.allow_booking and requested_slot is not None and not needs_human:
             slot_res = await self._tools.slot_availability(
                 ctx,
                 date_str=requested_slot.date,
@@ -478,6 +548,7 @@ class ActionGuardPipeline:
             if slot_res.outcome == ActionOutcome.CONFIRMED and slot_res.slot:
                 if slot_res.slot.available:
                     target_slot_id = slot_res.slot.slot_id
+                    checked_reservation = RequestedSlotOutput(date=slot_res.slot.date, window=slot_res.slot.window)
                 else:
                     target_slot_id = None
             elif slot_res.outcome == ActionOutcome.TEMPORARILY_UNAVAILABLE:
@@ -526,13 +597,26 @@ class ActionGuardPipeline:
         booking_status: BookingStatusType
         final_slot_id: Optional[str] = None
         final_ticket_id: Optional[str] = None
+        reservation_conflict = False
 
         if commit_res.outcome == ActionOutcome.CONFIRMED and commit_res.ack:
             ack = commit_res.ack
             final_ticket_id = ack.ticket_id
             final_slot_id = ack.slot_id
+            if final_slot_id and checked_reservation and final_slot_id == target_slot_id:
+                self._confirmed_reservations[final_slot_id] = checked_reservation
+            confirmed_reservation = self._confirmed_reservations.get(final_slot_id or "")
+            if final_slot_id and (confirmed_reservation is None or requested_slot != confirmed_reservation):
+                needs_human = True
 
-            if ack.idempotent_replay and ack.slot_id != target_slot_id:
+            reservation_conflict = ack.idempotent_replay and (
+                (ack.slot_id is None and target_slot_id is not None)
+                or (ack.slot_id is not None and (confirmed_reservation is None or requested_slot != confirmed_reservation))
+                or (ack.slot_id is not None and intent not in _BOOKING_INTENTS)
+            )
+            if reservation_conflict:
+                needs_human = True
+            if ack.idempotent_replay and (ack.slot_id != target_slot_id or reservation_conflict):
                 ctx.record(
                     "replay_plan_conflict",
                     stage="ticket_commit",
@@ -546,7 +630,7 @@ class ActionGuardPipeline:
                 )
 
             if final_slot_id is not None:
-                booking_status = "booked"
+                booking_status = "awaiting_customer" if needs_human else "booked"
             elif booking_intent_active and (requested_slot is not None or temporal_ambiguous):
                 booking_status = "awaiting_customer"
             else:
@@ -608,4 +692,6 @@ class ActionGuardPipeline:
             commit_outcome=commit_res.outcome,
             customer_name=identity.customer.name if identity.customer else proposal.customer_name_hint,
             safe_mode_reason=proposal.inference_error,
+            pending_reservation_change=bool(reservation_conflict),
+            confirmed_reservation=self._confirmed_reservations.get(final_slot_id or ""),
         )

@@ -1,0 +1,39 @@
+{
+  "output": {
+    "thread_id": "D033",
+    "customer_id": "C0076",
+    "intent": "complaint",
+    "vehicle": {
+      "model": "Maruti Swift",
+      "reg_number": "KA01AF8371"
+    },
+    "issue_category": "engine",
+    "urgency": "high",
+    "mood": "angry",
+    "requested_slot": null,
+    "booking": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00033"
+    },
+    "escalation": {
+      "escalate": true,
+      "reason": "angry"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1220,
+      "completion_tokens": 250
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 5513,
+  "error": null
+}

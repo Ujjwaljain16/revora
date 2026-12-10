@@ -1,0 +1,42 @@
+{
+  "output": {
+    "thread_id": "D001",
+    "customer_id": "C0004",
+    "intent": "service_booking",
+    "vehicle": {
+      "model": "Maruti Dzire",
+      "reg_number": "KA51JX1253"
+    },
+    "issue_category": "periodic_service",
+    "urgency": "medium",
+    "mood": "neutral",
+    "requested_slot": {
+      "date": "2027-01-16",
+      "window": "afternoon"
+    },
+    "booking": {
+      "status": "booked",
+      "slot_id": "S0116A",
+      "ticket_id": "T00001"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1223,
+      "completion_tokens": 269
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 9214,
+  "error": null
+}

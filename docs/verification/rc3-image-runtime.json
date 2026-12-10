@@ -1,0 +1,14 @@
+{
+  "python": "3.12.16",
+  "packages": {
+    "fastapi": "0.115.6",
+    "pydantic": "2.10.4",
+    "httpx": "0.28.1",
+    "jsonschema": "4.23.0",
+    "uvicorn": "0.32.1"
+  },
+  "prompt_hash": "direct_v5_compact:7c71723f5a64",
+  "strategy": "direct_v5_compact",
+  "model": "gemini-3.5-flash-lite",
+  "image_id": "sha256:b899578ddb1747a468236a252bdbfbd13b743c4ab80ba4c50fddadb3131a1471"
+}

@@ -1,0 +1,39 @@
+{
+  "output": {
+    "thread_id": "D087",
+    "customer_id": "C0011",
+    "intent": "payment_query",
+    "vehicle": {
+      "model": "Maruti Brezza",
+      "reg_number": "KA03WB6910"
+    },
+    "issue_category": "none",
+    "urgency": "medium",
+    "mood": "neutral",
+    "requested_slot": null,
+    "booking": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00027"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1011,
+      "completion_tokens": 265
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 6207,
+  "error": null
+}

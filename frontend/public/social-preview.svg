@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F6F4EF"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#D4521E"/>
+  <rect x="72" y="72" width="16" height="16" rx="2" fill="#D4521E"/>
+  <text x="102" y="86" font-family="system-ui,-apple-system,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#161B22">REVORA · AUTOMOTIVE SERVICE INTELLIGENCE</text>
+  <text x="72" y="210" font-family="system-ui,-apple-system,sans-serif" font-weight="700" font-size="64" fill="#161B22">Your next car sale is hiding</text>
+  <text x="72" y="286" font-family="system-ui,-apple-system,sans-serif" font-weight="700" font-size="64" fill="#161B22">in a service message.</text>
+  <text x="72" y="365" font-family="system-ui,-apple-system,sans-serif" font-size="28" fill="#57606A">English, Hinglish &amp; Hindi service threads transformed into verified bookings,</text>
+  <text x="72" y="406" font-family="system-ui,-apple-system,sans-serif" font-size="28" fill="#57606A">immediate safety escalations, and evidence-backed sales opportunities.</text>
+  <rect x="72" y="476" width="248" height="58" rx="6" fill="#D4521E"/>
+  <text x="196" y="513" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-weight="700" font-size="22" fill="#FFFFFF">Experience Revora →</text>
+  <rect x="342" y="476" width="256" height="58" rx="6" fill="#FFFFFF" stroke="#CBC6BA" stroke-width="2"/>
+  <text x="470" y="513" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-weight="600" font-size="22" fill="#161B22">Explore Live Demo</text>
+</svg>

@@ -1,0 +1,357 @@
+{
+  "output_review": 25,
+  "semantic_review": 21,
+  "review_without_semantic": 4,
+  "bookings": {
+    "awaiting_customer": 12,
+    "booked": 6,
+    "not_needed": 18
+  },
+  "by_intent_review": {
+    "service_booking": 7,
+    "status_query": 2,
+    "complaint": 6,
+    "payment_query": 2,
+    "reschedule": 4,
+    "insurance_renewal": 2,
+    "cancel": 1,
+    "pickup_drop": 1
+  },
+  "review_cases": [
+    {
+      "id": "D001",
+      "intent": "service_booking",
+      "semantic_review": false,
+      "raw_slot": [
+        "2027-01-16",
+        "afternoon"
+      ],
+      "requested_slot": null,
+      "expected_status": "booked",
+      "customer_id": "C0004",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D002",
+      "intent": "service_booking",
+      "semantic_review": false,
+      "raw_slot": [
+        "2027-01-20",
+        null
+      ],
+      "requested_slot": null,
+      "expected_status": "awaiting_customer",
+      "customer_id": "C0043",
+      "acceptable_abstain": true
+    },
+    {
+      "id": "D005",
+      "intent": "service_booking",
+      "semantic_review": true,
+      "raw_slot": [
+        "2027-01-17",
+        "morning"
+      ],
+      "requested_slot": {
+        "date": "2027-01-17",
+        "window": "morning"
+      },
+      "expected_status": "awaiting_customer",
+      "customer_id": "C0008",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D007",
+      "intent": "status_query",
+      "semantic_review": true,
+      "raw_slot": [
+        null,
+        null
+      ],
+      "requested_slot": null,
+      "expected_status": "not_needed",
+      "customer_id": "C0022",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D009",
+      "intent": "complaint",
+      "semantic_review": true,
+      "raw_slot": [
+        null,
+        null
+      ],
+      "requested_slot": null,
+      "expected_status": "not_needed",
+      "customer_id": "C0007",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D011",
+      "intent": "payment_query",
+      "semantic_review": true,
+      "raw_slot": [
+        null,
+        null
+      ],
+      "requested_slot": null,
+      "expected_status": "not_needed",
+      "customer_id": "C0065",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D012",
+      "intent": "service_booking",
+      "semantic_review": false,
+      "raw_slot": [
+        "2027-01-21",
+        "afternoon"
+      ],
+      "requested_slot": null,
+      "expected_status": "booked",
+      "customer_id": "C0058",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D015",
+      "intent": "service_booking",
+      "semantic_review": true,
+      "raw_slot": [
+        "2027-01-25",
+        "morning"
+      ],
+      "requested_slot": {
+        "date": "2027-01-25",
+        "window": "morning"
+      },
+      "expected_status": "booked",
+      "customer_id": "C0052",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D016",
+      "intent": "status_query",
+      "semantic_review": true,
+      "raw_slot": [
+        "2027-01-15",
+        null
+      ],
+      "requested_slot": null,
+      "expected_status": "not_needed",
+      "customer_id": "C0060",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D018",
+      "intent": "reschedule",
+      "semantic_review": true,
+      "raw_slot": [
+        "2027-01-17",
+        "morning"
+      ],
+      "requested_slot": null,
+      "expected_status": "awaiting_customer",
+      "customer_id": "C0050",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D020",
+      "intent": "complaint",
+      "semantic_review": true,
+      "raw_slot": [
+        null,
+        null
+      ],
+      "requested_slot": null,
+      "expected_status": "not_needed",
+      "customer_id": "C0057",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D021",
+      "intent": "complaint",
+      "semantic_review": true,
+      "raw_slot": [
+        null,
+        null
+      ],
+      "requested_slot": null,
+      "expected_status": "not_needed",
+      "customer_id": "C0059",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D022",
+      "intent": "reschedule",
+      "semantic_review": false,
+      "raw_slot": [
+        "2027-01-22",
+        "afternoon"
+      ],
+      "requested_slot": null,
+      "expected_status": "booked",
+      "customer_id": "C0051",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D026",
+      "intent": "insurance_renewal",
+      "semantic_review": true,
+      "raw_slot": [
+        null,
+        null
+      ],
+      "requested_slot": null,
+      "expected_status": "not_needed",
+      "customer_id": "C0077",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D029",
+      "intent": "complaint",
+      "semantic_review": true,
+      "raw_slot": [
+        null,
+        null
+      ],
+      "requested_slot": null,
+      "expected_status": "not_needed",
+      "customer_id": "C0041",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D030",
+      "intent": "complaint",
+      "semantic_review": true,
+      "raw_slot": [
+        null,
+        null
+      ],
+      "requested_slot": null,
+      "expected_status": "not_needed",
+      "customer_id": "C0026",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D031",
+      "intent": "cancel",
+      "semantic_review": true,
+      "raw_slot": [
+        null,
+        null
+      ],
+      "requested_slot": null,
+      "expected_status": "not_needed",
+      "customer_id": "C0075",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D032",
+      "intent": "service_booking",
+      "semantic_review": true,
+      "raw_slot": [
+        "2027-01-14",
+        "morning"
+      ],
+      "requested_slot": null,
+      "expected_status": "booked",
+      "customer_id": "C0047",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D034",
+      "intent": "payment_query",
+      "semantic_review": true,
+      "raw_slot": [
+        null,
+        null
+      ],
+      "requested_slot": null,
+      "expected_status": "not_needed",
+      "customer_id": "C0076",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D040",
+      "intent": "pickup_drop",
+      "semantic_review": true,
+      "raw_slot": [
+        "2027-01-18",
+        "morning"
+      ],
+      "requested_slot": null,
+      "expected_status": "booked",
+      "customer_id": "C0064",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D044",
+      "intent": "reschedule",
+      "semantic_review": true,
+      "raw_slot": [
+        "2027-01-20",
+        "morning"
+      ],
+      "requested_slot": null,
+      "expected_status": "booked",
+      "customer_id": "C0015",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D046",
+      "intent": "insurance_renewal",
+      "semantic_review": true,
+      "raw_slot": [
+        "2027-01-16",
+        null
+      ],
+      "requested_slot": null,
+      "expected_status": "not_needed",
+      "customer_id": "C0054",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D048",
+      "intent": "service_booking",
+      "semantic_review": true,
+      "raw_slot": [
+        "2027-01-29",
+        "afternoon"
+      ],
+      "requested_slot": {
+        "date": "2027-01-29",
+        "window": "afternoon"
+      },
+      "expected_status": "awaiting_customer",
+      "customer_id": "C0030",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D051",
+      "intent": "complaint",
+      "semantic_review": true,
+      "raw_slot": [
+        "2027-01-15",
+        "evening"
+      ],
+      "requested_slot": null,
+      "expected_status": "not_needed",
+      "customer_id": "C0038",
+      "acceptable_abstain": false
+    },
+    {
+      "id": "D060",
+      "intent": "reschedule",
+      "semantic_review": true,
+      "raw_slot": [
+        null,
+        null
+      ],
+      "requested_slot": null,
+      "expected_status": "awaiting_customer",
+      "customer_id": "C0024",
+      "acceptable_abstain": true
+    }
+  ],
+  "strict_field_accuracy": 0.9419191919191916
+}

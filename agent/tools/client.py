@@ -144,15 +144,12 @@ class MockToolsClient:
                 metadata={"method": method, "path": path, "attempt": attempt},
             )
             try:
-                resp = await self._http.request(
-                    method,
-                    url,
-                    params=params,
-                    json=json_body,
-                    headers=headers,
-                    timeout=self._clamped_timeout(budget),
-                )
-            except (httpx.TimeoutException, httpx.TransportError) as exc:
+                async with asyncio.timeout(budget):
+                    resp = await self._http.request(
+                        method, url, params=params, json=json_body, headers=headers,
+                        timeout=self._clamped_timeout(budget),
+                    )
+            except (TimeoutError, httpx.TimeoutException, httpx.TransportError) as exc:
                 saw_uncertain = True
                 reason = f"{type(exc).__name__}"
                 reasons.append(reason)

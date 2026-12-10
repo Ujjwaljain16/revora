@@ -1,0 +1,36 @@
+{
+  "frozen_at_utc": "2026-12-09T19:40:05.054980+00:00",
+  "release_candidate": "revora-m4-rc-final",
+  "git_base_revision": "6b6d5e6026b4f32759d3ed2a907740d10be611be",
+  "source_tree_sha256": "d920a25be69d0bb960ed0a2e684b43bd429ace0ebe2eeac53c3cafc6e9e0ec37",
+  "source_files_hashed": 31,
+  "starter_kit_unmodified": true,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_strategy": "direct_v4_compact",
+  "prompt_version_hash": "direct_v4_compact:c1e4cae169db",
+  "semantic_schema": "CompactDirectV4Schema",
+  "context_mode": "A_conv_only",
+  "enable_targeted_verification": true,
+  "deterministic_policies": {
+    "request_deadline_s": 108.0,
+    "commit_reserve_s": 24.0,
+    "slot_check_reserve_s": 8.0,
+    "urgency_days_7_to_9": "medium",
+    "slot_recovery": "weekday_before_address_digits_and_replacement_contrast",
+    "slotguard": "counter_evidence_with_closed_day_and_customer_support_guards",
+    "safe_mode": "multilingual_escalation_legal_gt_safety_gt_angry_with_safe_ticket",
+    "idempotency": "single_key_per_thread_with_same_key_409_slot_null_fallback"
+  },
+  "rate_limit_config": {
+    "llm_rpm_limit": 0,
+    "llm_tpm_limit": 0,
+    "llm_timeout_s": 25.0,
+    "llm_max_retries": 2,
+    "quota_breaker_cooldown_s": 3600.0,
+    "public_demo_mode": false,
+    "cockpit_sim_global_rpm": 8,
+    "cockpit_sim_global_daily_llm_cap": 120,
+    "cockpit_sim_reviewer_reserve_calls": 20
+  }
+}

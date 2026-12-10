@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 class LLMErrorCategory(str, Enum):
     RATE_LIMITED = "rate_limited"
     QUOTA_EXHAUSTED = "quota_exhausted"
+    PUBLIC_BUDGET_EXHAUSTED = "public_budget_exhausted"
     INVALID_CREDENTIALS = "invalid_credentials"
     UNSUPPORTED_MODEL = "unsupported_model"
     SERVER_ERROR = "server_error"

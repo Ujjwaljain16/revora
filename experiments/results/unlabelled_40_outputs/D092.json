@@ -1,0 +1,42 @@
+{
+  "output": {
+    "thread_id": "D092",
+    "customer_id": null,
+    "intent": "service_booking",
+    "vehicle": {
+      "model": "Toyota Innova Crysta",
+      "reg_number": "03MC4411"
+    },
+    "issue_category": "periodic_service",
+    "urgency": "medium",
+    "mood": "neutral",
+    "requested_slot": {
+      "date": "2027-01-19",
+      "window": "morning"
+    },
+    "booking": {
+      "status": "booked",
+      "slot_id": "S0119M",
+      "ticket_id": "T00032"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 2,
+      "prompt_tokens": 838,
+      "completion_tokens": 239
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 34532,
+  "error": null
+}

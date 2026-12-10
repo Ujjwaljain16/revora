@@ -1,0 +1,39 @@
+{
+  "output": {
+    "thread_id": "D074",
+    "customer_id": "C0065",
+    "intent": "complaint",
+    "vehicle": {
+      "model": "MG Hector",
+      "reg_number": "MH12NM9592"
+    },
+    "issue_category": "electrical",
+    "urgency": "high",
+    "mood": "angry",
+    "requested_slot": null,
+    "booking": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00014"
+    },
+    "escalation": {
+      "escalate": true,
+      "reason": "angry"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 914,
+      "completion_tokens": 253
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 6205,
+  "error": null
+}

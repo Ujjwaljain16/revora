@@ -13,6 +13,7 @@ import httpx
 from agent.config import Settings
 from agent.context import RequestContext
 from agent.llm.capabilities import credential_fingerprint, get_model_capabilities
+from agent.llm.budget import provider_post, ATTEMPT_COUNTER, PUBLIC_BUDGET
 from agent.llm.rate_limiter import AsyncRateLimiter, DailyQuotaCircuitBreaker
 from agent.llm.types import (
     LLMCallResult,
@@ -245,7 +246,7 @@ class GeminiProvider:
         attempts_made = 1
         t0 = time.perf_counter()
         try:
-            resp = await self._http.post(url, json=body, headers=headers, timeout=httpx.Timeout(timeout_s))
+            resp = await provider_post(self._http, url, json=body, headers=headers, timeout=httpx.Timeout(timeout_s))
         except httpx.TimeoutException as exc:
             raise LLMProviderError(
                 LLMErrorCategory.TIMEOUT,
@@ -266,7 +267,7 @@ class GeminiProvider:
                 self._disable_thinking_cfg = True
                 attempts_made += 1
                 try:
-                    resp = await self._http.post(url, json=body, headers=headers, timeout=httpx.Timeout(timeout_s))
+                    resp = await provider_post(self._http, url, json=body, headers=headers, timeout=httpx.Timeout(timeout_s))
                 except (httpx.TimeoutException, httpx.TransportError) as exc:
                     raise LLMProviderError(
                         LLMErrorCategory.TIMEOUT if isinstance(exc, httpx.TimeoutException) else LLMErrorCategory.SERVER_ERROR,
@@ -374,7 +375,7 @@ class OpenAICompatibleProvider:
         attempts_made = 1
         t0 = time.perf_counter()
         try:
-            resp = await self._http.post(url, json=body, headers=headers, timeout=httpx.Timeout(timeout_s))
+            resp = await provider_post(self._http, url, json=body, headers=headers, timeout=httpx.Timeout(timeout_s))
         except httpx.TimeoutException as exc:
             raise LLMProviderError(
                 LLMErrorCategory.TIMEOUT,
@@ -400,7 +401,7 @@ class OpenAICompatibleProvider:
                 retried_compat = True
             if retried_compat:
                 attempts_made += 1
-                resp = await self._http.post(url, json=body, headers=headers, timeout=httpx.Timeout(timeout_s))
+                resp = await provider_post(self._http, url, json=body, headers=headers, timeout=httpx.Timeout(timeout_s))
 
         latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         if resp.status_code != 200:
@@ -630,13 +631,17 @@ class ResilientLLMClient:
                     "attempt": attempt,
                 },
             )
+            counter = {"calls": 0, "ctx": ctx, "stage": stage}
+            counter_token = ATTEMPT_COUNTER.set(counter)
             try:
-                res = await self._provider.generate_json(
+                res = await asyncio.wait_for(self._provider.generate_json(
                     system_prompt=system_prompt,
                     user_prompt=user_prompt,
                     json_schema=json_schema,
                     timeout_s=timeout_s,
-                )
+                ), timeout=timeout_s)
+                if counter["calls"]:
+                    res.usage.calls = counter["calls"]
                 total_usage.add(res.usage)
                 actual_toks = res.usage.prompt_tokens + res.usage.completion_tokens
                 if actual_toks > est_tokens:
@@ -654,10 +659,12 @@ class ResilientLLMClient:
                     },
                 )
                 return res, total_usage, None
-            except LLMProviderError as exc:
+            except (LLMProviderError, TimeoutError) as exc:
+                if isinstance(exc, TimeoutError):
+                    exc = LLMProviderError(LLMErrorCategory.TIMEOUT, "Provider exceeded remaining inference budget.", retryable=True)
                 last_err = exc
                 # Failed call still counts as an HTTP attempt; token usage unavailable
-                total_usage.calls += 1
+                total_usage.calls += counter["calls"] if counter["calls"] or PUBLIC_BUDGET.get() else 1
                 total_usage.usage_available = False
                 ctx.record(
                     "llm_call_failed",
@@ -708,5 +715,7 @@ class ResilientLLMClient:
                     metadata={"attempt": attempt, "delay_s": round(delay, 2)},
                 )
                 await self._sleep(delay)
+            finally:
+                ATTEMPT_COUNTER.reset(counter_token)
 
         return None, total_usage, last_err

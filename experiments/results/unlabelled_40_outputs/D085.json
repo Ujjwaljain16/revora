@@ -1,0 +1,42 @@
+{
+  "output": {
+    "thread_id": "D085",
+    "customer_id": "C0054",
+    "intent": "service_booking",
+    "vehicle": {
+      "model": "Toyota Glanza",
+      "reg_number": "KA05YC7343"
+    },
+    "issue_category": "periodic_service",
+    "urgency": "low",
+    "mood": "neutral",
+    "requested_slot": {
+      "date": "2027-01-23",
+      "window": "morning"
+    },
+    "booking": {
+      "status": "awaiting_customer",
+      "slot_id": null,
+      "ticket_id": "T00025"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1001,
+      "completion_tokens": 231
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 15341,
+  "error": null
+}

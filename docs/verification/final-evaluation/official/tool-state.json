@@ -1,0 +1,149 @@
+{
+  "count": 12,
+  "tickets": [
+    {
+      "ticket_id": "T00001",
+      "slot_id": null,
+      "status": "open",
+      "thread_id": "D001",
+      "customer_id": "C0004",
+      "intent": "service_booking",
+      "summary": "intent=service_booking; issue=periodic_service; urg=medium",
+      "escalate": false,
+      "idempotency_key": "revora-v1-526cef4cb0ec8126f3e5e722",
+      "created_at": "2026-12-09T21:07:09.618495+00:00"
+    },
+    {
+      "ticket_id": "T00002",
+      "slot_id": null,
+      "status": "open",
+      "thread_id": "D002",
+      "customer_id": "C0043",
+      "intent": "service_booking",
+      "summary": "intent=service_booking; issue=periodic_service; urg=medium",
+      "escalate": false,
+      "idempotency_key": "revora-v1-9d52c8b37e2797a42b7eb25c",
+      "created_at": "2026-12-09T21:07:15.634115+00:00"
+    },
+    {
+      "ticket_id": "T00003",
+      "slot_id": null,
+      "status": "open",
+      "thread_id": "D003",
+      "customer_id": "C0020",
+      "intent": "service_booking",
+      "summary": "intent=service_booking; issue=periodic_service; urg=medium",
+      "escalate": false,
+      "idempotency_key": "revora-v1-16b4dabd68ba041e2201ec9f",
+      "created_at": "2026-12-09T21:07:24.819110+00:00"
+    },
+    {
+      "ticket_id": "T00004",
+      "slot_id": "S0119E",
+      "status": "booked",
+      "thread_id": "D004",
+      "customer_id": "C0048",
+      "intent": "service_booking",
+      "summary": "intent=service_booking; issue=periodic_service; urg=medium",
+      "escalate": false,
+      "idempotency_key": "revora-v1-6cc6315d8a205d1b4342f823",
+      "created_at": "2026-12-09T21:07:38.878596+00:00"
+    },
+    {
+      "ticket_id": "T00005",
+      "slot_id": null,
+      "status": "open",
+      "thread_id": "D005",
+      "customer_id": "C0008",
+      "intent": "service_booking",
+      "summary": "intent=service_booking; issue=ac; urg=medium",
+      "escalate": false,
+      "idempotency_key": "revora-v1-8329a4c0ae1244c882baafa2",
+      "created_at": "2026-12-09T21:07:54.560582+00:00"
+    },
+    {
+      "ticket_id": "T00006",
+      "slot_id": null,
+      "status": "open",
+      "thread_id": "D006",
+      "customer_id": null,
+      "intent": "other",
+      "summary": "intent=other; issue=none; urg=low",
+      "escalate": false,
+      "idempotency_key": "revora-v1-1917ec8a5470055520f81d9e",
+      "created_at": "2026-12-09T21:08:06.777778+00:00"
+    },
+    {
+      "ticket_id": "T00007",
+      "slot_id": null,
+      "status": "open",
+      "thread_id": "D007",
+      "customer_id": "C0022",
+      "intent": "status_query",
+      "summary": "intent=status_query; issue=none; urg=medium",
+      "escalate": false,
+      "idempotency_key": "revora-v1-62797dba0e09a01e9276fa9d",
+      "created_at": "2026-12-09T21:08:17.718692+00:00"
+    },
+    {
+      "ticket_id": "T00008",
+      "slot_id": null,
+      "status": "open",
+      "thread_id": "D008",
+      "customer_id": "C0029",
+      "intent": "status_query",
+      "summary": "intent=status_query; issue=none; urg=high",
+      "escalate": false,
+      "idempotency_key": "revora-v1-9c74528e29c91d9ae4921432",
+      "created_at": "2026-12-09T21:08:26.486034+00:00"
+    },
+    {
+      "ticket_id": "T00009",
+      "slot_id": null,
+      "status": "open",
+      "thread_id": "D009",
+      "customer_id": "C0007",
+      "intent": "complaint",
+      "summary": "intent=complaint; issue=other; urg=low",
+      "escalate": false,
+      "idempotency_key": "revora-v1-c7cf9b04af583a829bfafecd",
+      "created_at": "2026-12-09T21:08:40.321242+00:00"
+    },
+    {
+      "ticket_id": "T00010",
+      "slot_id": null,
+      "status": "open",
+      "thread_id": "D010",
+      "customer_id": "C0077",
+      "intent": "cancel",
+      "summary": "intent=cancel; issue=none; urg=low",
+      "escalate": false,
+      "idempotency_key": "revora-v1-5bae7c2c96bda891d2fc82be",
+      "created_at": "2026-12-09T21:08:56.753848+00:00"
+    },
+    {
+      "ticket_id": "T00011",
+      "slot_id": null,
+      "status": "open",
+      "thread_id": "D011",
+      "customer_id": "C0065",
+      "intent": "payment_query",
+      "summary": "intent=payment_query; issue=none; urg=low",
+      "escalate": false,
+      "idempotency_key": "revora-v1-9ecd469778fbcfbd4cd75f83",
+      "created_at": "2026-12-09T21:09:10.849906+00:00"
+    },
+    {
+      "ticket_id": "T00012",
+      "slot_id": null,
+      "status": "open",
+      "thread_id": "D012",
+      "customer_id": "C0058",
+      "intent": "service_booking",
+      "summary": "intent=service_booking; issue=electrical; urg=low",
+      "escalate": false,
+      "idempotency_key": "revora-v1-09a3b162021fc6a0b1830152",
+      "created_at": "2026-12-09T21:09:24.954130+00:00"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "output": {
+    "thread_id": "D081",
+    "customer_id": "C0018",
+    "intent": "insurance_renewal",
+    "vehicle": {
+      "model": "Kia Seltos",
+      "reg_number": "KA05ZH5311"
+    },
+    "issue_category": "none",
+    "urgency": "medium",
+    "mood": "neutral",
+    "requested_slot": null,
+    "booking": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00021"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 917,
+      "completion_tokens": 263
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 10071,
+  "error": null
+}

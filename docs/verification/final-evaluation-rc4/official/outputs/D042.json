@@ -1,0 +1,44 @@
+{
+  "output": {
+    "thread_id": "D042",
+    "customer_id": "C0003",
+    "intent": "pickup_drop",
+    "vehicle": {
+      "model": "Tata Nexon",
+      "reg_number": "AP28SM2908"
+    },
+    "issue_category": "periodic_service",
+    "urgency": "medium",
+    "mood": "neutral",
+    "requested_slot": {
+      "date": "2027-01-14",
+      "window": "morning"
+    },
+    "booking": {
+      "status": "booked",
+      "slot_id": "S0114M",
+      "ticket_id": "T00042"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": true,
+      "interest": "extended_warranty",
+      "evidence": [
+        "Also, how much is the extended warranty for a 2021 Nexon? Mine's at 90k already"
+      ]
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1235,
+      "completion_tokens": 254
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 17293,
+  "error": null
+}

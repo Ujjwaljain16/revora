@@ -1,0 +1,12 @@
+{
+  "results.json": {
+    "tools_checked": false,
+    "duplicate_tickets": null,
+    "n_threads": 60
+  },
+  "experiments/results/official_60_scorer.json": {
+    "tools_checked": false,
+    "duplicate_tickets": null,
+    "n_threads": 60
+  }
+}

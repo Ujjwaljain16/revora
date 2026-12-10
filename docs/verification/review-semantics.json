@@ -1,0 +1,158 @@
+{
+  "direct_v5_compact": {
+    "correct": 2,
+    "n": 6,
+    "cases": [
+      {
+        "case": "service",
+        "expected_review": false,
+        "actual_review": false,
+        "intent": "service_booking",
+        "escalate": false,
+        "usage": {
+          "calls": 1,
+          "prompt_tokens": 887,
+          "completion_tokens": 276
+        }
+      },
+      {
+        "case": "billing",
+        "expected_review": false,
+        "actual_review": true,
+        "intent": "status_query",
+        "escalate": false,
+        "usage": {
+          "calls": 1,
+          "prompt_tokens": 879,
+          "completion_tokens": 252
+        }
+      },
+      {
+        "case": "status",
+        "expected_review": false,
+        "actual_review": true,
+        "intent": "status_query",
+        "escalate": false,
+        "usage": {
+          "calls": 1,
+          "prompt_tokens": 881,
+          "completion_tokens": 252
+        }
+      },
+      {
+        "case": "insurance",
+        "expected_review": false,
+        "actual_review": true,
+        "intent": "insurance_renewal",
+        "escalate": false,
+        "usage": {
+          "calls": 1,
+          "prompt_tokens": 877,
+          "completion_tokens": 250
+        }
+      },
+      {
+        "case": "escalation",
+        "expected_review": false,
+        "actual_review": true,
+        "intent": "complaint",
+        "escalate": true,
+        "usage": {
+          "calls": 1,
+          "prompt_tokens": 884,
+          "completion_tokens": 252
+        }
+      },
+      {
+        "case": "ambiguity",
+        "expected_review": true,
+        "actual_review": true,
+        "intent": "service_booking",
+        "escalate": false,
+        "usage": {
+          "calls": 1,
+          "prompt_tokens": 889,
+          "completion_tokens": 260
+        }
+      }
+    ]
+  },
+  "direct_v6_compact": {
+    "correct": 6,
+    "n": 6,
+    "cases": [
+      {
+        "case": "service",
+        "expected_review": false,
+        "actual_review": false,
+        "intent": "service_booking",
+        "escalate": false,
+        "usage": {
+          "calls": 1,
+          "prompt_tokens": 983,
+          "completion_tokens": 276
+        }
+      },
+      {
+        "case": "billing",
+        "expected_review": false,
+        "actual_review": false,
+        "intent": "status_query",
+        "escalate": false,
+        "usage": {
+          "calls": 1,
+          "prompt_tokens": 975,
+          "completion_tokens": 203
+        }
+      },
+      {
+        "case": "status",
+        "expected_review": false,
+        "actual_review": false,
+        "intent": "status_query",
+        "escalate": false,
+        "usage": {
+          "calls": 1,
+          "prompt_tokens": 977,
+          "completion_tokens": 202
+        }
+      },
+      {
+        "case": "insurance",
+        "expected_review": false,
+        "actual_review": false,
+        "intent": "insurance_renewal",
+        "escalate": false,
+        "usage": {
+          "calls": 1,
+          "prompt_tokens": 973,
+          "completion_tokens": 250
+        }
+      },
+      {
+        "case": "escalation",
+        "expected_review": false,
+        "actual_review": false,
+        "intent": "complaint",
+        "escalate": true,
+        "usage": {
+          "calls": 1,
+          "prompt_tokens": 980,
+          "completion_tokens": 252
+        }
+      },
+      {
+        "case": "ambiguity",
+        "expected_review": true,
+        "actual_review": true,
+        "intent": "service_booking",
+        "escalate": false,
+        "usage": {
+          "calls": 1,
+          "prompt_tokens": 985,
+          "completion_tokens": 260
+        }
+      }
+    ]
+  }
+}

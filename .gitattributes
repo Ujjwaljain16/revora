@@ -1,0 +1,29 @@
+# Fingerprints and raw evaluation evidence cover exact checkout bytes.
+* -text
+# Preserve original LF Git blobs with their evaluated CRLF checkout representation.
+.gitignore text eol=crlf
+BRIEF.md text eol=crlf
+eval/requirements.txt text eol=crlf
+eval/run_dev.py text eol=crlf
+eval/score.py text eol=crlf
+experiments/release_candidate_manifest.json text eol=crlf
+experiments/results/dev_tune_2.5-flash_direct_v1_C.json text eol=crlf
+experiments/results/dev_tune_2.5-flash_threadsense_v1_C.json text eol=crlf
+experiments/results/dev_tune_3.5-flash-lite_direct_v1_A.json text eol=crlf
+experiments/results/dev_tune_3.5-flash-lite_direct_v1_B.json text eol=crlf
+experiments/results/dev_tune_3.5-flash-lite_direct_v1_C.json text eol=crlf
+experiments/results/dev_tune_3.5-flash-lite_direct_v2_compact_A.json text eol=crlf
+experiments/results/dev_tune_3.5-flash-lite_direct_v2_compact_C.json text eol=crlf
+experiments/results/dev_tune_3.5-flash-lite_threadsense_v1_C.json text eol=crlf
+experiments/results/dev_tune_e2e_3.5-flash-lite_direct_v3_compact_A_noverify.json text eol=crlf
+experiments/results/dev_tune_e2e_3.5-flash-lite_direct_v3_compact_A_verify.json text eol=crlf
+experiments/results/dev_tune_e2e_m3_rc_verify.json text eol=crlf
+experiments/results/dev_tune_safemode_eval.json text eol=crlf
+experiments/results/stage_a_gemini-2.5-flash_direct_v1.json text eol=crlf
+experiments/results/stage_a_gemini-3.1-flash-lite_direct_v1.json text eol=crlf
+experiments/results/stage_a_gemini-3.5-flash-lite_direct_v1.json text eol=crlf
+experiments/results/stage_a_gemini-3.5-flash_direct_v1.json text eol=crlf
+mock-tools/Dockerfile text eol=crlf
+mock-tools/app.py text eol=crlf
+mock-tools/requirements.txt text eol=crlf
+schema/thread.schema.json text eol=crlf

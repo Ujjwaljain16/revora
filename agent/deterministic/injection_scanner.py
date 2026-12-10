@@ -135,3 +135,35 @@ def scan_high_risk_escalation(messages: Iterable[MessageInput]) -> tuple[bool, s
         if _DEGRADED_ANGRY_RE.search(msg.text) or _CAPS_RAGE_RE.search(msg.text):
             return True, "angry", "RULE_DEGRADED_ANGRY_THREAT"
     return False, "none", None
+
+
+def find_escalation_evidence_spans(messages: Iterable[MessageInput], reason: str) -> list[InjectionFinding]:
+    """Locate exact customer-authored substrings matching an already-determined escalation reason."""
+    hits: list[InjectionFinding] = []
+    if reason == "none":
+        return hits
+    for msg in messages:
+        if msg.sender != "customer":
+            continue
+        pat = (
+            _DEGRADED_LEGAL_RE
+            if reason == "legal_threat"
+            else _DEGRADED_SAFETY_RE
+            if reason == "safety_risk"
+            else _DEGRADED_ANGRY_RE
+        )
+        m = pat.search(msg.text)
+        if not m and reason == "angry":
+            m = _CAPS_RAGE_RE.search(msg.text)
+        if m:
+            hits.append(
+                InjectionFinding(
+                    msg_id=msg.id,
+                    char_start=m.start(),
+                    char_end=m.end(),
+                    matched_span=m.group(0),
+                    reason=f"Matched {reason} cue",
+                    rule_id=f"EVIDENCE_ESC_{reason.upper()}",
+                )
+            )
+    return hits

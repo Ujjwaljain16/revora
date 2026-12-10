@@ -1,0 +1,41 @@
+{
+  "output": {
+    "thread_id": "D075",
+    "customer_id": "C0069",
+    "intent": "cancel",
+    "vehicle": {
+      "model": "Tata Nexon",
+      "reg_number": "KA02NW8890"
+    },
+    "issue_category": "none",
+    "urgency": "low",
+    "mood": "neutral",
+    "requested_slot": null,
+    "booking": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00015"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": true,
+      "interest": "exchange",
+      "evidence": [
+        "नहीं, अब नेक्सन बेचने का सोच रहा हूँ। वैसे आपके यहाँ एक्सचेंज में इसका कितना मिल जाएगा?"
+      ]
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1022,
+      "completion_tokens": 272
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 11411,
+  "error": null
+}

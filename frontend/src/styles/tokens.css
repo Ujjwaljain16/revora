@@ -1,0 +1,77 @@
+:root {
+  --bg-canvas: #F6F4EF;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #FAF9F5;
+  --bg-muted: #EFECE4;
+  --border-stone: #E2DFD7;
+  --border-strong: #CBC6BA;
+
+  --ink-primary: #161B22;
+  --ink-secondary: #57606A;
+  --ink-tertiary: #767E87;
+
+  --brand-terracotta: #D4521E;
+  --brand-terracotta-hover: #B84214;
+  --brand-terracotta-soft: #FDF1EC;
+
+  --status-urgent: #C92A2A;
+  --status-urgent-bg: #FDF2F2;
+  --status-urgent-border: #F5C2C2;
+
+  --status-waiting: #B45309;
+  --status-waiting-bg: #FFFBEB;
+  --status-waiting-border: #F4D88A;
+
+  --status-confirmed: #1F7A4C;
+  --status-confirmed-bg: #F0FDF4;
+  --status-confirmed-border: #B7E4C7;
+
+  --status-sales: #2B4C7E;
+  --status-sales-bg: #EFF4FB;
+  --status-sales-border: #C3D5EE;
+
+  --font-sans: "Inter", "Plus Jakarta Sans", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--brand-terracotta);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

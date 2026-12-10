@@ -1,0 +1,39 @@
+{
+  "output": {
+    "thread_id": "D028",
+    "customer_id": "C0053",
+    "intent": "complaint",
+    "vehicle": {
+      "model": "Maruti Dzire",
+      "reg_number": "KA53TJ4181"
+    },
+    "issue_category": "engine",
+    "urgency": "high",
+    "mood": "angry",
+    "requested_slot": null,
+    "booking": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00028"
+    },
+    "escalation": {
+      "escalate": true,
+      "reason": "legal_threat"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1152,
+      "completion_tokens": 202
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 11626,
+  "error": null
+}

@@ -1,0 +1,25 @@
+{
+  "status": "incomplete_trace_evidence",
+  "official_provider_http_attempts": 65,
+  "derivation": "207 retained total - 104 before RC4 - 38 measured DEV attempts = 65 official attempts",
+  "shared_ledger": [
+    [
+      "2026-12-09",
+      207
+    ]
+  ],
+  "ledger_retained": true,
+  "official_output_reported_llm_calls": 65,
+  "official_output_files": 60,
+  "retained_flight_recorder_snapshots": 7,
+  "missing_flight_recorder_snapshots": 53,
+  "trace_derived_usage_fields_in_supplementary_json": "INCOMPLETE: represent only seven retained snapshots; do not use as full-run totals",
+  "successful_generate_calls": null,
+  "failed_provider_attempts": null,
+  "verification_attempts": null,
+  "failed_attempt_tokens": null,
+  "usage_limitation": "The ledger measures actual attempts. Missing traces prevent a verified successful/failed/verification split and complete failed-attempt usage flags. Known output token totals are lower bounds if failed requests consumed unreported tokens.",
+  "projection_200_attempts_at_observed_mean": 216.66666666666666,
+  "projection_warning": "About 217 attempts before additional headroom; provider/grader quota unknown. No guarantee of adequate remaining allowance.",
+  "official_scorer_bytes_unchanged": true
+}

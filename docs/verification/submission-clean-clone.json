@@ -1,0 +1,9 @@
+{
+  "scope": "Literal fresh local Git clone of the authorized submission commit; no hardlinks, no .env or local node_modules",
+  "source_tree_sha256": "e682a7d43ada298a39cc158fbda0caa8cb11ac4f720aff853f93e041e0ce6d78",
+  "fingerprint_verification_exit_code": 0,
+  "docker_compose_build_exit_code": 0,
+  "secrets_file_present": false,
+  "node_modules_present_before_build": false,
+  "runtime_source_changed": false
+}

@@ -21,12 +21,13 @@ class RequestContext:
         commit_reserve_s: float = 18.0,
         clock: Callable[[], float] = time.monotonic,
         trace_id: Optional[str] = None,
+        started_at: Optional[float] = None,
     ) -> None:
         self.trace_id = trace_id or uuid.uuid4().hex[:16]
         self.thread_id = thread_id
         self.dealership = dealership
         self._clock = clock
-        self.started_monotonic = clock()
+        self.started_monotonic = clock() if started_at is None else started_at
         self.deadline_s = max(0.0, deadline_s)
         self.commit_reserve_s = max(0.0, min(commit_reserve_s, self.deadline_s))
         self.deadline_monotonic = self.started_monotonic + self.deadline_s

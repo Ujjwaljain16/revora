@@ -548,3 +548,87 @@ async def test_safe_mode_consecutive_degraded_threads_recall_and_fp():
         assert art.ticket.escalation.escalate is exp_esc
         assert art.ticket.escalation.reason == exp_reason
 
+
+@pytest.mark.asyncio
+async def test_slotguard_general_temporal_and_negotiation_fixes():
+    """Verify SlotGuard handles address tokens, in-sentence day revisions, replacement turns, and closed-day preservation."""
+    _reset_mock_tools()
+    cust = mock_appmod.CUSTOMERS[0]
+    phone = cust["phones"][0]
+
+    # 1. Address number ("Phase 1 se") must not override explicit weekday ("Monday morning")
+    th_addr = _mk_thread(
+        "SYN_SG_ADDR",
+        [
+            ("customer", "Need Monday morning pickup from Sector 1 / Phase 1 se", "2027-01-14T10:00:00+05:30"),
+            ("dealer", "Noted Monday 18 Jan morning pickup.", "2027-01-14T10:02:00+05:30"),
+        ],
+        phone=phone,
+        now="2027-01-14T10:05:00+05:30",
+    )
+    a_addr = await _run_pipeline(
+        th_addr,
+        SemanticProposal(intent="pickup_drop", slot_raw_expression="Monday morning", slot_date_iso="2027-01-18", slot_window="morning"),
+        reset=True,
+    )
+    assert a_addr.ticket.requested_slot is not None and a_addr.ticket.requested_slot.date == "2027-01-18"
+    assert a_addr.ticket.booking.status == "booked"
+
+    # 2. In-sentence day correction ("20 ko ... usko 21 kar do afternoon") chooses 21, not 20
+    th_day_rev = _mk_thread(
+        "SYN_SG_DAYREV",
+        [
+            ("customer", "Service 20 ko hai, usko 21 kar do afternoon", "2027-01-14T10:00:00+05:30"),
+            ("dealer", "Done 21 Jan afternoon.", "2027-01-14T10:02:00+05:30"),
+        ],
+        phone=phone,
+        now="2027-01-14T10:05:00+05:30",
+    )
+    a_rev = await _run_pipeline(
+        th_day_rev,
+        SemanticProposal(intent="reschedule", slot_raw_expression="21 afternoon", slot_date_iso="2027-01-21", slot_window="afternoon"),
+        reset=True,
+    )
+    assert a_rev.ticket.requested_slot is not None and a_rev.ticket.requested_slot.date == "2027-01-21"
+    assert a_rev.ticket.booking.status == "booked"
+
+    # 3. Same-message rejection + replacement ("is friday nahi ho payega next fri same time kar do") books next fri
+    model_name = cust["vehicles"][0]["model"]
+    th_contrast = _mk_thread(
+        "SYN_SG_CONTRAST",
+        [
+            ("customer", f"{model_name} service friday afternoon kar do", "2027-01-13T10:00:00+05:30"),
+            ("dealer", "Friday afternoon available hai.", "2027-01-13T10:02:00+05:30"),
+            ("customer", "Sorry is friday nahi ho payega, next fri afternoon kar do", "2027-01-13T10:04:00+05:30"),
+        ],
+        phone=phone,
+        now="2027-01-13T10:05:00+05:30",
+    )
+    a_con = await _run_pipeline(
+        th_contrast,
+        SemanticProposal(intent="service_booking", slot_raw_expression="next fri afternoon", slot_date_iso="2027-01-22", slot_window="afternoon"),
+        reset=True,
+    )
+    assert a_con.ticket.requested_slot is not None and a_con.ticket.requested_slot.date == "2027-01-22"
+    assert a_con.ticket.booking.status == "booked"
+
+    # 4. Closed Sunday requested -> dealer says Sunday band rehta hai -> customer declines weekdays -> preserve awaiting_customer Sunday
+    th_sun = _mk_thread(
+        "SYN_SG_CLOSED_SUN",
+        [
+            ("customer", "Sunday morning aa jaun?", "2027-01-14T10:00:00+05:30"),
+            ("dealer", "Sir Sunday ko workshop band rehta hai, Saturday afternoon ya Monday available hai.", "2027-01-14T10:02:00+05:30"),
+            ("customer", "Weekdays mushkil hai.. sochke batata hu", "2027-01-14T10:04:00+05:30"),
+        ],
+        phone=phone,
+        now="2027-01-14T10:05:00+05:30",
+    )
+    a_sun = await _run_pipeline(
+        th_sun,
+        SemanticProposal(intent="service_booking", slot_raw_expression="Sunday morning", slot_date_iso="2027-01-17", slot_window="morning"),
+        reset=True,
+    )
+    assert a_sun.ticket.requested_slot is not None and a_sun.ticket.requested_slot.date == "2027-01-17"
+    assert a_sun.ticket.booking.status == "awaiting_customer"
+
+

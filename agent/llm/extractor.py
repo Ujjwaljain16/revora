@@ -100,7 +100,7 @@ class LLMSemanticExtractor:
             model_obj = ThreadSenseProposalSchema.model_validate(parsed)
         elif strategy in ("direct_v2_compact", "direct_v3_compact"):
             model_obj = CompactDirectSchema.model_validate(parsed)
-        elif strategy == "direct_v4_compact":
+        elif strategy in ("direct_v4_compact", "direct_v5_compact", "direct_v6_compact"):
             model_obj = CompactDirectV4Schema.model_validate(parsed)
         else:
             model_obj = CompactThreadSenseSchema.model_validate(parsed)
@@ -275,7 +275,7 @@ class LLMSemanticExtractor:
                                 "slot_date_iso": v_obj.slot_date_iso,
                                 "slot_window": v_obj.slot_window,
                                 "slot_is_ambiguous": v_obj.slot_is_ambiguous,
-                                "needs_human": v_obj.needs_human,
+                                "needs_human": proposal.needs_human or v_obj.needs_human,
                             }
                         )
                         ctx.record(

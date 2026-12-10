@@ -1,0 +1,39 @@
+{
+  "output": {
+    "thread_id": "D070",
+    "customer_id": "C0027",
+    "intent": "service_booking",
+    "vehicle": {
+      "model": "Hyundai Venue",
+      "reg_number": "KA51SR7278"
+    },
+    "issue_category": "periodic_service",
+    "urgency": "medium",
+    "mood": "neutral",
+    "requested_slot": null,
+    "booking": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00010"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": true,
+    "usage": {
+      "llm_calls": 2,
+      "prompt_tokens": 913,
+      "completion_tokens": 279
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 16443,
+  "error": null
+}

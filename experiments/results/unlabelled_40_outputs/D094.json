@@ -1,0 +1,39 @@
+{
+  "output": {
+    "thread_id": "D094",
+    "customer_id": "C0074",
+    "intent": "status_query",
+    "vehicle": {
+      "model": "Kia Seltos",
+      "reg_number": "KA01VB9701"
+    },
+    "issue_category": "none",
+    "urgency": "low",
+    "mood": "neutral",
+    "requested_slot": null,
+    "booking": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00034"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": true,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 968,
+      "completion_tokens": 255
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 11387,
+  "error": null
+}

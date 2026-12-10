@@ -45,6 +45,11 @@ class CockpitBookingView(BaseModel):
     requested_date: Optional[str] = None
     requested_window: Optional[str] = None
     commit_outcome: ActionOutcome
+    confirmed_date: Optional[str] = None
+    confirmed_window: Optional[str] = None
+    pending_change: bool = False
+    requires_revalidation: bool = False
+    authority_notice: str = "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
 
 
 class CockpitSalesOpportunityView(BaseModel):
@@ -110,6 +115,8 @@ def build_cockpit_snapshot(thread: ThreadInput, artifacts: ProcessArtifacts) -> 
     contradicting = [e for e in artifacts.evidence if e.stance == "contradicting"]
 
     review_reasons: list[str] = []
+    if artifacts.pending_reservation_change:
+        review_reasons.append("reservation:pending_change_or_unknown_details")
     if artifacts.safe_mode_reason:
         review_reasons.append(f"safe_mode:{artifacts.safe_mode_reason}")
     if artifacts.identity_state in (IdentityState.AMBIGUOUS, IdentityState.CONFLICTING, IdentityState.LOOKUP_UNAVAILABLE):
@@ -124,7 +131,12 @@ def build_cockpit_snapshot(thread: ThreadInput, artifacts: ProcessArtifacts) -> 
 
     if t.escalation.escalate:
         action: RecommendedActionType = "escalate_immediately"
-        summary = f"Escalate immediately to service manager ({t.escalation.reason})."
+        esc_human = {
+            "legal_threat": "legal or consumer-court threat",
+            "safety_risk": "vehicle safety risk",
+            "angry": "severe customer anger",
+        }.get(t.escalation.reason, t.escalation.reason)
+        summary = f"Escalate immediately to service manager — {esc_human}."
     elif artifacts.safe_mode_reason is not None:
         action = "resolve_safe_mode_review"
         summary = "AI model unavailable; verify customer request manually from conversation."
@@ -161,6 +173,12 @@ def build_cockpit_snapshot(thread: ThreadInput, artifacts: ProcessArtifacts) -> 
     degraded_esc = any(
         e.rule_id and e.rule_id.startswith("RULE_DEGRADED_") for e in artifacts.events
     )
+    sanitized_events = [
+        ev.model_copy(
+            update={"metadata": {k: v for k, v in ev.metadata.items() if k != "credential_scope"}}
+        )
+        for ev in artifacts.events
+    ]
 
     return CockpitThreadSnapshot(
         thread_id=thread.thread_id,
@@ -185,6 +203,9 @@ def build_cockpit_snapshot(thread: ThreadInput, artifacts: ProcessArtifacts) -> 
             requested_date=t.requested_slot.date if t.requested_slot else None,
             requested_window=t.requested_slot.window if t.requested_slot else None,
             commit_outcome=artifacts.commit_outcome,
+            confirmed_date=artifacts.confirmed_reservation.date if artifacts.confirmed_reservation else None,
+            confirmed_window=artifacts.confirmed_reservation.window if artifacts.confirmed_reservation else None,
+            pending_change=artifacts.pending_reservation_change,
         ),
         sales_opportunity=CockpitSalesOpportunityView(
             is_lead=t.sales_lead.is_lead,
@@ -193,7 +214,7 @@ def build_cockpit_snapshot(thread: ThreadInput, artifacts: ProcessArtifacts) -> 
         ),
         human_review_reasons=list(dict.fromkeys(review_reasons)),
         observed_slot_mentions=mentions,
-        flight_recorder_events=artifacts.events,
+        flight_recorder_events=sanitized_events,
         usage_telemetry=CockpitUsageTelemetryView(
             llm_calls=t.usage.llm_calls,
             prompt_tokens=t.usage.prompt_tokens,

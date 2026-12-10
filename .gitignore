@@ -7,3 +7,14 @@ node_modules/
 .pytest_cache/
 .coverage
 htmlcov/
+*.db
+*.db-wal
+*.db-shm
+frontend/node_modules/
+agent/static/app/
+
+# Generated frontend metadata and local tooling
+*.tsbuildinfo
+.playwright/
+playwright-report/
+test-results/

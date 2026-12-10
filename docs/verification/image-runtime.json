@@ -1,0 +1,8 @@
+{
+  "python": "3.12.16",
+  "strategy": "direct_v6_compact",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_hash": "direct_v6_compact:ff383b3c4c0d",
+  "authorization_sha256": "b749374f06a32675b892077ed436b0d942aa5fd8ffb08cd7551551bc47af07c8",
+  "image_id": "sha256:15a3a05353d4ad3e5ad477ebdd33c4e557686469d8d8aa11c976c420f1cbf39f"
+}

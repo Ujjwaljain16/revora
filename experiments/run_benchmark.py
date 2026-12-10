@@ -149,6 +149,48 @@ async def run_experiment(args: argparse.Namespace) -> dict[str, Any]:
     e2e_metrics = score_end_to_end(records, server_tickets=server_tickets) if args.mode == "e2e" else None
     attribution = attribute_errors(records) if args.mode == "e2e" else None
 
+    eff = {
+        "provider_http_attempts": 0,
+        "successful_inference_calls": 0,
+        "failed_inference_attempts": 0,
+        "verification_calls_triggered": 0,
+        "verification_calls_completed": 0,
+        "retry_scheduled_count": 0,
+        "quota_breaker_short_circuits": 0,
+        "unknown_usage_threads": 0,
+        "total_prompt_tokens": 0,
+        "total_completion_tokens": 0,
+        "total_reasoning_tokens": 0,
+        "threads_with_reasoning_tokens": 0,
+    }
+    for r in records:
+        art = r.get("artifacts")
+        prop = r.get("raw_proposal")
+        if prop is not None:
+            eff["total_prompt_tokens"] += prop.prompt_tokens
+            eff["total_completion_tokens"] += prop.completion_tokens
+            if prop.reasoning_tokens is not None:
+                eff["total_reasoning_tokens"] += prop.reasoning_tokens
+                eff["threads_with_reasoning_tokens"] += 1
+            if not prop.usage_available:
+                eff["unknown_usage_threads"] += 1
+        if art is not None:
+            for ev in art.events:
+                if ev.event_type == "llm_call_started":
+                    eff["provider_http_attempts"] += 1
+                elif ev.event_type == "llm_call_completed":
+                    eff["successful_inference_calls"] += 1
+                    if ev.stage == "semantic_verification":
+                        eff["verification_calls_completed"] += 1
+                elif ev.event_type == "llm_call_failed":
+                    eff["failed_inference_attempts"] += 1
+                elif ev.event_type == "targeted_verification_triggered":
+                    eff["verification_calls_triggered"] += 1
+                elif ev.event_type == "llm_retry_scheduled":
+                    eff["retry_scheduled_count"] += 1
+                elif ev.event_type == "quota_circuit_breaker_open":
+                    eff["quota_breaker_short_circuits"] += 1
+
     result_bundle = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "provider": settings.llm_provider,
@@ -160,6 +202,7 @@ async def run_experiment(args: argparse.Namespace) -> dict[str, Any]:
         "mode": args.mode,
         "raw_semantic_metrics": raw_metrics,
         "e2e_metrics": e2e_metrics,
+        "efficiency_summary": eff,
         "error_attribution": attribution,
         "per_thread": [
             {
@@ -185,7 +228,7 @@ def main() -> None:
     ap.add_argument("--tools", default="http://localhost:8081")
     ap.add_argument(
         "--strategy",
-        choices=["direct_v1", "threadsense_v1", "direct_v2_compact", "threadsense_v2_compact", "direct_v3_compact", "direct_v4_compact"],
+        choices=["direct_v1", "threadsense_v1", "direct_v2_compact", "threadsense_v2_compact", "direct_v3_compact", "direct_v4_compact", "direct_v5_compact", "direct_v6_compact"],
         default="direct_v4_compact",
     )
     ap.add_argument("--context", choices=["A_conv_only", "B_crm", "C_crm_norm"], default="C_crm_norm")

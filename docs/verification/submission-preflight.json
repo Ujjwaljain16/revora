@@ -1,0 +1,37 @@
+{
+  "removed_obsolete_documents": [
+    "docs/ARCHITECTURE_PROPOSAL.md",
+    "docs/DESIGN_CORRECTIONS.md",
+    "docs/ERROR_ANALYSIS_M2.md",
+    "docs/EVALUATION_PLAN.md",
+    "docs/IMPLEMENTATION_PLAN.md",
+    "docs/INTELLIGENCE_DESIGN.md",
+    "docs/M3_REFINEMENT_REPORT.md",
+    "docs/MODEL_BENCHMARK.md",
+    "docs/MODEL_RESEARCH.md",
+    "docs/PRODUCT_STRATEGY.md",
+    "docs/STARTER_KIT_AUDIT.md",
+    "docs/COCKPIT_IMPLEMENTATION.md",
+    "docs/LANDING_IMPLEMENTATION.md"
+  ],
+  "runtime_source_changed": false,
+  "readme_replaced_with_current_submission_guide": true,
+  "generated_frontend_metadata_excluded": true,
+  "historical_evaluation_and_audit_evidence_preserved": true,
+  "release_blocker_preserved": "53/60 Flight Recorder snapshots missing; booking execution 17/21",
+  "commit_requested": true,
+  "push_requested": true,
+  "co_author_trailer_requested": false,
+  "staged_secret_scan": {
+    "files": 528,
+    "finding_paths": [],
+    "credentials_values_printed": false
+  },
+  "forbidden_generated_or_private_paths": [],
+  "changed_original_contract_dataset_evaluator_paths": [],
+  "regression_tests": "189 passed, 2 dependency deprecation warnings",
+  "frontend_production_build": "passed",
+  "evaluated_fingerprint_unchanged": true,
+  "literal_clean_clone": "passed exact source fingerprint and both Docker image builds",
+  "publication": "User-authorized single atomic commit and push; no co-author trailer; no deployment"
+}

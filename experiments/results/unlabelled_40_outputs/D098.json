@@ -1,0 +1,42 @@
+{
+  "output": {
+    "thread_id": "D098",
+    "customer_id": "C0017",
+    "intent": "service_booking",
+    "vehicle": {
+      "model": "Kia Seltos",
+      "reg_number": "KA41KJ8099"
+    },
+    "issue_category": "periodic_service",
+    "urgency": "medium",
+    "mood": "neutral",
+    "requested_slot": {
+      "date": "2027-01-19",
+      "window": "afternoon"
+    },
+    "booking": {
+      "status": "booked",
+      "slot_id": "S0119A",
+      "ticket_id": "T00038"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1022,
+      "completion_tokens": 282
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 11655,
+  "error": null
+}

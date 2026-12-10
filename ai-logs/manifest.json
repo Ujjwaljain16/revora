@@ -1,0 +1,62 @@
+{
+  "exported_at_utc": "2026-12-10T00:27:16.418557+00:00",
+  "sources": [
+    {
+      "source_kind": "antigravity",
+      "source_basename": "transcript.jsonl",
+      "source_sha256": "ab1895f1f503a5ade2af6abc40df148950b5d2349e58ac670198e7e416f4d45b",
+      "source_bytes_at_export": 2479718,
+      "export": "session_transcript_sanitized.jsonl",
+      "export_sha256": "31aa86b4e6ee79fb3bcf70a8351cd74133aa6b64603e74344340a933de6b8343",
+      "records": 1314,
+      "incomplete_or_invalid_records_not_exported": 0,
+      "internal_only_records_omitted": 74
+    },
+    {
+      "source_kind": "codex",
+      "source_basename": "rollout-2026-12-10T01-06-06-01a25c4e-50fe-70c2-bd9b-10d690db0ef9.jsonl",
+      "source_sha256": "f407664b68b56792fe0cb92ef2ab5f047d57db4c40a4e4dc8d0d36beff8f0253",
+      "source_bytes_at_export": 6237454,
+      "export": "codex_session_01_sanitized.jsonl",
+      "export_sha256": "be40c7e40ee636122404b83ee0be0c4e166513fc667d05d185f2267dd3571ce3",
+      "records": 594,
+      "incomplete_or_invalid_records_not_exported": 0,
+      "internal_only_records_omitted": 1164
+    },
+    {
+      "source_kind": "codex",
+      "source_basename": "rollout-2026-12-10T01-06-06-01a25c4e-5203-7c92-a028-39be5a0535c2.jsonl",
+      "source_sha256": "5f39d41d0835243c8b3c97ddb1b1d0bfeafd3785c5faccceda8a1234739a0681",
+      "source_bytes_at_export": 1084649,
+      "export": "codex_session_02_sanitized.jsonl",
+      "export_sha256": "05e266a85aa705b392327303b58212e0c464cd7cbc6fc952b369c09d7b5af58d",
+      "records": 55,
+      "incomplete_or_invalid_records_not_exported": 0,
+      "internal_only_records_omitted": 261
+    },
+    {
+      "source_kind": "codex",
+      "source_basename": "rollout-2026-12-10T02-05-31-01a25c84-b957-7371-805f-666a3e6bf51e.jsonl",
+      "source_sha256": "d23f1484df956f024dfa184630761be7d75a006fadb1f5a5fceb78625aa206ab",
+      "source_bytes_at_export": 1877183,
+      "export": "codex_session_03_sanitized.jsonl",
+      "export_sha256": "113809f396b503292b9e9b5aba7c46a5504f8e5263b0dd3ed2b3103e33149599",
+      "records": 82,
+      "incomplete_or_invalid_records_not_exported": 0,
+      "internal_only_records_omitted": 405
+    },
+    {
+      "source_kind": "codex",
+      "source_basename": "rollout-2026-12-10T03-06-20-01a25cbc-62c5-77f2-9ad0-4f3875b079a9.jsonl",
+      "source_sha256": "a4e0c3db82036c852fa0d8c2aa9256ad4ef253632f93a9e417f896887f379a27",
+      "source_bytes_at_export": 907078,
+      "export": "codex_session_04_sanitized.jsonl",
+      "export_sha256": "6353ef051483b3013dc4913b8a449e303e10a7590d1ab71decd03c9aa49c9a2a",
+      "records": 47,
+      "incomplete_or_invalid_records_not_exported": 0,
+      "internal_only_records_omitted": 217
+    }
+  ],
+  "transformation": "Preserve original user-visible messages/tool records in order; redact secrets and local user paths; omit internal-only prompts/telemetry; no invented turns or retrospective summaries.",
+  "limitations": "Current session remains active. The final reply and later tool events require a fresh export after this turn. Metadata selection includes only Codex sessions whose recorded cwd is this workspace."
+}

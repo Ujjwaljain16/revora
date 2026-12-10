@@ -1,0 +1,41 @@
+{
+  "output": {
+    "thread_id": "D027",
+    "customer_id": "C0032",
+    "intent": "other",
+    "vehicle": {
+      "model": "Maruti Baleno",
+      "reg_number": "KA51BC2398"
+    },
+    "issue_category": "none",
+    "urgency": "low",
+    "mood": "frustrated",
+    "requested_slot": null,
+    "booking": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00027"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": true,
+      "interest": "exchange",
+      "evidence": [
+        "Sach bolu toh is Baleno se thak gaya hu, har 2 mahine kuch na kuch. Exchange mein kitna doge iska?"
+      ]
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1220,
+      "completion_tokens": 236
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 16441,
+  "error": null
+}

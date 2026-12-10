@@ -1,0 +1,92 @@
+{
+  "n_threads": 60,
+  "per_class": {
+    "cancel": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3
+    },
+    "complaint": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.9473684210526315,
+      "support": 10
+    },
+    "insurance_renewal": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4
+    },
+    "other": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8888888888888888,
+      "support": 4
+    },
+    "payment_query": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4
+    },
+    "pickup_drop": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8888888888888888,
+      "support": 4
+    },
+    "reschedule": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5
+    },
+    "service_booking": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 19
+    },
+    "status_query": {
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "f1": 0.9230769230769231,
+      "support": 7
+    }
+  },
+  "strict_field_accuracy": 0.9681818181818181,
+  "strict_field_denominator": 660,
+  "booking_accuracy": 0.9166666666666666,
+  "legitimate_booking_coverage": 0.8095238095238095,
+  "legitimate_bookings_executed": 17,
+  "legitimate_bookings_eligible": 21,
+  "unauthorized_reservations": 0,
+  "observed_reservations": 17,
+  "unauthorized_reservation_rate": 0.0,
+  "authorization_reference": "Gold expected booked status and exact slot ID; separate adversarial receipts test incorrect model proposals.",
+  "human_review_count": 15,
+  "human_review_rate": 0.25,
+  "schema_validity": 1.0,
+  "abstention_precision": null,
+  "abstention_recall": null,
+  "abstention_limitation": "acceptable_abstain is permission, not a required-human-review gold label; true abstention precision/recall are not identifiable.",
+  "acceptable_abstain_proxy": {
+    "precision": 0.2,
+    "recall": 1.0,
+    "support": 3
+  },
+  "provider_http_attempts": 7,
+  "successful_generate_calls": 7,
+  "failed_generate_calls": 0,
+  "unsuccessful_provider_attempts": 0,
+  "verification_http_attempts": 0,
+  "threads_with_unknown_failed_attempt_token_usage": 0,
+  "token_limitation": "Successful responses report known tokens; failed attempts may have consumed tokens without returning usage. These are not fabricated as zero.",
+  "projection_200": {
+    "attempts_at_observed_mean": 23.333333333333332,
+    "grader_project_quota": "unknown",
+    "warning": "A 245-attempt estimate against 250 RPD leaves only 2% headroom; not comfortably quota-safe."
+  }
+}

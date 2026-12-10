@@ -1,0 +1,42 @@
+{
+  "output": {
+    "thread_id": "D072",
+    "customer_id": "C0006",
+    "intent": "reschedule",
+    "vehicle": {
+      "model": "MG Hector",
+      "reg_number": "KA01BJ4628"
+    },
+    "issue_category": "none",
+    "urgency": "medium",
+    "mood": "neutral",
+    "requested_slot": {
+      "date": "2027-01-18",
+      "window": "morning"
+    },
+    "booking": {
+      "status": "booked",
+      "slot_id": "S0118M",
+      "ticket_id": "T00012"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1031,
+      "completion_tokens": 231
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 16340,
+  "error": null
+}

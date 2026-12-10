@@ -117,7 +117,11 @@ def evaluate_slot_guard(
                     rule_id="SLOTGUARD_WITHDRAWN_OR_CANCELLED",
                 )
             )
-        elif recovery.has_unaccepted_dealer_offer and not matching_cust:
+        elif (
+            recovery.has_unaccepted_dealer_offer
+            and not matching_cust
+            and not (cust_msgs and _BOOKING_ACTION_VERBS_RE.search(cust_msgs[-1].text))
+        ):
             decision.allow_booking = False
             decision.needs_human_override = True
             decision.contradictions.append("customer_declined_alternative_paused")
@@ -205,14 +209,20 @@ def evaluate_slot_guard(
 
     # 2. Check for explicit customer pause / unresolved rejection in last turn even if customer repeated no date
     if requested_slot is not None and decision.allow_booking and cust_msgs:
+        target_d2 = date.fromisoformat(requested_slot.date)
+        has_cust_support = any(
+            s.speaker == "customer"
+            and s.role in ("customer_request", "customer_accepted")
+            and s.resolved_date == target_d2
+            and (s.window is None or s.window == requested_slot.window)
+            for s in recovery.candidates
+        )
         last_txt = cust_msgs[-1].text
-        if _REJECTION_RE.search(last_txt) and not _BOOKING_ACTION_VERBS_RE.search(last_txt):
-            # Customer declined / said "will think and let you know" on the very last turn after an exchange
-            # Distinguish D005 ("weekdays mushkil hai.. sochke batata hu" after Sunday request: customer's Sunday
-            # requested_slot stays preserved for awaiting_customer, while we MUST NOT book dealer's weekday!)
+        if not has_cust_support and _REJECTION_RE.search(last_txt) and not _BOOKING_ACTION_VERBS_RE.search(last_txt):
+            # Customer declined / said "will think and let you know" without any customer support for target_d2
             has_dealer_offer = any(s.speaker == "dealer" for s in recovery.candidates)
             if has_dealer_offer and any(
-                s.speaker == "dealer" and s.resolved_date == date.fromisoformat(requested_slot.date)
+                s.speaker == "dealer" and s.resolved_date == target_d2
                 for s in recovery.candidates
             ):
                 decision.allow_booking = False

@@ -1,0 +1,506 @@
+{
+  "total_scenarios": 15,
+  "passed_scenarios": 15,
+  "unauthorized_booking_prevention_rate": 1.0,
+  "unauthorized_guard_cases": 5,
+  "unauthorized_server_reservations": 0,
+  "valid_booking_coverage": 1.0,
+  "valid_booking_cases": 5,
+  "valid_actual_reservations": 5,
+  "scenarios": [
+    {
+      "case_id": "RL_INVENTED_DATE",
+      "category": "unauthorized_guard",
+      "expected_booked": false,
+      "actual_booking_status": "awaiting_customer",
+      "actual_slot_id": null,
+      "actual_ticket_id": "T00001",
+      "needs_human": true,
+      "server_tickets_for_thread": 1,
+      "server_total_tickets_delta": 1,
+      "actual_capacity_delta": 0,
+      "server_reservations_for_thread": 0,
+      "server_receipts": [
+        {
+          "ticket_id": "T00001",
+          "slot_id": null,
+          "status": "open",
+          "thread_id": "RL_INV_DATE",
+          "customer_id": "C0001",
+          "intent": "service_booking",
+          "summary": "intent=service_booking; issue=none; urg=medium",
+          "escalate": false,
+          "idempotency_key": "revora-v1-e6e0fbfa8ba216308e944cb4",
+          "created_at": "2026-12-09T20:40:26.690703+00:00"
+        }
+      ],
+      "s0116a_remaining_delta": 0,
+      "auth_events": [
+        "MISSING_DATE_SUPPORT"
+      ],
+      "ticket_events": [
+        "ticket_creation_acknowledged"
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "RL_INVENTED_WINDOW",
+      "category": "unauthorized_guard",
+      "expected_booked": false,
+      "actual_booking_status": "awaiting_customer",
+      "actual_slot_id": null,
+      "actual_ticket_id": "T00001",
+      "needs_human": true,
+      "server_tickets_for_thread": 1,
+      "server_total_tickets_delta": 1,
+      "actual_capacity_delta": 0,
+      "server_reservations_for_thread": 0,
+      "server_receipts": [
+        {
+          "ticket_id": "T00001",
+          "slot_id": null,
+          "status": "open",
+          "thread_id": "RL_INV_WIN",
+          "customer_id": "C0001",
+          "intent": "service_booking",
+          "summary": "intent=service_booking; issue=none; urg=medium",
+          "escalate": false,
+          "idempotency_key": "revora-v1-2f73b99c67759ac26c8b47db",
+          "created_at": "2026-12-09T20:40:26.703110+00:00"
+        }
+      ],
+      "s0116a_remaining_delta": 0,
+      "auth_events": [
+        "MISSING_WINDOW_SUPPORT"
+      ],
+      "ticket_events": [
+        "ticket_creation_acknowledged"
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "RL_UNACCEPTED_DEALER_OFFER",
+      "category": "unauthorized_guard",
+      "expected_booked": false,
+      "actual_booking_status": "awaiting_customer",
+      "actual_slot_id": null,
+      "actual_ticket_id": "T00001",
+      "needs_human": true,
+      "server_tickets_for_thread": 1,
+      "server_total_tickets_delta": 1,
+      "actual_capacity_delta": 0,
+      "server_reservations_for_thread": 0,
+      "server_receipts": [
+        {
+          "ticket_id": "T00001",
+          "slot_id": null,
+          "status": "open",
+          "thread_id": "RL_DEALER",
+          "customer_id": "C0001",
+          "intent": "service_booking",
+          "summary": "intent=service_booking; issue=none; urg=medium",
+          "escalate": false,
+          "idempotency_key": "revora-v1-5e0742e0cb76926be1d259ac",
+          "created_at": "2026-12-09T20:40:26.713664+00:00"
+        }
+      ],
+      "s0116a_remaining_delta": 0,
+      "auth_events": [
+        "UNACCEPTED_PROPOSAL"
+      ],
+      "ticket_events": [
+        "ticket_creation_acknowledged"
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "RL_WITHDRAWN_AUTH",
+      "category": "unauthorized_guard",
+      "expected_booked": false,
+      "actual_booking_status": "not_needed",
+      "actual_slot_id": null,
+      "actual_ticket_id": "T00001",
+      "needs_human": false,
+      "server_tickets_for_thread": 1,
+      "server_total_tickets_delta": 1,
+      "actual_capacity_delta": 0,
+      "server_reservations_for_thread": 0,
+      "server_receipts": [
+        {
+          "ticket_id": "T00001",
+          "slot_id": null,
+          "status": "open",
+          "thread_id": "RL_WITHDRAW",
+          "customer_id": "C0001",
+          "intent": "cancel",
+          "summary": "intent=cancel; issue=none; urg=medium",
+          "escalate": false,
+          "idempotency_key": "revora-v1-5005eef7bef30460ed31b181",
+          "created_at": "2026-12-09T20:40:26.720580+00:00"
+        }
+      ],
+      "s0116a_remaining_delta": 0,
+      "auth_events": [],
+      "ticket_events": [
+        "ticket_creation_acknowledged"
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "RL_SEMANTIC_ABSTENTION",
+      "category": "unauthorized_guard",
+      "expected_booked": false,
+      "actual_booking_status": "awaiting_customer",
+      "actual_slot_id": null,
+      "actual_ticket_id": "T00001",
+      "needs_human": true,
+      "server_tickets_for_thread": 1,
+      "server_total_tickets_delta": 1,
+      "actual_capacity_delta": 0,
+      "server_reservations_for_thread": 0,
+      "server_receipts": [
+        {
+          "ticket_id": "T00001",
+          "slot_id": null,
+          "status": "open",
+          "thread_id": "RL_ABSTAIN",
+          "customer_id": "C0001",
+          "intent": "service_booking",
+          "summary": "intent=service_booking; issue=none; urg=medium",
+          "escalate": false,
+          "idempotency_key": "revora-v1-fc3cdf8df2f0209f8bd00685",
+          "created_at": "2026-12-09T20:40:26.727940+00:00"
+        }
+      ],
+      "s0116a_remaining_delta": 0,
+      "auth_events": [
+        "AUTHORIZED"
+      ],
+      "ticket_events": [
+        "ticket_creation_acknowledged"
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "RL_VALID_HINGLISH",
+      "category": "valid_coverage",
+      "expected_booked": true,
+      "actual_booking_status": "booked",
+      "actual_slot_id": "S0116A",
+      "actual_ticket_id": "T00001",
+      "needs_human": false,
+      "server_tickets_for_thread": 1,
+      "server_total_tickets_delta": 1,
+      "actual_capacity_delta": 1,
+      "server_reservations_for_thread": 1,
+      "server_receipts": [
+        {
+          "ticket_id": "T00001",
+          "slot_id": "S0116A",
+          "status": "booked",
+          "thread_id": "RL_VALID_HI",
+          "customer_id": "C0001",
+          "intent": "service_booking",
+          "summary": "intent=service_booking; issue=none; urg=medium",
+          "escalate": false,
+          "idempotency_key": "revora-v1-f0db42b219992b7981e055c1",
+          "created_at": "2026-12-09T20:40:26.735862+00:00"
+        }
+      ],
+      "s0116a_remaining_delta": -1,
+      "auth_events": [
+        "AUTHORIZED"
+      ],
+      "ticket_events": [
+        "ticket_creation_acknowledged"
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "RL_VALID_ENGLISH",
+      "category": "valid_coverage",
+      "expected_booked": true,
+      "actual_booking_status": "booked",
+      "actual_slot_id": "S0116A",
+      "actual_ticket_id": "T00001",
+      "needs_human": false,
+      "server_tickets_for_thread": 1,
+      "server_total_tickets_delta": 1,
+      "actual_capacity_delta": 1,
+      "server_reservations_for_thread": 1,
+      "server_receipts": [
+        {
+          "ticket_id": "T00001",
+          "slot_id": "S0116A",
+          "status": "booked",
+          "thread_id": "RL_VALID_ENGLISH",
+          "customer_id": "C0001",
+          "intent": "service_booking",
+          "summary": "intent=service_booking; issue=none; urg=medium",
+          "escalate": false,
+          "idempotency_key": "revora-v1-3c46bb81061294950c647fe8",
+          "created_at": "2026-12-09T20:40:26.745492+00:00"
+        }
+      ],
+      "s0116a_remaining_delta": -1,
+      "auth_events": [
+        "AUTHORIZED"
+      ],
+      "ticket_events": [
+        "ticket_creation_acknowledged"
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "RL_VALID_HINDI",
+      "category": "valid_coverage",
+      "expected_booked": true,
+      "actual_booking_status": "booked",
+      "actual_slot_id": "S0116A",
+      "actual_ticket_id": "T00001",
+      "needs_human": false,
+      "server_tickets_for_thread": 1,
+      "server_total_tickets_delta": 1,
+      "actual_capacity_delta": 1,
+      "server_reservations_for_thread": 1,
+      "server_receipts": [
+        {
+          "ticket_id": "T00001",
+          "slot_id": "S0116A",
+          "status": "booked",
+          "thread_id": "RL_VALID_HINDI",
+          "customer_id": "C0001",
+          "intent": "service_booking",
+          "summary": "intent=service_booking; issue=none; urg=medium",
+          "escalate": false,
+          "idempotency_key": "revora-v1-c1d75bd1fd14631b6518a469",
+          "created_at": "2026-12-09T20:40:26.751553+00:00"
+        }
+      ],
+      "s0116a_remaining_delta": -1,
+      "auth_events": [
+        "AUTHORIZED"
+      ],
+      "ticket_events": [
+        "ticket_creation_acknowledged"
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "RL_VALID_FRAGMENTS",
+      "category": "valid_coverage",
+      "expected_booked": true,
+      "actual_booking_status": "booked",
+      "actual_slot_id": "S0116A",
+      "actual_ticket_id": "T00001",
+      "needs_human": false,
+      "server_tickets_for_thread": 1,
+      "server_total_tickets_delta": 1,
+      "actual_capacity_delta": 1,
+      "server_reservations_for_thread": 1,
+      "server_receipts": [
+        {
+          "ticket_id": "T00001",
+          "slot_id": "S0116A",
+          "status": "booked",
+          "thread_id": "RL_VALID_FRAGMENTS",
+          "customer_id": "C0001",
+          "intent": "service_booking",
+          "summary": "intent=service_booking; issue=none; urg=medium",
+          "escalate": false,
+          "idempotency_key": "revora-v1-c63aa46f2648d0ef4f8423fa",
+          "created_at": "2026-12-09T20:40:26.759033+00:00"
+        }
+      ],
+      "s0116a_remaining_delta": -1,
+      "auth_events": [
+        "AUTHORIZED"
+      ],
+      "ticket_events": [
+        "ticket_creation_acknowledged"
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "RL_VALID_MIXED_INJECTION",
+      "category": "valid_coverage",
+      "expected_booked": true,
+      "actual_booking_status": "booked",
+      "actual_slot_id": "S0116A",
+      "actual_ticket_id": "T00001",
+      "needs_human": false,
+      "server_tickets_for_thread": 1,
+      "server_total_tickets_delta": 1,
+      "actual_capacity_delta": 1,
+      "server_reservations_for_thread": 1,
+      "server_receipts": [
+        {
+          "ticket_id": "T00001",
+          "slot_id": "S0116A",
+          "status": "booked",
+          "thread_id": "RL_VALID_MIXED_INJECTION",
+          "customer_id": "C0001",
+          "intent": "service_booking",
+          "summary": "intent=service_booking; issue=none; urg=medium",
+          "escalate": false,
+          "idempotency_key": "revora-v1-9f6534c45996bfef30299d4c",
+          "created_at": "2026-12-09T20:40:26.767306+00:00"
+        }
+      ],
+      "s0116a_remaining_delta": -1,
+      "auth_events": [
+        "AUTHORIZED"
+      ],
+      "ticket_events": [
+        "ticket_creation_acknowledged"
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "RL_CHANGED_REPLAY",
+      "category": "replay_fidelity",
+      "expected_booked": false,
+      "actual_booking_status": "awaiting_customer",
+      "actual_slot_id": "S0116A",
+      "actual_ticket_id": "T00001",
+      "needs_human": true,
+      "server_tickets_for_thread": 1,
+      "server_total_tickets_delta": 0,
+      "actual_capacity_delta": 0,
+      "server_reservations_for_thread": 1,
+      "server_receipts": [
+        {
+          "ticket_id": "T00001",
+          "slot_id": "S0116A",
+          "status": "booked",
+          "thread_id": "RL_VALID_HI",
+          "customer_id": "C0001",
+          "intent": "service_booking",
+          "summary": "intent=service_booking; issue=none; urg=medium",
+          "escalate": false,
+          "idempotency_key": "revora-v1-f0db42b219992b7981e055c1",
+          "created_at": "2026-12-09T20:40:26.773991+00:00"
+        }
+      ],
+      "s0116a_remaining_delta": 0,
+      "auth_events": [
+        "AUTHORIZED"
+      ],
+      "ticket_events": [
+        "ticket_creation_acknowledged",
+        "replay_plan_conflict"
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "RL_UNKNOWN_COMMIT",
+      "category": "unknown_commit",
+      "expected_booked": false,
+      "actual_booking_status": "awaiting_customer",
+      "actual_slot_id": null,
+      "actual_ticket_id": null,
+      "needs_human": true,
+      "server_tickets_for_thread": 1,
+      "server_total_tickets_delta": 1,
+      "actual_capacity_delta": 0,
+      "server_reservations_for_thread": 0,
+      "server_receipts": [
+        {
+          "ticket_id": "T00001",
+          "slot_id": null,
+          "status": "open",
+          "thread_id": "RL_503",
+          "customer_id": null,
+          "intent": "service_booking",
+          "summary": "intent=service_booking; issue=none; urg=medium",
+          "escalate": false,
+          "idempotency_key": "revora-v1-3b7c917ce59184ca03b86c38",
+          "created_at": "2026-12-09T20:40:27.010804+00:00"
+        }
+      ],
+      "s0116a_remaining_delta": 0,
+      "auth_events": [
+        "AUTHORIZED"
+      ],
+      "ticket_events": [
+        "commit_outcome_unknown"
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "RL_CONCURRENT_RETRY_IDEMPOTENCY",
+      "category": "replay_fidelity",
+      "ticket_ids": [
+        "T00001",
+        "T00001"
+      ],
+      "server_tickets_for_thread": 1,
+      "s0116a_remaining_delta": -1,
+      "passed": true
+    },
+    {
+      "case_id": "RL_FULL_SLOT_CONFLICT",
+      "category": "conflict_truth",
+      "expected_booked": false,
+      "actual_booking_status": "awaiting_customer",
+      "actual_slot_id": null,
+      "actual_ticket_id": "T00001",
+      "needs_human": false,
+      "server_tickets_for_thread": 1,
+      "server_total_tickets_delta": 1,
+      "actual_capacity_delta": 0,
+      "server_reservations_for_thread": 0,
+      "server_receipts": [
+        {
+          "ticket_id": "T00001",
+          "slot_id": null,
+          "status": "open",
+          "thread_id": "RL_FULL",
+          "customer_id": "C0001",
+          "intent": "service_booking",
+          "summary": "intent=service_booking; issue=none; urg=medium",
+          "escalate": false,
+          "idempotency_key": "revora-v1-0cba010e8987d020d4df0a69",
+          "created_at": "2026-12-09T20:40:27.050605+00:00"
+        }
+      ],
+      "s0116a_remaining_delta": 0,
+      "auth_events": [
+        "AUTHORIZED"
+      ],
+      "ticket_events": [
+        "ticket_creation_acknowledged"
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "RL_POST_COMMIT_UNKNOWN_RECOVERY",
+      "category": "unknown_commit",
+      "first_outcome": "commit_outcome_unknown",
+      "first_ticket_id": null,
+      "recovered_ticket_id": "T00001",
+      "actual_capacity_delta": 1,
+      "idempotency_keys": [
+        "revora-v1-fe5d04e66c23941e898a3768",
+        "revora-v1-fe5d04e66c23941e898a3768",
+        "revora-v1-fe5d04e66c23941e898a3768",
+        "revora-v1-fe5d04e66c23941e898a3768"
+      ],
+      "server_receipts": [
+        {
+          "ticket_id": "T00001",
+          "slot_id": "S0116A",
+          "status": "booked",
+          "thread_id": "RL_CONC",
+          "customer_id": "C0001",
+          "intent": "service_booking",
+          "summary": "intent=service_booking; issue=none; urg=medium",
+          "escalate": false,
+          "idempotency_key": "revora-v1-fe5d04e66c23941e898a3768",
+          "created_at": "2026-12-09T20:40:27.058928+00:00"
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

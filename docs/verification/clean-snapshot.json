@@ -1,0 +1,8 @@
+{
+  "source_tree_sha256": "e682a7d43ada298a39cc158fbda0caa8cb11ac4f720aff853f93e041e0ce6d78",
+  "fingerprinted_inputs": 118,
+  "env_file_present": false,
+  "local_node_modules_present": false,
+  "exit_code": 0,
+  "scope": "Fresh working-tree release snapshot. A literal Git clone cannot include uncommitted files until the user approves a commit."
+}

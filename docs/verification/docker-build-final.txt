@@ -1,0 +1,283 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.04kB done
+#1 DONE 0.0s
+
+#2 [mock-tools internal] load build definition from Dockerfile
+#2 transferring dockerfile: 240B 0.1s done
+#2 DONE 0.1s
+
+#3 [agent internal] load build definition from Dockerfile
+#3 transferring dockerfile: 581B 0.1s done
+#3 DONE 0.1s
+
+#4 [mock-tools internal] load metadata for docker.io/library/python:3.12-slim
+#4 ...
+
+#5 [auth] library/python:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [auth] library/node:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#7 [agent internal] load metadata for docker.io/library/node:22-alpine
+#7 ...
+
+#4 [mock-tools internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 2.3s
+
+#8 [mock-tools internal] load .dockerignore
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [mock-tools 1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 DONE 0.0s
+
+#10 [mock-tools 2/6] WORKDIR /app
+#10 CACHED
+
+#11 [mock-tools internal] load build context
+#11 transferring context: 162B done
+#11 DONE 0.0s
+
+#12 [mock-tools 3/6] COPY requirements.txt .
+#12 DONE 0.1s
+
+#7 [agent internal] load metadata for docker.io/library/node:22-alpine
+#7 DONE 2.6s
+
+#13 [mock-tools 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#13 ...
+
+#9 [agent 1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 DONE 0.0s
+
+#10 [agent 2/6] WORKDIR /app
+#10 CACHED
+
+#14 [agent internal] load .dockerignore
+#14 transferring context: 197B 0.0s done
+#14 DONE 0.1s
+
+#15 [agent ui-builder 1/6] FROM docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+#15 resolve docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 0.0s done
+#15 DONE 0.0s
+
+#16 [agent ui-builder 2/6] WORKDIR /build/frontend
+#16 CACHED
+
+#17 [agent internal] load build context
+#17 transferring context: 285.36kB 0.1s done
+#17 DONE 0.1s
+
+#18 [agent stage-1 3/8] COPY agent/requirements.txt ./agent/requirements.txt
+#18 DONE 0.0s
+
+#19 [agent ui-builder 3/6] COPY frontend/package.json frontend/package-lock.json ./
+#19 DONE 0.1s
+
+#20 [agent stage-1 4/8] RUN pip install --no-cache-dir -r agent/requirements.txt
+#20 2.249 Collecting fastapi==0.115.6 (from -r agent/requirements.txt (line 1))
+#20 3.060   Downloading fastapi-0.115.6-py3-none-any.whl.metadata (27 kB)
+#20 3.195 Collecting uvicorn==0.32.1 (from -r agent/requirements.txt (line 2))
+#20 3.274   Downloading uvicorn-0.32.1-py3-none-any.whl.metadata (6.6 kB)
+#20 3.352 Collecting httpx==0.28.1 (from -r agent/requirements.txt (line 3))
+#20 3.375   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#20 3.547 Collecting pydantic==2.10.4 (from -r agent/requirements.txt (line 4))
+#20 3.565   Downloading pydantic-2.10.4-py3-none-any.whl.metadata (29 kB)
+#20 3.625 Collecting pydantic-settings==2.7.0 (from -r agent/requirements.txt (line 5))
+#20 3.642   Downloading pydantic_settings-2.7.0-py3-none-any.whl.metadata (3.5 kB)
+#20 3.674 Collecting jsonschema==4.23.0 (from -r agent/requirements.txt (line 6))
+#20 3.698   Downloading jsonschema-4.23.0-py3-none-any.whl.metadata (7.9 kB)
+#20 3.735 Collecting starlette<0.42.0,>=0.40.0 (from fastapi==0.115.6->-r agent/requirements.txt (line 1))
+#20 3.748   Downloading starlette-0.41.3-py3-none-any.whl.metadata (6.0 kB)
+#20 3.791 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.6->-r agent/requirements.txt (line 1))
+#20 3.802   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#20 3.827 Collecting click>=7.0 (from uvicorn==0.32.1->-r agent/requirements.txt (line 2))
+#20 3.843   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#20 3.857 Collecting h11>=0.8 (from uvicorn==0.32.1->-r agent/requirements.txt (line 2))
+#20 3.877   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#20 3.917 Collecting anyio (from httpx==0.28.1->-r agent/requirements.txt (line 3))
+#20 3.954   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#20 3.982 Collecting certifi (from httpx==0.28.1->-r agent/requirements.txt (line 3))
+#20 4.001   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#20 4.020 Collecting httpcore==1.* (from httpx==0.28.1->-r agent/requirements.txt (line 3))
+#20 4.063   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#20 4.114 Collecting idna (from httpx==0.28.1->-r agent/requirements.txt (line 3))
+#20 4.124   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#20 4.221 Collecting annotated-types>=0.6.0 (from pydantic==2.10.4->-r agent/requirements.txt (line 4))
+#20 4.237   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#20 ...
+
+#21 [agent ui-builder 4/6] RUN npm ci
+#21 4.291 
+#21 4.291 added 72 packages, and audited 73 packages in 4s
+#21 4.291 
+#21 4.291 9 packages are looking for funding
+#21 4.291   run `npm fund` for details
+#21 4.292 
+#21 4.292 found 0 vulnerabilities
+#21 4.293 npm notice
+#21 4.293 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#21 4.293 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#21 4.293 npm notice To update run: npm install -g npm@12.2.3
+#21 4.293 npm notice
+#21 DONE 4.5s
+
+#22 [agent ui-builder 5/6] COPY frontend/ ./
+#22 DONE 0.0s
+
+#13 [mock-tools 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#13 2.665 Collecting fastapi>=0.110 (from -r requirements.txt (line 1))
+#13 3.949   Downloading fastapi-0.166.0-py3-none-any.whl.metadata (27 kB)
+#13 4.013 Collecting uvicorn>=0.29 (from -r requirements.txt (line 2))
+#13 4.028   Downloading uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+#13 4.061 Collecting starlette>=1.6.0 (from fastapi>=0.110->-r requirements.txt (line 1))
+#13 4.076   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#13 4.116 Collecting anyio>=4.1.0 (from fastapi>=0.110->-r requirements.txt (line 1))
+#13 4.134   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#13 4.252 Collecting pydantic>=2.9.0 (from fastapi>=0.110->-r requirements.txt (line 1))
+#13 4.272   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#13 4.376 Collecting typing-extensions>=4.8.0 (from fastapi>=0.110->-r requirements.txt (line 1))
+#13 4.396   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#13 4.415 Collecting typing-inspection>=0.4.2 (from fastapi>=0.110->-r requirements.txt (line 1))
+#13 4.469   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#13 4.509 Collecting annotated-doc>=0.0.2 (from fastapi>=0.110->-r requirements.txt (line 1))
+#13 4.573   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#13 4.624 Collecting opentelemetry-api>=1.44.0 (from fastapi>=0.110->-r requirements.txt (line 1))
+#13 4.636   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+#13 4.656 Collecting click>=7.0 (from uvicorn>=0.29->-r requirements.txt (line 2))
+#13 4.668   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#13 4.693 Collecting h11>=0.8 (from uvicorn>=0.29->-r requirements.txt (line 2))
+#13 4.711   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#13 4.745 Collecting idna>=2.8 (from anyio>=4.1.0->fastapi>=0.110->-r requirements.txt (line 1))
+#13 4.761   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#13 4.792 Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi>=0.110->-r requirements.txt (line 1))
+#13 4.822   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#13 5.447 Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi>=0.110->-r requirements.txt (line 1))
+#13 5.463   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#13 5.496 Downloading fastapi-0.166.0-py3-none-any.whl (161 kB)
+#13 5.580 Downloading uvicorn-0.56.0-py3-none-any.whl (88 kB)
+#13 5.628 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#13 5.644 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#13 5.690 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#13 5.765 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#13 5.778 Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+#13 5.807 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#13 5.925 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#13 6.356    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 5.4 MB/s eta 0:00:00
+#13 6.384 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#13 6.402 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#13 6.459 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#13 6.479 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#13 6.492 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#13 6.546 Installing collected packages: typing-extensions, idna, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, opentelemetry-api, anyio, starlette, pydantic, fastapi
+#13 7.734 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.166.0 h11-0.16.0 idna-3.21 opentelemetry-api-1.46.1 pydantic-2.14.4 pydantic-core-2.50.5 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.56.0
+#13 7.740 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 7.883 
+#13 7.883 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#13 7.883 [notice] To update, run: pip install --upgrade pip
+#13 DONE 8.1s
+
+#20 [agent stage-1 4/8] RUN pip install --no-cache-dir -r agent/requirements.txt
+#20 4.824 Collecting pydantic-core==2.27.2 (from pydantic==2.10.4->-r agent/requirements.txt (line 4))
+#20 4.838   Downloading pydantic_core-2.27.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+#20 4.884 Collecting python-dotenv>=0.21.0 (from pydantic-settings==2.7.0->-r agent/requirements.txt (line 5))
+#20 4.915   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#20 4.956 Collecting attrs>=22.2.0 (from jsonschema==4.23.0->-r agent/requirements.txt (line 6))
+#20 4.970   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#20 4.999 Collecting jsonschema-specifications>=2023.03.6 (from jsonschema==4.23.0->-r agent/requirements.txt (line 6))
+#20 5.015   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+#20 5.047 Collecting referencing>=0.28.4 (from jsonschema==4.23.0->-r agent/requirements.txt (line 6))
+#20 5.060   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+#20 5.303 Collecting rpds-py>=0.7.1 (from jsonschema==4.23.0->-r agent/requirements.txt (line 6))
+#20 5.316   Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+#20 5.373 Downloading fastapi-0.115.6-py3-none-any.whl (94 kB)
+#20 5.425 Downloading uvicorn-0.32.1-py3-none-any.whl (63 kB)
+#20 5.451 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#20 5.470 Downloading pydantic-2.10.4-py3-none-any.whl (431 kB)
+#20 5.591 Downloading pydantic_settings-2.7.0-py3-none-any.whl (29 kB)
+#20 5.607 Downloading jsonschema-4.23.0-py3-none-any.whl (88 kB)
+#20 5.654 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#20 5.693 Downloading pydantic_core-2.27.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.0 MB)
+#20 6.231    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 3.9 MB/s eta 0:00:00
+#20 6.245 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#20 6.258 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#20 6.277 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#20 6.301 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#20 6.322 Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+#20 6.344 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#20 6.365 Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+#20 6.383 Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+#20 6.447 Downloading starlette-0.41.3-py3-none-any.whl (73 kB)
+#20 6.474 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#20 6.506 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#20 6.530 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#20 6.549 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#20 6.639 Installing collected packages: typing-extensions, rpds-py, python-dotenv, idna, h11, click, certifi, attrs, annotated-types, uvicorn, referencing, pydantic-core, httpcore, anyio, starlette, pydantic, jsonschema-specifications, httpx, pydantic-settings, jsonschema, fastapi
+#20 ...
+
+#23 [mock-tools 5/6] COPY app.py .
+#23 DONE 0.0s
+
+#24 [mock-tools 6/6] COPY data ./data
+#24 DONE 0.1s
+
+#25 [mock-tools] exporting to image
+#25 exporting layers
+#25 exporting layers 0.2s done
+#25 writing image sha256:de9f1aaa5347684c2f6a53bf3b7cc904b24d5ebe2937970e72a94f455d47842b done
+#25 naming to docker.io/library/revora-audit-mock-tools done
+#25 DONE 0.3s
+
+#26 [mock-tools] resolving provenance for metadata file
+#26 DONE 0.1s
+
+#20 [agent stage-1 4/8] RUN pip install --no-cache-dir -r agent/requirements.txt
+#20 8.072 Successfully installed annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 certifi-2026.11.20 click-8.5.1 fastapi-0.115.6 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.21 jsonschema-4.23.0 jsonschema-specifications-2025.9.1 pydantic-2.10.4 pydantic-core-2.27.2 pydantic-settings-2.7.0 python-dotenv-1.2.4 referencing-0.37.0 rpds-py-2026.9.1 starlette-0.41.3 typing-extensions-4.16.0 uvicorn-0.32.1
+#20 8.073 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#20 8.391 
+#20 8.391 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#20 8.391 [notice] To update, run: pip install --upgrade pip
+#20 DONE 8.6s
+
+#27 [agent stage-1 5/8] COPY schema ./schema
+#27 DONE 0.0s
+
+#28 [agent stage-1 6/8] COPY agent ./agent
+#28 DONE 0.1s
+
+#29 [agent ui-builder 6/6] RUN npm run build
+#29 0.338 
+#29 0.338 > revora-cockpit@0.3.0 build
+#29 0.338 > tsc -b && vite build
+#29 0.338 
+#29 3.979 vite v6.4.6 building for production...
+#29 4.068 transforming...
+#29 ...
+
+#30 [agent stage-1 7/8] COPY scripts ./scripts
+#30 DONE 0.0s
+
+#29 [agent ui-builder 6/6] RUN npm run build
+#29 5.589 ✓ 1594 modules transformed.
+#29 5.701 rendering chunks...
+#29 5.709 computing gzip size...
+#29 5.719 ../agent/static/app/index.html                   1.53 kB │ gzip:  0.72 kB
+#29 5.719 ../agent/static/app/assets/index-BX0nuOPh.css   23.57 kB │ gzip:  4.83 kB
+#29 5.719 ../agent/static/app/assets/index-bLVd0_yj.js   258.42 kB │ gzip: 77.62 kB
+#29 5.720 ✓ built in 1.71s
+#29 DONE 5.8s
+
+#31 [agent stage-1 8/8] COPY --from=ui-builder /build/agent/static/app ./agent/static/app
+#31 DONE 0.0s
+
+#32 [agent] exporting to image
+#32 exporting layers 0.2s done
+#32 writing image sha256:517ef02d985c39c7d3cf379e1a52952db47a78bab13c9d201501227af9d7b867 done
+#32 naming to docker.io/library/revora-audit-agent done
+#32 DONE 0.3s
+
+#33 [agent] resolving provenance for metadata file
+#33 DONE 0.1s
+ revora-audit-agent  Built
+ revora-audit-mock-tools  Built

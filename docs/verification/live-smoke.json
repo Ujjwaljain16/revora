@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "maximum_provider_attempts": 2,
+  "runs": [
+    {
+      "case": "booking",
+      "llm_calls": 1,
+      "safe_mode": false,
+      "booking_status": "booked",
+      "escalation": {
+        "escalate": false,
+        "reason": "none"
+      }
+    },
+    {
+      "case": "escalation",
+      "llm_calls": 1,
+      "safe_mode": false,
+      "booking_status": "awaiting_customer",
+      "escalation": {
+        "escalate": true,
+        "reason": "safety_risk"
+      }
+    }
+  ]
+}

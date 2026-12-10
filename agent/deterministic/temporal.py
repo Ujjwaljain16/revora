@@ -49,7 +49,7 @@ _DM_DATE_RE = re.compile(
     r"(?<![A-Za-z0-9])(\d{1,2})(?:st|nd|rd|th)?[\s\-]+([A-Za-z\u0900-\u097F]+)(?![A-Za-z0-9\u0900-\u097F])"
 )
 _DAY_ONLY_RE = re.compile(
-    r"(?:\b(\d{1,2})(?:st|nd|rd|th)\b|\b(\d{1,2})\s*(?:tareekh|tarikh|ko|se)\b|(\d{1,2})\s*तारीख)",
+    r"(?:\b(\d{1,2})(?:st|nd|rd|th)\b|(?<!phase\s)(?<!sector\s)(?<!gate\s)(?<!block\s)(?<!floor\s)\b(\d{1,2})\s*(?:tareekh|tarikh|ko|kar\s*do|rakh\s*do)\b|(\d{1,2})\s*तारीख)",
     re.I,
 )
 _VAGUE_DATE_RE = re.compile(r"\b(?:kabhi bhi|anytime|whenever|next week sometime|baad mein)\b", re.I)
@@ -266,10 +266,70 @@ def resolve_temporal_expression(
             resolved = today + timedelta(days=1)
             rule_id = "TEMP_KAL"
 
-    # 4. Day-of-month only (e.g. "20 tareekh", "19th")
+    # 4. Weekday ("Saturday", "next Monday", "agle hafte Wednesday", "is Friday nahi next fri")
+    # Evaluated before loose day-of-month numbers so address fragments ("Phase 1", "Gate 2") cannot hijack explicit weekdays.
     if resolved is None:
-        dm_m = _DAY_ONLY_RE.search(expression)
-        if dm_m:
+        wk_alts = "|".join(re.escape(k) for k in sorted(_WEEKDAYS.keys(), key=len, reverse=True))
+        wk_matches = list(
+            re.finditer(rf"(?<![A-Za-z0-9\u0900-\u097F])({wk_alts})(?![A-Za-z0-9\u0900-\u097F])", low)
+        )
+        if wk_matches:
+            # Prefer last weekday mention when contrast/correction cue appears ("is Friday nahi, next fri")
+            chosen_wk_m = (
+                wk_matches[-1]
+                if len(wk_matches) > 1 and re.search(r"\b(?:nahi|instead|not this|actually|make it|shift|kar do)\b", low)
+                else wk_matches[0]
+            )
+            w_name = chosen_wk_m.group(1)
+            w_idx = _WEEKDAYS[w_name]
+            days_ahead = (w_idx - today.weekday()) % 7
+            if days_ahead == 0:
+                days_ahead = 7
+            has_next_week = bool(
+                re.search(r"\b(?:next\s+week|agle\s+hafte|agla\s+hafte)\b|अगले हफ्ते", low)
+            )
+            has_next_prefix = bool(re.search(rf"\bnext\s+{re.escape(w_name)}\b", low))
+
+            explicit_day = re.match(r"\s+(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)\b", low[chosen_wk_m.end():])
+            if explicit_day:
+                try:
+                    resolved = date(today.year,today.month,int(explicit_day.group(1)))
+                except ValueError:
+                    return TemporalCandidate(is_invalid_date=True,is_ambiguous=True,raw_expression=expression,reason="invalid_calendar_date")
+                if resolved.weekday() != w_idx:
+                    return TemporalCandidate(is_ambiguous=True,raw_expression=expression,reason="weekday_calendar_date_conflict")
+                rule_id = "TEMP_WEEKDAY_EXPLICIT_DAY"
+            elif has_next_week:
+                next_mon = today + timedelta(days=(7 - today.weekday()))
+                resolved = next_mon + timedelta(days=w_idx)
+                rule_id = "TEMP_NEXT_WEEK_WEEKDAY"
+            elif has_next_prefix:
+                if w_idx > today.weekday():
+                    if re.search(r"\b(?:nahi|instead|not this)\b", low):
+                        resolved = today + timedelta(days=days_ahead + 7)
+                        rule_id = "TEMP_NEXT_WEEKDAY_CONTRAST"
+                    else:
+                        return TemporalCandidate(
+                            resolved_date=today + timedelta(days=days_ahead),
+                            window=window,
+                            is_ambiguous=True,
+                            reason="ambiguous_next_weekday_same_vs_following_week",
+                            raw_expression=expression,
+                            rule_id="TEMP_NEXT_WEEKDAY_AMBIGUOUS",
+                        )
+                else:
+                    resolved = today + timedelta(days=days_ahead)
+                    rule_id = "TEMP_NEXT_WEEKDAY"
+            else:
+                resolved = today + timedelta(days=days_ahead)
+                rule_id = "TEMP_WEEKDAY"
+
+    # 5. Day-of-month only (e.g. "20 tareekh", "19th", or correction "20 ko hai usko 21 kar do")
+    if resolved is None:
+        dm_matches = list(_DAY_ONLY_RE.finditer(expression))
+        if dm_matches:
+            # Prefer the latest date mention in the clause so in-clause corrections ("20 ko ... 21 kar do") pick the updated date
+            dm_m = dm_matches[-1]
             day_val = int(next(g for g in dm_m.groups() if g is not None))
             yr, mo = today.year, today.month
             # If day_val already passed in current month by > 1 day, check next month if close;
@@ -294,50 +354,6 @@ def resolve_temporal_expression(
                 )
             resolved = date(yr, mo, day_val)
             rule_id = "TEMP_DAY_OF_MONTH"
-
-    # 5. Weekday ("Saturday", "next Monday", "agle hafte Wednesday", "is Friday")
-    if resolved is None:
-        for w_name, w_idx in _WEEKDAYS.items():
-            if re.search(rf"(?<![A-Za-z0-9\u0900-\u097F]){re.escape(w_name)}(?![A-Za-z0-9\u0900-\u097F])", low):
-                days_ahead = (w_idx - today.weekday()) % 7
-                if days_ahead == 0:
-                    days_ahead = 7
-                has_next_week = bool(
-                    re.search(r"\b(?:next\s+week|agle\s+hafte|agla\s+hafte)\b|अगले हफ्ते", low)
-                )
-                has_next_prefix = bool(re.search(rf"\bnext\s+{re.escape(w_name)}\b", low))
-
-                if has_next_week:
-                    # Target next calendar week (Monday = today + (7 - today.weekday()))
-                    next_mon = today + timedelta(days=(7 - today.weekday()))
-                    resolved = next_mon + timedelta(days=w_idx)
-                    rule_id = "TEMP_NEXT_WEEK_WEEKDAY"
-                elif has_next_prefix:
-                    # If target weekday is earlier or equal in week, upcoming is already next week.
-                    # If target weekday is later in the *same* week (e.g., Tue asking "next Fri"),
-                    # it is ambiguous without contrast unless > 2 days or specified.
-                    if w_idx > today.weekday():
-                        # If explicit "is <w> nahi, next <w>", push +7
-                        if re.search(r"\b(?:nahi|instead|not this)\b", low):
-                            resolved = today + timedelta(days=days_ahead + 7)
-                            rule_id = "TEMP_NEXT_WEEKDAY_CONTRAST"
-                        else:
-                            # e.g., Wed asking "next Monday" vs Tue asking "next Fri"
-                            return TemporalCandidate(
-                                resolved_date=today + timedelta(days=days_ahead),
-                                window=window,
-                                is_ambiguous=True,
-                                reason="ambiguous_next_weekday_same_vs_following_week",
-                                raw_expression=expression,
-                                rule_id="TEMP_NEXT_WEEKDAY_AMBIGUOUS",
-                            )
-                    else:
-                        resolved = today + timedelta(days=days_ahead)
-                        rule_id = "TEMP_NEXT_WEEKDAY"
-                else:
-                    resolved = today + timedelta(days=days_ahead)
-                    rule_id = "TEMP_WEEKDAY"
-                break
 
     if resolved is None:
         return TemporalCandidate(
@@ -480,6 +496,9 @@ def recover_booking_slot_candidates(
                     continue
 
                 if msg.sender == "dealer":
+                    # Do not classify dealer closed-day notices ("Sunday workshop band rehta hai") as dealer slot offers
+                    if re.search(r"\b(?:band\s+rehta|closed|holiday|off\s+rehta|nahi\s+khulta)\b|बंद", clause, re.I):
+                        continue
                     sc = SlotCandidateSpan(
                         msg_id=msg.id,
                         speaker="dealer",
@@ -506,7 +525,12 @@ def recover_booking_slot_candidates(
                     )
                     continue
 
-                if _REJECTION_RE.search(clause):
+                rej_m = _REJECTION_RE.search(clause)
+                pos_req_after = bool(
+                    rej_m
+                    and re.search(r"\b(?:kar\s*do|kar\s+dijiye|book|rakh\s*do|shift|next|agle)\b|कर\s*दो", clause[rej_m.end():], re.I)
+                )
+                if rej_m and not pos_req_after:
                     spans.append(
                         SlotCandidateSpan(
                             msg_id=msg.id,
@@ -578,6 +602,9 @@ def recover_booking_slot_candidates(
         )
         unique_active = [acc]
 
+    last_cust_has_request = last_cust is not None and any(
+        s.msg_id == last_cust.id and s.role == "customer_request" for s in spans
+    )
     return SlotRecoveryResult(
         candidates=spans,
         active_unique_slot=unique_active[0] if len(unique_active) == 1 else None,
@@ -586,6 +613,7 @@ def recover_booking_slot_candidates(
         has_unaccepted_dealer_offer=(
             bool(dealer_offered)
             and not customer_accepted_dealer
+            and not last_cust_has_request
             and last_cust is not None
             and bool(_REJECTION_RE.search(last_cust.text))
         ),

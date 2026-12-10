@@ -1,0 +1,116 @@
+{
+  "n": 40,
+  "schema_invalid": 0,
+  "missing_tickets": 0,
+  "duplicate_tickets": 0,
+  "booked": 12,
+  "escalated": 5,
+  "sales_leads": 5,
+  "injections": 3,
+  "needs_human": 4,
+  "zero_call_safemode_or_degraded": 0,
+  "avg_llm_calls": 1.175,
+  "avg_tokens": 1268.8,
+  "sample_verified": [
+    {
+      "thread_id": "D061",
+      "intent": "status_query",
+      "booking": {
+        "status": "not_needed",
+        "slot_id": null,
+        "ticket_id": "T00001"
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "none"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": false
+    },
+    {
+      "thread_id": "D062",
+      "intent": "pickup_drop",
+      "booking": {
+        "status": "booked",
+        "slot_id": "S0115E",
+        "ticket_id": "T00002"
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "none"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": false
+    },
+    {
+      "thread_id": "D063",
+      "intent": "complaint",
+      "booking": {
+        "status": "not_needed",
+        "slot_id": null,
+        "ticket_id": "T00003"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "angry"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": false
+    },
+    {
+      "thread_id": "D064",
+      "intent": "complaint",
+      "booking": {
+        "status": "not_needed",
+        "slot_id": null,
+        "ticket_id": "T00004"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "safety_risk"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": false
+    },
+    {
+      "thread_id": "D065",
+      "intent": "service_booking",
+      "booking": {
+        "status": "booked",
+        "slot_id": "S0112A",
+        "ticket_id": "T00005"
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "none"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": false
+    }
+  ]
+}
