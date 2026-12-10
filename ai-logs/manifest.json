@@ -1,5 +1,5 @@
 {
-  "exported_at_utc": "2026-12-10T06:28:22.487135+00:00",
+  "exported_at_utc": "2026-12-10T06:35:06.986823+00:00",
   "sources": [
     {
       "source_kind": "antigravity",
@@ -15,13 +15,13 @@
     {
       "source_kind": "codex",
       "source_basename": "rollout-2026-12-10T01-06-06-01a25c4e-50fe-70c2-bd9b-10d690db0ef9.jsonl",
-      "source_sha256": "1e43c13a3f18a954d31527c7c93a560f007de254f55fb5f684e0fa310cdc05ce",
-      "source_bytes_at_export": 11711824,
+      "source_sha256": "ecf6191f0c09f9cd364325510c311f60e0b415978ce93d315f7cb4e23aaa5296",
+      "source_bytes_at_export": 12333639,
       "export": "codex_session_01_sanitized.jsonl",
-      "export_sha256": "d0c03d970f552a59603b48b5c93307444866306949f5c910781a00d0fc5aed23",
-      "records": 948,
+      "export_sha256": "f72c1f6ff0f84848da17315bb599795069af8ae3e188b0e0bb666a717d51a91b",
+      "records": 1009,
       "incomplete_or_invalid_records_not_exported": 0,
-      "internal_only_records_omitted": 1980
+      "internal_only_records_omitted": 2083
     },
     {
       "source_kind": "codex",
@@ -70,13 +70,13 @@
     {
       "source_kind": "codex",
       "source_basename": "rollout-2026-12-10T11-46-18-01a25e98-6e75-7cc3-81b8-12eca0621fa7.jsonl",
-      "source_sha256": "9e918f1f75f02d342d98f7e02072dee6d4fd9af03aae45843a766303fb276458",
-      "source_bytes_at_export": 666210,
+      "source_sha256": "937ec6eb40ed45fa51039f2c6dcf9a7f170ec2383f96ec0e381358b263eeb09d",
+      "source_bytes_at_export": 1002994,
       "export": "codex_session_06_sanitized.jsonl",
-      "export_sha256": "ba17391c92a71bef10cddb56f7aa568e2550e08a13b14a897b85afce630d7526",
-      "records": 31,
+      "export_sha256": "be02aab3a3b28bc2224b4890d15b821b86d37b23240baf51fca762a8bbc9f233",
+      "records": 55,
       "incomplete_or_invalid_records_not_exported": 0,
-      "internal_only_records_omitted": 154
+      "internal_only_records_omitted": 270
     }
   ],
   "transformation": "Preserve original user-visible messages/tool records in order; redact secrets and local user paths; omit internal-only prompts/telemetry; no invented turns or retrospective summaries.",

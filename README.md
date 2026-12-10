@@ -2,6 +2,10 @@
 
 A multilingual service desk agent and advisor cockpit for dealership conversations in English, Hindi and Hinglish. Revora extracts structured tickets, books authorized service slots, escalates urgent cases and identifies sales opportunities with quoted evidence.
 
+**Live:** [Landing page](https://revora-3h1y.onrender.com/) · [Advisor cockpit](https://revora-3h1y.onrender.com/app) · [Health](https://revora-3h1y.onrender.com/health)
+
+**Reviewer guide:** [Decisions](DECISIONS.md) · [Official results](results.json) · [Evaluation provenance](docs/FINAL_EVALUATION.md) · [Verification](docs/RELEASE_VERIFICATION.md) · [AI logs](ai-logs/README.md). Public routes were checked successfully without inference; see [live check](docs/audit/submission-live-check.json). Advisor records require advisor sign-in; no credentials are published. Use synthetic details only. The free Render demo uses ephemeral storage and may lose records/budget history when its instance is replaced.
+
 **Release status:** RC5 has completed independent engineering hardening and is ready for final evaluation. The final audit documents have uncommitted changes; another session pushed the application and hosting files. Historical official RC4 results below remain unchanged and include only 7/60 retained traces; current RC5 verification separately retains 64/64 Docker traces and passes a two-call healthy Gemini smoke. See the [audit report](docs/INDEPENDENT_AUDIT_REMEDIATION.md) and [exact verification/fingerprint](docs/RELEASE_VERIFICATION.md).
 
 ## Start locally
@@ -45,12 +49,12 @@ python -m pip install -r requirements-dev.txt
 python -m playwright install chromium
 npm --prefix frontend ci
 npm --prefix frontend run build
-python -m pytest -q
-python -m scripts.run_reliability_lab
+python -m pytest tests mock-tools/tests -q
+python -m scripts.run_reliability_lab --out docs/audit/reliability-lab-reproduction.json
 python -m scripts.freeze_release --verify
 ```
 
-The evaluated source passed 189 regression/browser tests, the frontend production build, isolated Docker security/persistence checks and a fresh source-only Docker build. Reliability Lab checks actual mock-server tickets and capacity: five unsafe cases produced zero reservations, and five legitimate cases produced five reservations. These small scenario sets are not universal safety guarantees.
+The current audited source passed **269 tests**, including regression/browser and original mock-tool tests, the frontend production build, isolated Docker security/persistence checks and a fresh source-only Docker build. Reliability Lab checks actual mock-server tickets and capacity: five unsafe cases produced zero reservations, and five legitimate cases produced five reservations. Seven selected mutations were detected. These finite scenario sets are not universal safety guarantees. Historical RC4 official metrics above remain separate from current RC5 verification.
 
 Run the original evaluator and actual-tool scorer against the same live mock state:
 

@@ -1,0 +1,45 @@
+{
+  "url": "https://revora-3h1y.onrender.com",
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200,
+      "content_type": "application/json",
+      "html_app_shell": false,
+      "health_body": "{\"status\":\"ok\",\"provider\":\"gemini\",\"model\":\"gemini-3.5-flash-lite\",\"prompt_strategy\":\"direct_v6_compact\",\"deployment_mode\":\"public_demo\",\"public_daily_attempt_cap\":\"120\",\"advisor_auth_configured\":\"true\"}"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "html_app_shell": true,
+      "health_body": null
+    },
+    {
+      "path": "/app",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "html_app_shell": true,
+      "health_body": null
+    }
+  ],
+  "inference_calls": 0,
+  "scope": "Read-only public HTTP checks; no POST, login, configuration change or inference.",
+  "browser_checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "title": "Revora \u2014 Every conversation drives opportunity",
+      "react_rendered": true,
+      "uncaught_javascript_errors": []
+    },
+    {
+      "path": "/app",
+      "status": 200,
+      "title": "Revora \u2014 Every conversation drives opportunity",
+      "react_rendered": true,
+      "uncaught_javascript_errors": []
+    }
+  ],
+  "browser_scope": "Anonymous fresh Chromium context; no button clicks, sign-in or inference; verified rendered React pages."
+}
