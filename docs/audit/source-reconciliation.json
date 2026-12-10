@@ -1,0 +1,27 @@
+{
+  "final_source_tree_sha256": "b9b520f09ff09cd500dfb58188b1b57c08c9a595402a578dd7e1aee112343103",
+  "live_smoke_image": "sha256:04b3fa0be29b2ace0d6ea6d2de85722993cf7e47a259aac6ab46328179c29d5e",
+  "backend_agent_schema_files_all_match": true,
+  "runtime_scripts_all_match_except_release_metadata": [
+    "scripts/export_release_logs.py",
+    "scripts/freeze_release.py"
+  ],
+  "image_source_tree_sha256": "d2689bd103194ed81af31ed12b87569a8dd82a7097f02f7c559a50eb5bbf7497",
+  "final_suite": "269 passed, 2 dependency deprecation warnings",
+  "final_build": "docs/audit/clean-frozen/clean-snapshot.json",
+  "scope": "All agent/schema bytes match the healthy-smoke image. Final source additionally includes frontend claims/privacy copy and assertions, release fingerprint metadata expansion, the reviewed Antigravity export filename rename, and new externally authored deployment inputs. New Render launcher separately built and checked with offline stub. No additional Gemini attempts.",
+  "observed_git_head": "57c0e65c289751784df31507d46af4b615e020a4",
+  "audit_baseline_git": "5c4066705184641dc828341ba768fe87d90207f3",
+  "external_commits_pushed": true,
+  "external_deployment_verified": false,
+  "additional_fingerprinted_deployment_inputs": [
+    "Dockerfile.render",
+    "render.yaml",
+    "deploy/start_single.py"
+  ],
+  "final_suite_scope": "269 tests ran before fingerprint-only freezer expansion; agent/schema/runtime scripts retain smoke-image byte parity. New Render launcher checked separately offline.",
+  "full_suite_artifacts": [
+    "docs/audit/frozen-tests.txt",
+    "docs/audit/frozen-tests.xml"
+  ]
+}

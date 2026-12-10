@@ -1,80 +1,40 @@
-# Release security and persistence audit
+# RC5 release security audit
 
-Applies to `revora-release-rc4`; the thirteen controls introduced in RC2 remain in place. Current regression evidence is 189 passing tests plus actual Docker receipts; see `RELEASE_RECONCILIATION.md`. This is a review of the implemented controls and executed regressions, not a penetration-test certification or a dependency-vulnerability scan.
+Audit date: 10 December 2026. Scope: source, dependencies, process/advisor/public boundaries, local Docker profiles, frontend rendering and submission artifacts. This is engineering verification, not a penetration-test certification or production compliance claim. The previous report is preserved under docs/history.
 
-## Deployment modes
+## Trust boundaries
 
-Local grader/evaluation mode uses `docker compose up --build`. `/process` is available without advisor authentication or simulator quotas. Default host mappings bind to `127.0.0.1`, including the mock-tools testing port. The agent always points to `http://mock-tools:8081` inside Compose; the host's local tools URL is deliberately not forwarded.
+Public mode requires distinct process/advisor credentials and durable storage; memory-only public storage is rejected. `/process` requires process authorization. Advisor record, receipt, attempt-ledger and mutation endpoints require advisor authorization. Visitor simulations cannot list or mutate another visitor's records. Config responses expose safe effective settings, never secrets. Credential comparison uses constant-time UTF-8 comparison and fails closed for invalid Unicode.
 
-Public mode uses:
+Advisor sessions are signed, expire after eight hours, and use HttpOnly, SameSite=Strict cookies with Secure in public mode. Public visitor cookies also use Secure. CSRF defenses rely on strict same-site cookies, JSON mutation requests, isolated credentials and no permissive credentialed CORS. Deploy behind HTTPS on a trusted origin; malicious same-origin scripts and a compromised host are outside this boundary. React renders customer/evidence text as text, not injected HTML. SQL values use parameters, with visitor ownership checked before mutation.
 
-```sh
-docker compose -f docker-compose.yml -f docker-compose.public.yml up --build -d
-```
+Public bodies are bounded to 64 KiB before JSON parsing. Public workspace writes have a shared 60/minute limit and simulation throttles. Every provider HTTP attempt consumes atomic persistent UTC-day budget before networking, including retries/fallbacks. Public pre-network ledger failure blocks inference; consumed allowance is not refunded. The reviewer reserve is inside the configured total, not extra provider quota. Invalid public settings fail startup. Multi-host independent ledgers are unsupported.
 
-Set distinct random `PROCESS_AUTH_TOKEN` and `ADVISOR_AUTH_TOKEN` values of at least 16 characters through the deployment environment. Do not put them into source files or frontend build variables. A reviewer token is optional and must also be kept server-side. The public overlay fixes deployment mode to `public_demo`, removes the mock-tools host port, and fails interpolation if required tokens are absent. Application startup independently validates credentials and limits. Put the agent behind an HTTPS reverse proxy; the public advisor cookie requires HTTPS.
+## Persistence and privacy
 
-Compose explicitly forwards security, simulator, persistence, deadline, provider, prompt and retry settings. `COCKPIT_DB_PATH` and `PUBLIC_BUDGET_DB_PATH` must reside under the mounted `/app/data` directory for the provided persistence guarantee. `.env` remains excluded by `.dockerignore` and is never copied into the image. The frontend bundles no credential. `/health` reveals only selected model/prompt/mode, configured numeric public cap, and whether advisor authentication is configured.
+Use a native Linux Docker volume for `/app/data`. Do not open live Linux SQLite/WAL from Windows: the audit reproduced 39/40 failed snapshot writes with a host reader, then verified 64/64 snapshots and restart recovery using authenticated HTTP collection. Initialization failures close connections and updates use bounded retries. Known acknowledged tool actions survive noncritical cockpit storage errors and receive redacted diagnostics/correlation identifiers.
 
-Actual isolated containers verified evaluation mode and public mode, anonymous public processing rejection, authorized ingestion, and cap changes via an interpolation env file. The real developer `.env` was not edited or printed. See [containers.json](verification/containers.json). The clean build's actual exit code is in [docker-build-summary.json](verification/docker-build-summary.json).
+Visitor UI retention is write-triggered: seven-day expiry, 1,000 global visitor records, 5,000 visitor events/reset-generation entries, and the latest 100 notes per visitor record. Live/shared records and pending commits are protected from visitor pruning. **Append-only receipts and attempt-ledger history are not erased by UI retention.** Operators must define retention, backups, disk monitoring and deletion for these stores. They may contain synthetic conversation excerpts and are advisor-restricted. Both persistence mechanisms share a host failure domain and cannot survive permanent volume loss. No personal-data compliance claim is made.
 
-## Advisor authorization
+Landing and simulator forms warn users to enter mock details only and disclose shared workshop capacity. Closing/resetting a UI does not undo acknowledged actions. Public capacity consumption remains a deliberate shared demo behavior, with finite controls rather than per-visitor inventory.
 
-`POST /api/cockpit/advisor/login` accepts the configured advisor credential and sets a signed eight-hour cookie. The cookie contains an expiry and random nonce with an HMAC signature; it does not contain the advisor secret. Attributes: HttpOnly, SameSite=Strict, Secure in public mode. `POST /api/cockpit/advisor/logout` deletes it. Advisors may alternatively authenticate with `X-Revora-Advisor-Token`, useful for server-side integrations and tests.
+## Dependencies and artifacts
 
-The cockpit sign-in form uses a password input and immediately clears its transient React state after login. It uses no localStorage or baked-in secret. Successful login reloads into the live workspace. Public visitor cookies cannot select protected sample/live session constants or grant advisor privileges. Reads and note/handover/sales mutations select the same authenticated scope. A guessed thread ID does not cross the visitor/live boundary. Public demo reset cannot clear the live workspace.
+The pinned runtime moved from FastAPI 0.115.6 / Starlette 0.41.3 to FastAPI 0.165.2 / Starlette 1.6.0. The initial audit found seven unique Starlette advisory IDs; graph duplication produced more records. Some affected paths are unused, so advisory presence is not evidence of successful exploitation. The declared runtime dependency audit after updating reports zero known advisories; npm audit also reports zero. This excludes unknown vulnerabilities, OS packages and an exhaustive container-image assessment. Primary references: [Starlette advisories](https://github.com/Kludex/starlette/security/advisories), [FastAPI release notes](https://fastapi.tiangolo.com/release-notes/). Evidence: audit/python-dependency-audit*.json and audit/npm-audit.json.
 
-The mechanism provides one shared advisor role. It has no individual audit identity, account recovery, MFA or per-dealership authorization. Use long generated credentials, HTTPS and ordinary reverse-proxy access/rate controls for a hosted demo. This work does not add a full identity platform.
+`.env`, data/, generated receipts, databases and dependency directories are excluded from submission/build contexts. `.dockerignore` excludes audit/history logs. Genuine ai-logs exports redact credentials and omit hidden reasoning/internal instructions. The final scan compares configured secret values without printing them, checks common credential signatures, and verifies protected starter files and historical results: [integrity.json](audit/integrity.json). This is a current-artifact scan, not an exhaustive historical Git-object scan.
 
-## Public inference budget
+## Hosting
 
-The ledger consumes an attempt immediately before each provider HTTP POST. Both Gemini POST sites and both OpenAI-compatible POST sites use this boundary; internal compatibility fallback requests therefore count too. Retries, JSON repair and targeted verification cannot bypass it. Consumption commits before network execution, and is never refunded after provider timeout, response parsing failure or an application exception. A cancelled reservation may conservatively consume budget without issuing a request; that cannot cause overspend.
+This audit session deployed no service and created no billing resource; a parallel-session log claims a deployment, which this audit has not independently verified. The local persistent-volume profile is verified. Public HTTPS and durable storage remain operator tasks.
 
-The key is the UTC calendar date. Reset is at **00:00 UTC / 05:30 IST**, using the deployment host clock. All sessions and credentials in this deployment share the configured cap. Anonymous attempts stop at `cap - reviewer_reserve`; a valid reviewer token can consume the reserve but cannot exceed the total cap. A public-budget error is separate from a provider daily-quota error and does not poison the provider's quota breaker. Exhaustion enters Safe Mode; it does not fabricate a healthy inference.
+Render free services have ephemeral filesystems and cannot attach persistent disks; persistent disks require a paid instance. Free Render therefore cannot promise persistent daily-budget/history state after replacement. See [free services](https://render.com/docs/free) and [persistent disks](https://render.com/docs/disks).
 
-Supported topology: a single deployment host with every agent worker using the same persistent SQLite ledger. `BEGIN IMMEDIATE` and a busy timeout enforce atomic increments across threads/processes sharing that file. Independent replica-local databases do not provide a global cap. UTC clock rollback, deleting/restoring an old ledger or discarding its persistent volume requires operator attention; do not use those operations to circumvent provider quotas. Revora's cap is an application limit, not a statement of the provider's actual project allowance.
+Current Hugging Face documentation distinguishes free static hosting from creating compute-backed Gradio/Docker Spaces, which requires a paid plan; default compute disk is ephemeral. The former blanket recommendation of free durable Docker Space hosting is unsupported. See [Spaces overview](https://huggingface.co/docs/hub/spaces-overview) and [Space management](https://huggingface.co/docs/huggingface_hub/guides/manage-spaces). No genuinely free full persistent public arrangement was verified.
 
-The public middleware scopes every inference-consuming request, including authenticated direct `/process`; anonymous `/process` is rejected before processing. Local evaluation mode intentionally uses no public attempt restriction. Separate simulator RPM, per-session and concurrency controls remain bounded request-admission controls; their counters are process-local, so only the persistent provider-attempt ledger is claimed as a hard global quota.
+## Residual exposure
 
-The tests exercise cap one with simultaneous sessions, provider retries, compatibility fallback, unavailable verification budget, timeout, application exception, persisted restart and UTC-day reset. Actual Docker verification consumes two ledger attempts across agent recreation and rejects the third. Controlled providers produce no external network traffic.
+Mock tools retain authority in memory. After restart, stored reservations are historical and require revalidation. Outages, unresolved commits, incomplete identity and ambiguous language require human intervention. Record association is not ownership authentication. Shared-capacity abuse is bounded, not eliminated. Remaining provider quota is unknown. Deliberate deletion/permanent loss of the ledger destroys accounting state. These are operational limits, not concealed guarantees.
 
-## Persistence lifecycle
 
-| Event | Cockpit / budget | Authoritative workshop state | Advisor behavior |
-|---|---|---|---|
-| Agent process restart | Persists on `/app/data` | Unchanged if mock-tools stays running | Stored reservations require revalidation; opaque replay metadata remains unverified if not independently known. |
-| Agent container recreation | Persists through named volume | Unchanged if mock-tools stays running | Notes and live records remain accessible to authenticated advisors. |
-| Mock-tools restart | Stored history remains | Tickets, slot occupancy and idempotency memory reset | Stored snapshots remain explicitly historical/unverifiable. No existing appointment is assumed current. |
-| Rebuild/recreate entire deployment | Named volume remains unless explicitly removed | Recreated mock-tools loses memory | Revalidate workshop state; do not treat the DB as an authoritative booking database. |
-| `docker compose down --volumes` | Deleted | Mock memory also lost when stopped | New empty deployment; prior quota history no longer available. This is not a normal daily reset mechanism. |
-| Ephemeral hosting storage loss | Lost unless mounted external durable storage is provided | Supplied mock remains volatile | No persistence guarantee; do not present historical bookings as live. |
-
-The supplied tool server has no ordinary ticket lookup/cancel/reschedule endpoint. Runtime code does not call its admin endpoints. No automatic revalidation or cancellation capability was invented. A stored reservation confirmation is suppressed until workshop revalidation. Test-only container scripts inspect the audit mock's admin state to prove the lifecycle behavior.
-
-## Validation, deadlines and UI integrity
-
-Input schemas are unchanged. A registered format checker enforces timezone-aware timestamps and supported years before temporal arithmetic. Invalid input returns 422, while a valid service date outside the fixture calendar produces an ordinary no-slot outcome.
-
-The processing deadline begins at HTTP ingress and includes single-flight lock waiting. Tool/provider operations have total await bounds as well as HTTP phase timeouts. Cancellation releases locks. An interrupted in-flight commit may have reached the server and is explicitly represented as unknown; a timeout response cannot claim an acknowledged ticket or booking.
-
-Browser regressions deliberately delay fetch completions. Queue/detail/workflow responses cannot select a different customer; keyed workspace state isolates note drafts and selected alternatives; reset invalidates prior UI callbacks. Availability refresh immediately discards the old alternative. Copyable confirmations use only actual confirmed metadata and are suppressed for historical/unverifiable reservations.
-
-## Secrets and artifact integrity
-
-`python -m scripts.check_release_integrity` scans source, tests, scripts, documentation and non-holdout experiment artifacts for known key/private-key patterns and copies of configured credential values. It prints paths/counts only, never secret values. It excludes the expected local `.env`, dependencies, generated UI assets and holdout material. It also checks `git diff HEAD` for the protected starter-kit paths. Exact output is in [integrity-and-secrets.json](verification/integrity-and-secrets.json).
-
-No known secret matches were found in the scanned content. This is a targeted secret scan, not proof that every possible secret encoding is absent. No dependency CVE assessment was claimed.
-
-The working tree was not committed or pushed. Historical tuning artifacts were retained and not relabeled as corrected-release accuracy. The prior manifest is preserved in [release-manifest-before.json](verification/release-manifest-before.json); the updated manifest records per-file hashes and the corrected candidate fingerprint.
-
-## Remaining release gate
-
-The initial smoke-test approval rejection was subsequently resolved by explicit user authorization and tool approval. The two-attempt synthetic Gemini smoke completed healthy booking and safety-escalation inference. Its original script retained summary evidence only; detailed historical side effects cannot be reconstructed. Current live evaluation status and retained receipts are recorded in `FINAL_EVALUATION.md`. Offline tests alone do not establish provider quota or live inference health. Public HTTPS hosting has not been exercised because deployment is not authorized. No commit or push was performed.
-
-## Final live evidence exception
-
-RC4 completed the healthy official repeat, but only 7/60 cockpit/Flight Recorder snapshots were retained. The other 53 are missing, despite complete scorer outputs and actual mock tickets. Snapshot persistence exceptions are suppressed by `/process`; the exact runtime cause was not retained. Isolated container persistence checks do not establish completeness under the final evaluation workload. The release remains blocked by this evidence defect; see `FINAL_EVALUATION.md` and `verification/final-evaluation-rc4/official/accounting-reconciliation.json`. No missing traces were fabricated.
-
-## Authorized submission publication
-
-The user subsequently authorized one atomic commit and push to `Ujjwaljain16/revora`, without a co-author trailer. The current README replaces the starter overview at that request. Schemas, datasets, evaluator, mock tools and the assignment remain unchanged from the pre-submission base. A literal fresh Git clone passes the evaluated fingerprint and builds both Docker images. This publication does not resolve the missing Flight Recorder evidence or authorize deployment.
+**New hosting profile:** render.yaml added by another session selects free hosting and `/tmp/revora_data`. Its durability gate is not satisfied. Local container checks are in [render-profile.json](audit/render-profile.json). This profile is not evidence of durable public budget enforcement; the recommendation to evaluate RC5 applies to the verified persistent Compose profile.

@@ -1,3 +1,5 @@
+> Current RC5 audit: [verification and reproduction](RELEASE_VERIFICATION.md). No official evaluation or public deployment is authorized during this audit phase. The commands below describe later authorized operations and historical RC4 runs; use a new run name and appropriate approval. Collect traces by authenticated HTTP; never open a container SQLite/WAL database from the host.
+
 # Revora release runbook
 
 Use Python 3.11+ for local tooling, Node 22/npm for frontend work, and Docker Compose v2.24.4+ (the public overlay uses Compose reset tags). The verified image uses Python 3.12. Exact runtime versions and image ID are in `docs/verification/image-runtime.json`.

@@ -1,8 +1,8 @@
 {
   "candidate": "revora-release-rc5-audit",
-  "register_scope": "13 original findings plus 19 additional independently verified finding groups",
+  "register_scope": "13 original controls fixed, 20 additional finding groups fixed, one documented open deployment durability limitation",
   "original_findings": 13,
-  "new_finding_groups": 19,
+  "new_finding_groups": 21,
   "findings": [
     {
       "id": "A01",
@@ -950,6 +950,73 @@
       ],
       "remaining_limitations": "Bounded language/fixture coverage, not universal semantic correctness; see RELEASE_VERIFICATION.md",
       "status": "FIXED"
+    },
+    {
+      "id": "N20",
+      "title": "Unsupported landing claim and insufficient live-form privacy disclosure",
+      "severity": "P2",
+      "affected_invariants": [
+        "I14",
+        "I15"
+      ],
+      "affected_files": [
+        "frontend/src/components/landing/LandingSections.tsx",
+        "frontend/src/components/landing/LiveDemoSection.tsx",
+        "frontend/src/components/SimulatorModal.tsx"
+      ],
+      "confirmation": "Observed in actual browser screenshot and source inspection",
+      "preconditions": "Open landing hero or live demo form",
+      "reproduction_steps": [
+        "python -m pytest tests/test_landing_playwright.py -q"
+      ],
+      "expected_behavior": "Bounded claims; visible mock-data/shared-capacity disclosure; accurate input limit",
+      "actual_pre_fix_behavior": "Zero-Missed Handovers implied perfect outcomes; live form lacked its own warning; simulator label said 2000 while maxlength was 800",
+      "root_cause": "Marketing copy was not reconciled with reliability limits and existing input controls",
+      "fix": "Urgent Handovers; explicit visible mock/privacy/shared-capacity notice; label corrected to 800",
+      "regression_test": "tests/test_landing_playwright.py::test_landing_page_workflows_isolation_and_screenshots",
+      "actual_post_fix_result": "Existing browser workflow asserts bounded claim and visible disclosure; final 269-test suite passed",
+      "evidence": [
+        "docs/audit/landing-before.png",
+        "docs/screenshots/landing_desktop_hero.png",
+        "docs/screenshots/landing_live_demo.png",
+        "docs/audit/release-tests.txt"
+      ],
+      "remaining_limitations": "A disclosure cannot prevent users from submitting real information; public demo remains synthetic-use only",
+      "status": "FIXED"
+    },
+    {
+      "id": "N21",
+      "title": "Other-session free Render profile cannot retain budgets and history across instance replacement",
+      "severity": "P1 for durable public deployment",
+      "affected_invariants": [
+        "I12",
+        "I17",
+        "I18"
+      ],
+      "affected_files": [
+        "render.yaml",
+        "Dockerfile.render",
+        "deploy/start_single.py"
+      ],
+      "confirmation": "Direct configuration review: plan free, /tmp state, no persistent mount. Local build/health/auth verification is separate from durability.",
+      "preconditions": "Deploy the new free Render blueprint, then replace the instance or lose ephemeral storage",
+      "reproduction_steps": [
+        "Inspect render.yaml plan and state paths",
+        "See docs/audit/render-profile.json for local container mount inspection"
+      ],
+      "expected_behavior": "Persistent public daily cap and retained receipts across supported host lifecycle",
+      "actual_pre_fix_behavior": "New profile uses only ephemeral /tmp; previous instance accounting cannot survive replacement",
+      "root_cause": "Free hosting does not provide an attached persistent disk",
+      "fix": "No external deployment change made. Explicitly restrict durable verification/recommendation to native-volume Compose and label Render as ephemeral demo only.",
+      "regression_test": "docs/audit/render-profile.json: local build, health, anonymous auth and no-persistent-mount inspection",
+      "actual_post_fix_result": "Application/backend verification remains valid; free Render durability gate explicitly not satisfied",
+      "evidence": [
+        "render.yaml",
+        "docs/audit/render-profile.json",
+        "docs/RELEASE_SECURITY_AUDIT.md"
+      ],
+      "remaining_limitations": "Requires an operator-selected durable hosting arrangement for persistent public operation; no paid service was provisioned",
+      "status": "OPEN \u2014 documented deployment limitation"
     }
   ]
 }

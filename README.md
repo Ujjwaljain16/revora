@@ -2,7 +2,7 @@
 
 A multilingual service desk agent and advisor cockpit for dealership conversations in English, Hindi and Hinglish. Revora extracts structured tickets, books authorized service slots, escalates urgent cases and identifies sales opportunities with quoted evidence.
 
-**Release status:** the official live repeat evaluation is complete, but release verification remains blocked: only 7/60 Flight Recorder snapshots were retained. Legitimate booking execution was 17/21. These limitations are documented; this repository does not claim a perfect or fully verified release.
+**Release status:** RC5 has completed independent engineering hardening and is ready for final evaluation. The final audit documents have uncommitted changes; another session pushed the application and hosting files. Historical official RC4 results below remain unchanged and include only 7/60 retained traces; current RC5 verification separately retains 64/64 Docker traces and passes a two-call healthy Gemini smoke. See the [audit report](docs/INDEPENDENT_AUDIT_REMEDIATION.md) and [exact verification/fingerprint](docs/RELEASE_VERIFICATION.md).
 
 ## Start locally
 
@@ -21,9 +21,9 @@ docker compose up --build -d
 
 Use `LLM_PROVIDER=stub` for offline demonstrations; stub responses do not measure model accuracy. Local evaluation endpoints bind to localhost. For public hosting, use the authenticated public overlay, HTTPS and durable storage described in the [runbook](docs/RUNBOOK.md). No public deployment is included in this change.
 
-## Measured results
+## Historical RC4 measured results
 
-These are the genuine unchanged scorer results from a **repeat evaluation** of the supplied 60-thread set. They are not an independent holdout result.
+These are the genuine unchanged historical RC4 scorer results from a **repeat evaluation** of the supplied 60-thread set. They are not an independent holdout result.
 
 | Metric | Result |
 |---|---:|
@@ -70,4 +70,4 @@ Do not reset the mock server between evaluation and scoring. Live runs consume p
 
 The model proposes semantics; `agent/pipeline/` independently authorizes and executes tool actions with idempotent ticket creation. `agent/cockpit_store.py` stores advisor records, `frontend/` serves the landing and cockpit, and `scripts/` contains reproducible verification tooling. Historical evaluation artifacts remain clearly identified under `experiments/results/`, `docs/history/` and `docs/verification/`.
 
-The tested source fingerprint is `e682a7d43ada298a39cc158fbda0caa8cb11ac4f720aff853f93e041e0ce6d78`. Documentation cleanup does not change those 118 fingerprinted source/build/configuration inputs.
+The historical official RC4 fingerprint is `e682a7d43ada298a39cc158fbda0caa8cb11ac4f720aff853f93e041e0ce6d78` (118 inputs). The current RC5 audited fingerprint is `b9b520f09ff09cd500dfb58188b1b57c08c9a595402a578dd7e1aee112343103` (134 inputs); its full-suite and build evidence is in [release verification](docs/RELEASE_VERIFICATION.md). The newly added free Render profile uses ephemeral storage and does not pass the persistent-budget/history gate.

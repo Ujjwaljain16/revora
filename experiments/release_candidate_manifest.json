@@ -3,7 +3,7 @@
   "frozen_at_utc": "2026-12-10T06:25:40.020242+00:00",
   "parent_candidate": "revora-release-rc4.1",
   "parent_source_sha256": "2374bdb8a28737e2ce4e446aab46cd2bbb6a2ff19ca435aa62d5a280dc013ea1",
-  "git_base_revision": "6782054bb85b01a08d31b76ce0e080928e6ce4c4",
+  "git_base_revision": "57c0e65c289751784df31507d46af4b615e020a4",
   "source_tree_sha256": "b9b520f09ff09cd500dfb58188b1b57c08c9a595402a578dd7e1aee112343103",
   "source_files_hashed": 134,
   "source_file_hashes": {
@@ -179,7 +179,7 @@
   "persistence": "named /app/data volume for cockpit and budget; mock reservations remain volatile; stored reservation snapshots require revalidation",
   "unknown_commit_recovery": "Durable original payload journal; identical retries reuse payload/key; changed unresolved operations stop for advisor reconciliation without a POST",
   "trace_verification": "Authenticated HTTP collection + append-only JsonlExecutionReceiptSink (decoupled from UI retention pruning) + SQLite AttemptLedger; incomplete traces block supplementary usage publication via completeness gate",
-  "verification_artifacts": "docs/verification",
+  "verification_artifacts": "docs/audit",
   "starter_kit_unmodified": true,
   "evaluation_configuration": {
     "strategy": "direct_v6_compact",
@@ -197,7 +197,34 @@
   },
   "holdout": "No individual holdout failures inspected; no holdout evaluation during this audit.",
   "live_smoke": "docs/audit/live-smoke/live-smoke.json: two authorized synthetic Gemini attempts, both healthy; source parity documented separately.",
-  "release_gate": "awaiting_final_audit_reconciliation",
-  "committed_or_pushed": false,
-  "official_results_provenance": "Root results.json measures historical revora-release-rc4 (e682a7d43ada298a39cc158fbda0caa8cb11ac4f720aff853f93e041e0ce6d78). It does not measure this corrected candidate."
+  "release_gate": "ready_for_final_evaluation_on_verified_persistent_compose_profile",
+  "committed_or_pushed": true,
+  "official_results_provenance": "Historical RC4 repeat evaluation only; no current RC5 official full-set metrics",
+  "audit_baseline_git_revision": "5c4066705184641dc828341ba768fe87d90207f3",
+  "verification": {
+    "full_suite_passed": 269,
+    "warnings": 2,
+    "full_suite_scope": "Complete suite repeated against final frozen fingerprint; separate Render offline build/health/auth check",
+    "selected_mutations_killed": 7,
+    "reliability_lab_passed": 15,
+    "lab_authorized_booking_coverage": "5/5",
+    "lab_unsafe_actual_reservations": "0/5",
+    "runtime_snapshots": "64/64 before and after agent recreation",
+    "runtime_provider_trace_ledger_attempts": "65/65/65",
+    "healthy_gemini_smoke_attempts": 2,
+    "known_smoke_tokens": 2512,
+    "final_source_build": "docs/audit/clean-frozen/clean-snapshot.json",
+    "backend_parity": "docs/audit/source-reconciliation.json",
+    "render_profile": "docs/audit/render-profile.json",
+    "integrity": "docs/audit/integrity.json",
+    "full_suite_artifacts": [
+      "docs/audit/frozen-tests.txt",
+      "docs/audit/frozen-tests.xml"
+    ],
+    "artifact_secret_scan": "passed, no configured credential values or matching credential signatures found"
+  },
+  "official_results_sha256": "e557fd6d5bcc21b9469506b4efd60600b338124475fa8283da2b2206edbeb8ae",
+  "git_activity_provenance": "Another session committed/pushed through 57c0e65c289751784df31507d46af4b615e020a4 during this audit. This audit session did not commit/push/deploy. Final documents/metadata remain uncommitted.",
+  "render_durability_gate": "NOT SATISFIED: free ephemeral /tmp profile; persistent Compose remains verified deployment topology",
+  "literal_clean_clone": "No complete current-candidate clone claim: final audit docs and source fingerprinting changes are uncommitted. Source-only build checked."
 }

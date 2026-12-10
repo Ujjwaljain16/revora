@@ -1,3 +1,5 @@
+> Historical RC4 evidence. These official metrics do not measure RC5. Current implementation and verification: [RC5 audit](INDEPENDENT_AUDIT_REMEDIATION.md) and [release verification](RELEASE_VERIFICATION.md). The historical missing traces remain missing; current trace collection is separately verified.
+
 # Final source and audit reconciliation
 
 ## Chronology and provenance

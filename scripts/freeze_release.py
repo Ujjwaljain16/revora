@@ -15,13 +15,14 @@ MANIFEST = ROOT / "experiments/release_candidate_manifest.json"
 
 def fingerprint():
     paths = []
-    for area in ["agent", "frontend", "scripts", "tests", "schema", "mock-tools", "eval"]:
+    for area in ["agent", "frontend", "scripts", "tests", "schema", "mock-tools", "eval", "deploy"]:
         paths.extend(p for p in (ROOT / area).rglob("*") if p.is_file() and p.suffix in {".py", ".ts", ".tsx", ".css", ".json", ".html", ".svg", ".png"}
                      and not any(part in {"__pycache__", "static", "node_modules", "outputs"} for part in p.relative_to(ROOT).parts))
     paths.extend(ROOT / p for p in ["docker-compose.yml", "docker-compose.public.yml", "agent/Dockerfile", "agent/requirements.txt",
                                     "frontend/package.json", "frontend/package-lock.json", "frontend/vite.config.ts", ".dockerignore", ".env.example", ".gitignore", ".gitattributes",
                                     "requirements-dev.txt", "mock-tools/Dockerfile", "mock-tools/requirements.txt", "eval/requirements.txt",
                                     "experiments/run_benchmark.py", "experiments/metrics.py", "experiments/error_attribution.py", "docs/splits_manifest.json"])
+    paths.extend(ROOT / p for p in ["Dockerfile.render", "render.yaml"] if (ROOT / p).exists())
     records = {p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
     digest = hashlib.sha256(json.dumps(records, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     return digest, records

@@ -1,3 +1,5 @@
+> Historical RC4 evidence. These official metrics do not measure RC5. Current implementation and verification: [RC5 audit](INDEPENDENT_AUDIT_REMEDIATION.md) and [release verification](RELEASE_VERIFICATION.md). The historical missing traces remain missing; current trace collection is separately verified.
+
 # Final release verification — RC4.1 (Observability & Durable Execution Evidence Closure)
 
 Status: **RELEASE CANDIDATE `revora-release-rc4.1` VERIFIED OFFLINE** (remediating the RC4 53/60 Flight Recorder persistence defect without altering RC4 semantics, prompts, authorization, or tool logic; **zero** live Gemini quota calls were consumed during RC4.1).

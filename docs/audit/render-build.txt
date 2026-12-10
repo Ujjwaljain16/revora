@@ -1,0 +1,85 @@
+2026/12/10 11:56:36 http2: server: error reading preface from client //./pipe/dockerDesktopLinuxEngine: file has already been closed
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.render
+#1 transferring dockerfile: 691B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 1.0s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 1.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 238B done
+#4 DONE 0.0s
+
+#5 [stage-1 1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 DONE 0.0s
+
+#6 [ui-builder 1/6] FROM docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+#6 resolve docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 66.94kB 0.0s done
+#7 DONE 0.0s
+
+#8 [ui-builder 3/6] COPY frontend/package.json frontend/package-lock.json ./
+#8 CACHED
+
+#9 [ui-builder 2/6] WORKDIR /build/frontend
+#9 CACHED
+
+#10 [ui-builder 4/6] RUN npm ci
+#10 CACHED
+
+#11 [ui-builder 5/6] COPY frontend/ ./
+#11 DONE 0.1s
+
+#12 [ui-builder 6/6] RUN npm run build
+#12 0.311 
+#12 0.311 > revora-cockpit@0.3.0 build
+#12 0.311 > tsc -b && vite build
+#12 0.311 
+#12 5.158 vite v6.4.6 building for production...
+#12 5.221 transforming...
+#12 6.436 ✓ 1594 modules transformed.
+#12 6.525 rendering chunks...
+#12 6.531 computing gzip size...
+#12 6.538 ../agent/static/app/index.html                   1.53 kB │ gzip:  0.72 kB
+#12 6.538 ../agent/static/app/assets/index-BX0nuOPh.css   23.57 kB │ gzip:  4.83 kB
+#12 6.538 ../agent/static/app/assets/index-CmNmzOlV.js   259.18 kB │ gzip: 77.88 kB
+#12 6.538 ✓ built in 1.36s
+#12 DONE 6.6s
+
+#13 [stage-1 3/9] COPY agent/requirements.txt ./agent/requirements.txt
+#13 CACHED
+
+#14 [stage-1 5/9] COPY schema ./schema
+#14 CACHED
+
+#15 [stage-1 6/9] COPY agent ./agent
+#15 CACHED
+
+#16 [stage-1 7/9] COPY mock-tools ./mock-tools
+#16 CACHED
+
+#17 [stage-1 2/9] WORKDIR /app
+#17 CACHED
+
+#18 [stage-1 4/9] RUN pip install --no-cache-dir -r agent/requirements.txt
+#18 CACHED
+
+#19 [stage-1 8/9] COPY deploy ./deploy
+#19 CACHED
+
+#20 [stage-1 9/9] COPY --from=ui-builder /build/agent/static/app ./agent/static/app
+#20 DONE 0.0s
+
+#21 exporting to image
+#21 exporting layers 0.0s done
+#21 writing image sha256:6e6c88a4b3190169e2086387a3a87bb2b1408767429b2caa9c93529d2fd81bd7 done
+#21 naming to docker.io/library/revora-audit-render done
+#21 DONE 0.0s
