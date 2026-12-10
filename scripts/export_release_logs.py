@@ -78,7 +78,7 @@ def export_logs():
             if not user_visible_record(item):
                 internal += 1; continue
             lines.append(json.dumps(sanitize(item, secrets), ensure_ascii=False))
-        output = AI_LOGS_DIR / ("session_transcript_sanitized.jsonl" if kind == "antigravity" else f"codex_session_{index:02d}_sanitized.jsonl")
+        output = AI_LOGS_DIR / ("antigravity_session_sanitized.jsonl" if kind == "antigravity" else f"codex_session_{index:02d}_sanitized.jsonl")
         output.write_text("\n".join(lines) + "\n", encoding="utf-8")
         receipts.append({"source_kind":kind, "source_basename":source.name,
             "source_sha256":hashlib.sha256(raw).hexdigest(), "source_bytes_at_export":len(raw),
