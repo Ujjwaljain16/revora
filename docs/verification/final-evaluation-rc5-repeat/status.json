@@ -1,0 +1,6 @@
+{
+  "status": "blocked",
+  "reason": "DEV_TUNE contains degraded inference; official evaluation not started",
+  "source_tree_sha256": "b9b520f09ff09cd500dfb58188b1b57c08c9a595402a578dd7e1aee112343103",
+  "official_results_published": false
+}

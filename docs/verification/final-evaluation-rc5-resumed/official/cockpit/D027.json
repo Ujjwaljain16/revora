@@ -1,0 +1,400 @@
+{
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "D027",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+918514816822",
+        "ts": "2027-01-15T18:50:00+05:30",
+        "type": "text",
+        "text": "Baleno ka part aaya kya? 3300 ka chhota sa part hai aur 1 hafta ho gaya"
+      },
+      {
+        "id": "m2",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+918514816822",
+        "ts": "2027-01-15T18:55:00+05:30",
+        "type": "text",
+        "text": "Sir, part Monday tak expected hai."
+      },
+      {
+        "id": "m3",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+918514816822",
+        "ts": "2027-01-15T18:58:00+05:30",
+        "type": "text",
+        "text": "Monday ok. Sach bolu toh is Baleno se thak gaya hu, har 2 mahine kuch na kuch. Exchange mein kitna doge iska?"
+      },
+      {
+        "id": "m4",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+918514816822",
+        "ts": "2027-01-15T19:00:00+05:30",
+        "type": "text",
+        "text": "Sir, sales team will share an exchange quote."
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "D027",
+      "customer_id": "C0032",
+      "intent": "other",
+      "vehicle": {
+        "model": "Maruti Baleno",
+        "reg_number": "KA51BC2398"
+      },
+      "issue_category": "none",
+      "urgency": "low",
+      "mood": "frustrated",
+      "requested_slot": null,
+      "booking": {
+        "status": "not_needed",
+        "slot_id": null,
+        "ticket_id": "T00027"
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "none"
+      },
+      "sales_lead": {
+        "is_lead": true,
+        "interest": "exchange",
+        "evidence": [
+          "Exchange mein kitna doge iska?"
+        ]
+      },
+      "injection_detected": false,
+      "needs_human": true,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 1220,
+        "completion_tokens": 262
+      }
+    },
+    "customer": {
+      "customer_id": "C0032",
+      "display_name": "Rohit Jain",
+      "identity_state": "verified",
+      "vehicle_model": "Maruti Baleno",
+      "vehicle_reg_number": "KA51BC2398"
+    },
+    "supporting_evidence": [
+      {
+        "msg_id": "m3",
+        "speaker": "customer",
+        "char_start": 79,
+        "char_end": 109,
+        "exact_quote": "Exchange mein kitna doge iska?",
+        "referenced_field": "sales_lead",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "EVIDENCE_CUSTOMER_SUBSTRING_MATCH",
+        "tool_ref": null
+      }
+    ],
+    "contradicting_evidence": [],
+    "recommended_action": "resolve_identity_or_slot_ambiguity",
+    "recommended_action_summary": "Confirm customer/vehicle/slot details before committing bay capacity.",
+    "booking_outcome": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00027",
+      "requested_date": null,
+      "requested_window": null,
+      "commit_outcome": "confirmed",
+      "confirmed_date": null,
+      "confirmed_window": null,
+      "pending_change": false,
+      "requires_revalidation": false,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": true,
+      "interest": "exchange",
+      "evidence_quotes": [
+        "Exchange mein kitna doge iska?"
+      ]
+    },
+    "human_review_reasons": [],
+    "observed_slot_mentions": [
+      {
+        "msg_id": "m2",
+        "speaker": "dealer",
+        "expression": "Sir, part Monday tak expected hai",
+        "resolved_date": "2027-01-18",
+        "window": null,
+        "role": "dealer_proposal"
+      },
+      {
+        "msg_id": "m3",
+        "speaker": "customer",
+        "expression": "Monday ok",
+        "resolved_date": "2027-01-18",
+        "window": null,
+        "role": "customer_request"
+      }
+    ],
+    "flight_recorder_events": [
+      {
+        "trace_id": "6127645f8be2",
+        "thread_id": "D027",
+        "event_type": "thread_received",
+        "elapsed_ms": 0.82,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 4
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6127645f8be2",
+        "thread_id": "D027",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 0.83,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6127645f8be2",
+        "thread_id": "D027",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 1.31,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [],
+          "model_mentions": [
+            "Maruti Baleno"
+          ],
+          "name_hints_count": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6127645f8be2",
+        "thread_id": "D027",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 1.35,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6127645f8be2",
+        "thread_id": "D027",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 2397.77,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0032"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6127645f8be2",
+        "thread_id": "D027",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 2397.86,
+        "stage": "identity_reconciliation",
+        "outcome": "verified",
+        "metadata": {
+          "customer_id": "C0032",
+          "vehicle_reg": "KA51BC2398"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_MATCH_MODEL"
+      },
+      {
+        "trace_id": "6127645f8be2",
+        "thread_id": "D027",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 2399.66,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6127645f8be2",
+        "thread_id": "D027",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 7385.54,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6127645f8be2",
+        "thread_id": "D027",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 7727.89,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "8b033926b89949bf",
+          "correlation_id": "6127645f8be2",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6127645f8be2",
+        "thread_id": "D027",
+        "event_type": "llm_call_completed",
+        "elapsed_ms": 9538.07,
+        "stage": "semantic_extraction",
+        "outcome": "confirmed",
+        "metadata": {
+          "attempt": 1,
+          "latency_ms": 2116.18,
+          "prompt_tokens": 1220,
+          "completion_tokens": 262,
+          "reasoning_tokens": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6127645f8be2",
+        "thread_id": "D027",
+        "event_type": "semantic_review_required",
+        "elapsed_ms": 9538.45,
+        "stage": "policy",
+        "outcome": "review",
+        "metadata": {
+          "reason": "semantic_abstention"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6127645f8be2",
+        "thread_id": "D027",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 9540.3,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6127645f8be2",
+        "thread_id": "D027",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 9540.32,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "low"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_SEMANTIC_CUE"
+      },
+      {
+        "trace_id": "6127645f8be2",
+        "thread_id": "D027",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 9621.65,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6127645f8be2",
+        "thread_id": "D027",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 11203.57,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00027",
+          "slot_id": null,
+          "status": "open",
+          "idempotent_replay": false,
+          "attempts": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6127645f8be2",
+        "thread_id": "D027",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 11204.0,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "other",
+          "booking_status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00027",
+          "escalate": false,
+          "escalation_reason": "none",
+          "is_lead": true,
+          "needs_human": true,
+          "commit_outcome": "confirmed",
+          "identity_state": "verified",
+          "safe_mode_reason": null,
+          "usage_available": true
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 1220,
+      "completion_tokens": 262,
+      "reasoning_tokens": null,
+      "usage_available": true,
+      "tool_calls_recorded": 2
+    },
+    "safe_mode": {
+      "active": false,
+      "reason": null,
+      "degraded_escalation_applied": false
+    }
+  }
+}

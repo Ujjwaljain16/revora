@@ -1,0 +1,400 @@
+{
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "D038",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917809436097",
+        "ts": "2027-01-15T20:01:00+05:30",
+        "type": "text",
+        "text": "Verna battery seems weak, cranks really slow in the mornings. Can I bring it in tmrw 9am? Also what's the price of a new battery, do you stock Amaron?"
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "D038",
+      "customer_id": "C0045",
+      "intent": "service_booking",
+      "vehicle": {
+        "model": "Hyundai Verna",
+        "reg_number": "KA02FR4788"
+      },
+      "issue_category": "battery",
+      "urgency": "high",
+      "mood": "neutral",
+      "requested_slot": null,
+      "booking": {
+        "status": "awaiting_customer",
+        "slot_id": null,
+        "ticket_id": "T00038"
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "none"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": true,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 1006,
+        "completion_tokens": 238
+      }
+    },
+    "customer": {
+      "customer_id": "C0045",
+      "display_name": "Prakash Gowda",
+      "identity_state": "verified",
+      "vehicle_model": "Hyundai Verna",
+      "vehicle_reg_number": "KA02FR4788"
+    },
+    "supporting_evidence": [
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "char_start": 62,
+        "char_end": 88,
+        "exact_quote": "Can I bring it in tmrw 9am",
+        "referenced_field": "requested_slot",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "SLOTGUARD_CUSTOMER_SLOT_VERIFIED",
+        "tool_ref": null
+      }
+    ],
+    "contradicting_evidence": [
+      {
+        "msg_id": null,
+        "speaker": "rule",
+        "char_start": null,
+        "char_end": null,
+        "exact_quote": null,
+        "referenced_field": "sales_lead",
+        "stance": "contradicting",
+        "superseded": false,
+        "rule_id": "EVIDENCE_UNGROUNDED_QUOTE_DROPPED",
+        "tool_ref": null
+      }
+    ],
+    "recommended_action": "resolve_identity_or_slot_ambiguity",
+    "recommended_action_summary": "Confirm customer/vehicle/slot details before committing bay capacity.",
+    "booking_outcome": {
+      "status": "awaiting_customer",
+      "slot_id": null,
+      "ticket_id": "T00038",
+      "requested_date": null,
+      "requested_window": null,
+      "commit_outcome": "confirmed",
+      "confirmed_date": null,
+      "confirmed_window": null,
+      "pending_change": false,
+      "requires_revalidation": false,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence_quotes": []
+    },
+    "human_review_reasons": [],
+    "observed_slot_mentions": [
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "expression": "Can I bring it in tmrw 9am",
+        "resolved_date": "2027-01-16",
+        "window": "morning",
+        "role": "customer_request"
+      }
+    ],
+    "flight_recorder_events": [
+      {
+        "trace_id": "5edf02a6f3a8",
+        "thread_id": "D038",
+        "event_type": "thread_received",
+        "elapsed_ms": 0.66,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "5edf02a6f3a8",
+        "thread_id": "D038",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 0.68,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "5edf02a6f3a8",
+        "thread_id": "D038",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 1.01,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [],
+          "model_mentions": [
+            "Hyundai Verna"
+          ],
+          "name_hints_count": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "5edf02a6f3a8",
+        "thread_id": "D038",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 1.05,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "5edf02a6f3a8",
+        "thread_id": "D038",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 2910.69,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0045"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "5edf02a6f3a8",
+        "thread_id": "D038",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 2910.76,
+        "stage": "identity_reconciliation",
+        "outcome": "verified",
+        "metadata": {
+          "customer_id": "C0045",
+          "vehicle_reg": "KA02FR4788"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_MATCH_MODEL"
+      },
+      {
+        "trace_id": "5edf02a6f3a8",
+        "thread_id": "D038",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 2912.45,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "5edf02a6f3a8",
+        "thread_id": "D038",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 6215.36,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "5edf02a6f3a8",
+        "thread_id": "D038",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 6348.52,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "812dfad9b0064a2c",
+          "correlation_id": "5edf02a6f3a8",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "5edf02a6f3a8",
+        "thread_id": "D038",
+        "event_type": "llm_call_completed",
+        "elapsed_ms": 8253.17,
+        "stage": "semantic_extraction",
+        "outcome": "confirmed",
+        "metadata": {
+          "attempt": 1,
+          "latency_ms": 1970.59,
+          "prompt_tokens": 1006,
+          "completion_tokens": 238,
+          "reasoning_tokens": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "5edf02a6f3a8",
+        "thread_id": "D038",
+        "event_type": "slot_request_resolved",
+        "elapsed_ms": 8254.1,
+        "stage": "temporal",
+        "outcome": "resolved",
+        "metadata": {
+          "date": "2027-01-16",
+          "window": "morning"
+        },
+        "evidence_ref": null,
+        "rule_id": "TEMP_EXPLICIT_ISO"
+      },
+      {
+        "trace_id": "5edf02a6f3a8",
+        "thread_id": "D038",
+        "event_type": "policy_check_rejected",
+        "elapsed_ms": 8254.16,
+        "stage": "policy",
+        "outcome": "sales_quote_ungrounded",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": "EVIDENCE_UNGROUNDED_QUOTE_DROPPED"
+      },
+      {
+        "trace_id": "5edf02a6f3a8",
+        "thread_id": "D038",
+        "event_type": "booking_authorization",
+        "elapsed_ms": 8254.98,
+        "stage": "policy",
+        "outcome": "MISSING_DATE_SUPPORT",
+        "metadata": {
+          "date": null,
+          "window": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "5edf02a6f3a8",
+        "thread_id": "D038",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 8255.0,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "5edf02a6f3a8",
+        "thread_id": "D038",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 8255.01,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "high"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_STUCK_OR_TODAY"
+      },
+      {
+        "trace_id": "5edf02a6f3a8",
+        "thread_id": "D038",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 8293.71,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "5edf02a6f3a8",
+        "thread_id": "D038",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 10867.85,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00038",
+          "slot_id": null,
+          "status": "open",
+          "idempotent_replay": false,
+          "attempts": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "5edf02a6f3a8",
+        "thread_id": "D038",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 10868.16,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "service_booking",
+          "booking_status": "awaiting_customer",
+          "slot_id": null,
+          "ticket_id": "T00038",
+          "escalate": false,
+          "escalation_reason": "none",
+          "is_lead": false,
+          "needs_human": true,
+          "commit_outcome": "confirmed",
+          "identity_state": "verified",
+          "safe_mode_reason": null,
+          "usage_available": true
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 1006,
+      "completion_tokens": 238,
+      "reasoning_tokens": null,
+      "usage_available": true,
+      "tool_calls_recorded": 2
+    },
+    "safe_mode": {
+      "active": false,
+      "reason": null,
+      "degraded_escalation_applied": false
+    }
+  }
+}

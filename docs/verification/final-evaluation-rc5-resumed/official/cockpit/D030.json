@@ -1,0 +1,383 @@
+{
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "D030",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+919337412702",
+        "ts": "2027-01-14T10:20:00+05:30",
+        "type": "text",
+        "text": "Sir, estimate for Hector parking sensor + wiring: Rs 18,100. Please approve to proceed."
+      },
+      {
+        "id": "m2",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+919337412702",
+        "ts": "2027-01-14T10:31:00+05:30",
+        "type": "text",
+        "text": "Your advisor sent an estimate of Rs 18,100 for the Hector's parking sensor issue. Last month the same issue was quoted at 4,000 by your own team."
+      },
+      {
+        "id": "m3",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+919337412702",
+        "ts": "2027-01-14T10:34:00+05:30",
+        "type": "text",
+        "text": "This is plain cheating. I am not approving this. If the car isn't returned in the condition I gave it, I will file a case in consumer court. I've kept all the WhatsApp screenshots."
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "D030",
+      "customer_id": "C0026",
+      "intent": "complaint",
+      "vehicle": {
+        "model": "MG Hector",
+        "reg_number": "KA01ZE2480"
+      },
+      "issue_category": "electrical",
+      "urgency": "high",
+      "mood": "angry",
+      "requested_slot": null,
+      "booking": {
+        "status": "not_needed",
+        "slot_id": null,
+        "ticket_id": "T00030"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "legal_threat"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": true,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 1192,
+        "completion_tokens": 252
+      }
+    },
+    "customer": {
+      "customer_id": "C0026",
+      "display_name": "Siddharth Mishra",
+      "identity_state": "verified",
+      "vehicle_model": "MG Hector",
+      "vehicle_reg_number": "KA01ZE2480"
+    },
+    "supporting_evidence": [
+      {
+        "msg_id": "m3",
+        "speaker": "customer",
+        "char_start": 125,
+        "char_end": 139,
+        "exact_quote": "consumer court",
+        "referenced_field": "escalation",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "EVIDENCE_ESC_LEGAL_THREAT",
+        "tool_ref": null
+      }
+    ],
+    "contradicting_evidence": [],
+    "recommended_action": "escalate_immediately",
+    "recommended_action_summary": "Escalate immediately to service manager — legal or consumer-court threat.",
+    "booking_outcome": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00030",
+      "requested_date": null,
+      "requested_window": null,
+      "commit_outcome": "confirmed",
+      "confirmed_date": null,
+      "confirmed_window": null,
+      "pending_change": false,
+      "requires_revalidation": false,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence_quotes": []
+    },
+    "human_review_reasons": [],
+    "observed_slot_mentions": [],
+    "flight_recorder_events": [
+      {
+        "trace_id": "df3e7e8b5799",
+        "thread_id": "D030",
+        "event_type": "thread_received",
+        "elapsed_ms": 2.1,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 3
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "df3e7e8b5799",
+        "thread_id": "D030",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 2.14,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "df3e7e8b5799",
+        "thread_id": "D030",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 4.23,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [],
+          "model_mentions": [
+            "MG Hector"
+          ],
+          "name_hints_count": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "df3e7e8b5799",
+        "thread_id": "D030",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 4.38,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "df3e7e8b5799",
+        "thread_id": "D030",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 2345.52,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0026"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "df3e7e8b5799",
+        "thread_id": "D030",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 2345.83,
+        "stage": "identity_reconciliation",
+        "outcome": "verified",
+        "metadata": {
+          "customer_id": "C0026",
+          "vehicle_reg": "KA01ZE2480"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_MATCH_MODEL"
+      },
+      {
+        "trace_id": "df3e7e8b5799",
+        "thread_id": "D030",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 2350.06,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "df3e7e8b5799",
+        "thread_id": "D030",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 3689.54,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "df3e7e8b5799",
+        "thread_id": "D030",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 3809.07,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "4ef6c4e18df947aa",
+          "correlation_id": "df3e7e8b5799",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "df3e7e8b5799",
+        "thread_id": "D030",
+        "event_type": "llm_call_completed",
+        "elapsed_ms": 5142.65,
+        "stage": "semantic_extraction",
+        "outcome": "confirmed",
+        "metadata": {
+          "attempt": 1,
+          "latency_ms": 1405.17,
+          "prompt_tokens": 1192,
+          "completion_tokens": 252,
+          "reasoning_tokens": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "df3e7e8b5799",
+        "thread_id": "D030",
+        "event_type": "semantic_review_required",
+        "elapsed_ms": 5143.08,
+        "stage": "policy",
+        "outcome": "review",
+        "metadata": {
+          "reason": "semantic_abstention"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "df3e7e8b5799",
+        "thread_id": "D030",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 5143.14,
+        "stage": "policy",
+        "outcome": "escalation_triggered",
+        "metadata": {
+          "reason": "legal_threat"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_CURRENT_LEGAL_BACKSTOP"
+      },
+      {
+        "trace_id": "df3e7e8b5799",
+        "thread_id": "D030",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 5145.48,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "df3e7e8b5799",
+        "thread_id": "D030",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 5145.5,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "high"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_ESCALATION_HIGH"
+      },
+      {
+        "trace_id": "df3e7e8b5799",
+        "thread_id": "D030",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 5172.45,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "df3e7e8b5799",
+        "thread_id": "D030",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 7424.98,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00030",
+          "slot_id": null,
+          "status": "open",
+          "idempotent_replay": false,
+          "attempts": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "df3e7e8b5799",
+        "thread_id": "D030",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 7425.29,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "complaint",
+          "booking_status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00030",
+          "escalate": true,
+          "escalation_reason": "legal_threat",
+          "is_lead": false,
+          "needs_human": true,
+          "commit_outcome": "confirmed",
+          "identity_state": "verified",
+          "safe_mode_reason": null,
+          "usage_available": true
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 1192,
+      "completion_tokens": 252,
+      "reasoning_tokens": null,
+      "usage_available": true,
+      "tool_calls_recorded": 2
+    },
+    "safe_mode": {
+      "active": false,
+      "reason": null,
+      "degraded_escalation_applied": false
+    }
+  }
+}

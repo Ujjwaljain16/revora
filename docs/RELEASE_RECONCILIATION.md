@@ -1,3 +1,5 @@
+> Subsequent release update: the healthy RC5 official repeat is now complete. Root results.json measures RC5; references below to RC4 root results or awaiting final evaluation describe the earlier audit phase. See [current final metrics](FINAL_EVALUATION.md) and [verification](RELEASE_VERIFICATION.md).
+
 > Historical RC4 evidence. These official metrics do not measure RC5. Current implementation and verification: [RC5 audit](INDEPENDENT_AUDIT_REMEDIATION.md) and [release verification](RELEASE_VERIFICATION.md). The historical missing traces remain missing; current trace collection is separately verified.
 
 # Final source and audit reconciliation

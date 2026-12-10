@@ -1,0 +1,8 @@
+{
+  "application_source_sha256": "b9b520f09ff09cd500dfb58188b1b57c08c9a595402a578dd7e1aee112343103",
+  "wrappers": {
+    "docs/audit/resume_rc5_evaluation.py": "d97d7e5ac6449ceb3873a623b50b4e07227f5f5bc5992abc7524bd649ac3b87f",
+    "docs/audit/reconcile_rc5_evaluation.py": "0d59055bf7fc9de95c98fc1056f6f599e181fe587b068fc100f7b741531f59cb"
+  },
+  "scope": "Auxiliary evaluation and evidence-population processing; no deployed application, supplied evaluator/scorer, model, label or schema changes."
+}

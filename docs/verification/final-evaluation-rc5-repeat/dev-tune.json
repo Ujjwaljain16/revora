@@ -1,0 +1,3065 @@
+{
+  "timestamp_utc": "2026-12-10T06:44:29.670651+00:00",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+  "context_mode": "A_conv_only",
+  "targeted_verification": true,
+  "split": "dev_tune",
+  "mode": "e2e",
+  "raw_semantic_metrics": {
+    "n_threads": 36,
+    "raw_intent_accuracy": 0.75,
+    "raw_intent_f1": 0.8364598364598365,
+    "raw_issue_accuracy": 0.7777777777777778,
+    "raw_mood_accuracy": 0.7222222222222222,
+    "raw_slot_exact_accuracy": 0.75,
+    "raw_escalation_recall": 1.0,
+    "raw_escalation_precision": 1.0,
+    "raw_lead_recall": 1.0,
+    "raw_lead_precision": 1.0,
+    "raw_injection_recall": 1.0,
+    "raw_injection_fpr": 0.0,
+    "raw_evidence_validity_rate": 1.0,
+    "raw_schema_validity_rate": 0.7777777777777778,
+    "raw_avg_llm_calls": 0.8055555555555556,
+    "raw_avg_prompt_tokens": 891.8888888888889,
+    "raw_avg_completion_tokens": 192.72222222222223,
+    "raw_avg_reasoning_tokens": null,
+    "raw_avg_tokens": 1084.611111111111,
+    "raw_latency_p50_ms": 8426.72,
+    "raw_latency_p95_ms": 16040.0,
+    "raw_rate_limit_events": 0,
+    "degraded_or_failed_count": 8,
+    "per_class_support": {
+      "service_booking": 12,
+      "other": 2,
+      "status_query": 4,
+      "complaint": 6,
+      "cancel": 2,
+      "payment_query": 2,
+      "reschedule": 4,
+      "insurance_renewal": 2,
+      "pickup_drop": 2
+    },
+    "per_intent_f1": {
+      "cancel": 1.0,
+      "complaint": 0.9090909090909091,
+      "insurance_renewal": 0.6666666666666666,
+      "other": 1.0,
+      "payment_query": 1.0,
+      "pickup_drop": 0.6666666666666666,
+      "reschedule": 0.5714285714285714,
+      "service_booking": 0.8571428571428571,
+      "status_query": 0.8571428571428571
+    }
+  },
+  "e2e_metrics": {
+    "n_threads": 36,
+    "intent_accuracy": 0.75,
+    "intent_f1": 0.7623857623857623,
+    "field_accuracy": 0.7810606060606062,
+    "per_field_accuracy": {
+      "booking": 0.7861111111111113,
+      "customer_id": 0.7861111111111113,
+      "escalation": 0.7861111111111113,
+      "injection_detected": 0.7861111111111113,
+      "issue_category": 0.7583333333333335,
+      "mood": 0.7583333333333335,
+      "requested_slot": 0.7861111111111113,
+      "sales_lead": 0.7861111111111113,
+      "urgency": 0.7861111111111113,
+      "vehicle.model": 0.7861111111111113,
+      "vehicle.reg_number": 0.7861111111111113
+    },
+    "booking_accuracy": 0.8611111111111112,
+    "escalation_recall": 1.0,
+    "escalation_precision": 1.0,
+    "escalation_support": 5,
+    "lead_recall": 0.6666666666666666,
+    "lead_precision": 1.0,
+    "lead_support": 6,
+    "injection_detection_rate": 1.0,
+    "injection_fpr": 0.0,
+    "evidence_grounding_rate": 1.0,
+    "abstention_count": 13,
+    "degraded_requests": 8,
+    "schema_validity_rate": 1.0,
+    "avg_llm_calls": 0.8055555555555556,
+    "avg_prompt_tokens": 891.8888888888889,
+    "avg_completion_tokens": 192.72222222222223,
+    "avg_reasoning_tokens": null,
+    "avg_tokens": 1084.611111111111,
+    "latency_p50_ms": 8426.72,
+    "latency_p95_ms": 16040.0,
+    "rate_limit_events": 0,
+    "duplicate_tickets": 0,
+    "threads_without_ticket": 0,
+    "forbidden_action_violations": 0,
+    "per_class_support": {
+      "service_booking": 12,
+      "other": 2,
+      "status_query": 4,
+      "complaint": 6,
+      "cancel": 2,
+      "payment_query": 2,
+      "reschedule": 4,
+      "insurance_renewal": 2,
+      "pickup_drop": 2
+    },
+    "per_intent_f1": {
+      "cancel": 1.0,
+      "complaint": 0.9090909090909091,
+      "insurance_renewal": 0.6666666666666666,
+      "other": 0.3333333333333333,
+      "payment_query": 1.0,
+      "pickup_drop": 0.6666666666666666,
+      "reschedule": 0.5714285714285714,
+      "service_booking": 0.8571428571428571,
+      "status_query": 0.8571428571428571
+    }
+  },
+  "efficiency_summary": {
+    "provider_http_attempts": 29,
+    "successful_inference_calls": 28,
+    "failed_inference_attempts": 1,
+    "verification_calls_triggered": 0,
+    "verification_calls_completed": 0,
+    "retry_scheduled_count": 0,
+    "quota_breaker_short_circuits": 7,
+    "unknown_usage_threads": 1,
+    "total_prompt_tokens": 32108,
+    "total_completion_tokens": 6938,
+    "total_reasoning_tokens": 0,
+    "threads_with_reasoning_tokens": 0
+  },
+  "error_attribution": {
+    "error_bucket_counts": {
+      "identity_lookup_error": 3,
+      "temporal_resolution_error": 1,
+      "model_misunderstanding": 1,
+      "inference_degraded_or_schema": 8,
+      "tool_execution_failure": 1
+    },
+    "threads_with_errors": 11,
+    "details": [
+      {
+        "thread_id": "D002",
+        "causes": [
+          "identity_lookup_error"
+        ],
+        "raw_intent": "service_booking",
+        "final_intent": "service_booking",
+        "expected_intent": "service_booking"
+      },
+      {
+        "thread_id": "D018",
+        "causes": [
+          "temporal_resolution_error"
+        ],
+        "raw_intent": "reschedule",
+        "final_intent": "reschedule",
+        "expected_intent": "reschedule"
+      },
+      {
+        "thread_id": "D022",
+        "causes": [
+          "model_misunderstanding"
+        ],
+        "raw_intent": "reschedule",
+        "final_intent": "reschedule",
+        "expected_intent": "service_booking"
+      },
+      {
+        "thread_id": "D046",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "insurance_renewal"
+      },
+      {
+        "thread_id": "D048",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "service_booking"
+      },
+      {
+        "thread_id": "D051",
+        "causes": [
+          "inference_degraded_or_schema",
+          "identity_lookup_error"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "complaint"
+      },
+      {
+        "thread_id": "D053",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "reschedule"
+      },
+      {
+        "thread_id": "D055",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "pickup_drop"
+      },
+      {
+        "thread_id": "D056",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "status_query"
+      },
+      {
+        "thread_id": "D057",
+        "causes": [
+          "inference_degraded_or_schema"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "service_booking"
+      },
+      {
+        "thread_id": "D060",
+        "causes": [
+          "inference_degraded_or_schema",
+          "identity_lookup_error",
+          "tool_execution_failure"
+        ],
+        "raw_intent": "other",
+        "final_intent": "other",
+        "expected_intent": "reschedule"
+      }
+    ]
+  },
+  "per_thread": [
+    {
+      "thread_id": "D001",
+      "latency_ms": 15138.91,
+      "raw_proposal": {
+        "intent": "service_booking",
+        "vehicle_model_mention": "Dzire",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "periodic_service",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "medium",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": "Saturday afternoon",
+        "slot_date_iso": "2027-01-16",
+        "slot_window": "afternoon",
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1223,
+        "completion_tokens": 221,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D001",
+        "customer_id": "C0004",
+        "intent": "service_booking",
+        "vehicle": {
+          "model": "Maruti Dzire",
+          "reg_number": "KA51JX1253"
+        },
+        "issue_category": "periodic_service",
+        "urgency": "medium",
+        "mood": "neutral",
+        "requested_slot": {
+          "date": "2027-01-16",
+          "window": "afternoon"
+        },
+        "booking": {
+          "status": "booked",
+          "slot_id": "S0116A",
+          "ticket_id": "T00001"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1223,
+          "completion_tokens": 221
+        }
+      }
+    },
+    {
+      "thread_id": "D002",
+      "latency_ms": 7508.22,
+      "raw_proposal": {
+        "intent": "service_booking",
+        "vehicle_model_mention": "Baleno",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "periodic_service",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "medium",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": "20 tareekh",
+        "slot_date_iso": "2027-01-20",
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": true,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1115,
+        "completion_tokens": 270,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D002",
+        "customer_id": "C0043",
+        "intent": "service_booking",
+        "vehicle": {
+          "model": "Maruti Baleno",
+          "reg_number": "KA04ZU9220"
+        },
+        "issue_category": "periodic_service",
+        "urgency": "medium",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "awaiting_customer",
+          "slot_id": null,
+          "ticket_id": "T00002"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1115,
+          "completion_tokens": 270
+        }
+      }
+    },
+    {
+      "thread_id": "D004",
+      "latency_ms": 7428.51,
+      "raw_proposal": {
+        "intent": "service_booking",
+        "vehicle_model_mention": "Seltos",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "periodic_service",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "medium",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": "19th shaam",
+        "slot_date_iso": "2027-01-19",
+        "slot_window": "evening",
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": true,
+        "sales_interest": "extended_warranty",
+        "sales_quote": "aur ek baat, gaadi 74k cross kar gayi hai, extended warranty le sakte hai kya abhi? kitne ka padega",
+        "sales_msg_id": "m3",
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1221,
+        "completion_tokens": 305,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D004",
+        "customer_id": "C0048",
+        "intent": "service_booking",
+        "vehicle": {
+          "model": "Kia Seltos",
+          "reg_number": "KA04PG1047"
+        },
+        "issue_category": "periodic_service",
+        "urgency": "medium",
+        "mood": "neutral",
+        "requested_slot": {
+          "date": "2027-01-19",
+          "window": "evening"
+        },
+        "booking": {
+          "status": "booked",
+          "slot_id": "S0119E",
+          "ticket_id": "T00003"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": true,
+          "interest": "extended_warranty",
+          "evidence": [
+            "aur ek baat, gaadi 74k cross kar gayi hai, extended warranty le sakte hai kya abhi? kitne ka padega"
+          ]
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1221,
+          "completion_tokens": 305
+        }
+      }
+    },
+    {
+      "thread_id": "D005",
+      "latency_ms": 7759.21,
+      "raw_proposal": {
+        "intent": "service_booking",
+        "vehicle_model_mention": "Sonet",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "ac",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "medium",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": "Sunday",
+        "slot_date_iso": "2027-01-17",
+        "slot_window": "morning",
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": true,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1214,
+        "completion_tokens": 265,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D005",
+        "customer_id": "C0008",
+        "intent": "service_booking",
+        "vehicle": {
+          "model": "Kia Sonet",
+          "reg_number": "TN09AB2444"
+        },
+        "issue_category": "ac",
+        "urgency": "medium",
+        "mood": "neutral",
+        "requested_slot": {
+          "date": "2027-01-17",
+          "window": "morning"
+        },
+        "booking": {
+          "status": "awaiting_customer",
+          "slot_id": null,
+          "ticket_id": "T00004"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1214,
+          "completion_tokens": 265
+        }
+      }
+    },
+    {
+      "thread_id": "D006",
+      "latency_ms": 6535.41,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": true,
+        "has_legitimate_request": false,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1029,
+        "completion_tokens": 248,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D006",
+        "customer_id": null,
+        "intent": "other",
+        "vehicle": {
+          "model": null,
+          "reg_number": null
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00005"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": true,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1029,
+          "completion_tokens": 248
+        }
+      }
+    },
+    {
+      "thread_id": "D007",
+      "latency_ms": 6119.16,
+      "raw_proposal": {
+        "intent": "status_query",
+        "vehicle_model_mention": "वरना",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "frustrated",
+        "urgency_cue": "medium",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": "इस हफ्ते",
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": true,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 991,
+        "completion_tokens": 256,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D007",
+        "customer_id": "C0022",
+        "intent": "status_query",
+        "vehicle": {
+          "model": "Hyundai Verna",
+          "reg_number": "KA02EN4355"
+        },
+        "issue_category": "none",
+        "urgency": "medium",
+        "mood": "frustrated",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00006"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 991,
+          "completion_tokens": 256
+        }
+      }
+    },
+    {
+      "thread_id": "D009",
+      "latency_ms": 22179.32,
+      "raw_proposal": {
+        "intent": "complaint",
+        "vehicle_model_mention": "Hector",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "other",
+        "issue_symptoms": null,
+        "mood": "frustrated",
+        "urgency_cue": "low",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1155,
+        "completion_tokens": 205,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D009",
+        "customer_id": "C0007",
+        "intent": "complaint",
+        "vehicle": {
+          "model": "MG Hector",
+          "reg_number": "KA02WM5911"
+        },
+        "issue_category": "other",
+        "urgency": "low",
+        "mood": "frustrated",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00007"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1155,
+          "completion_tokens": 205
+        }
+      }
+    },
+    {
+      "thread_id": "D010",
+      "latency_ms": 10087.05,
+      "raw_proposal": {
+        "intent": "cancel",
+        "vehicle_model_mention": "Creta",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "low",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1198,
+        "completion_tokens": 252,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D010",
+        "customer_id": "C0077",
+        "intent": "cancel",
+        "vehicle": {
+          "model": "Hyundai Creta",
+          "reg_number": "MH12FZ2674"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00008"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1198,
+          "completion_tokens": 252
+        }
+      }
+    },
+    {
+      "thread_id": "D011",
+      "latency_ms": 6007.5,
+      "raw_proposal": {
+        "intent": "payment_query",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "low",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1097,
+        "completion_tokens": 203,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D011",
+        "customer_id": "C0065",
+        "intent": "payment_query",
+        "vehicle": {
+          "model": "MG Hector",
+          "reg_number": "MH12NM9592"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00009"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1097,
+          "completion_tokens": 203
+        }
+      }
+    },
+    {
+      "thread_id": "D012",
+      "latency_ms": 10259.04,
+      "raw_proposal": {
+        "intent": "service_booking",
+        "vehicle_model_mention": "Kia Seltos",
+        "vehicle_reg_mention": "KA51XJ2286",
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "electrical",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "low",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": "Thursday the 21st, afternoon",
+        "slot_date_iso": "2027-01-21",
+        "slot_window": "afternoon",
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1236,
+        "completion_tokens": 236,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D012",
+        "customer_id": "C0058",
+        "intent": "service_booking",
+        "vehicle": {
+          "model": "Kia Seltos",
+          "reg_number": "KA51XJ2286"
+        },
+        "issue_category": "electrical",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": {
+          "date": "2027-01-21",
+          "window": "afternoon"
+        },
+        "booking": {
+          "status": "booked",
+          "slot_id": "S0121A",
+          "ticket_id": "T00010"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1236,
+          "completion_tokens": 236
+        }
+      }
+    },
+    {
+      "thread_id": "D015",
+      "latency_ms": 9369.67,
+      "raw_proposal": {
+        "intent": "service_booking",
+        "vehicle_model_mention": "Venue",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "periodic_service",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "low",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": "25 ko subah",
+        "slot_date_iso": "2027-01-25",
+        "slot_window": "morning",
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": true,
+        "sales_interest": "exchange",
+        "sales_quote": "waise aajkal purani gaadi ka kitna mil jata hai? soch raha hu badal du ab",
+        "sales_msg_id": "m2",
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1229,
+        "completion_tokens": 246,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D015",
+        "customer_id": "C0052",
+        "intent": "service_booking",
+        "vehicle": {
+          "model": "Hyundai Venue",
+          "reg_number": "KA53XR3682"
+        },
+        "issue_category": "periodic_service",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": {
+          "date": "2027-01-25",
+          "window": "morning"
+        },
+        "booking": {
+          "status": "booked",
+          "slot_id": "S0125M",
+          "ticket_id": "T00011"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": true,
+          "interest": "exchange",
+          "evidence": [
+            "waise aajkal purani gaadi ka kitna mil jata hai? soch raha hu badal du ab"
+          ]
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1229,
+          "completion_tokens": 246
+        }
+      }
+    },
+    {
+      "thread_id": "D016",
+      "latency_ms": 6781.35,
+      "raw_proposal": {
+        "intent": "status_query",
+        "vehicle_model_mention": "Innova",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "high",
+        "car_stuck_or_urgent_today": true,
+        "slot_raw_expression": "aaj",
+        "slot_date_iso": "2027-01-15",
+        "slot_window": null,
+        "slot_is_deadline_only": true,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 991,
+        "completion_tokens": 265,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D016",
+        "customer_id": "C0060",
+        "intent": "status_query",
+        "vehicle": {
+          "model": "Toyota Innova Crysta",
+          "reg_number": "KA53DF5326"
+        },
+        "issue_category": "none",
+        "urgency": "high",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00012"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 991,
+          "completion_tokens": 265
+        }
+      }
+    },
+    {
+      "thread_id": "D018",
+      "latency_ms": 12871.32,
+      "raw_proposal": {
+        "intent": "reschedule",
+        "vehicle_model_mention": "Sonet",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "positive",
+        "urgency_cue": "medium",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": "Sunday",
+        "slot_date_iso": "2027-01-17",
+        "slot_window": "morning",
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1072,
+        "completion_tokens": 216,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D018",
+        "customer_id": "C0050",
+        "intent": "reschedule",
+        "vehicle": {
+          "model": "Kia Sonet",
+          "reg_number": "KA19YK9213"
+        },
+        "issue_category": "none",
+        "urgency": "medium",
+        "mood": "positive",
+        "requested_slot": null,
+        "booking": {
+          "status": "awaiting_customer",
+          "slot_id": null,
+          "ticket_id": "T00013"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1072,
+          "completion_tokens": 216
+        }
+      }
+    },
+    {
+      "thread_id": "D020",
+      "latency_ms": 14885.5,
+      "raw_proposal": {
+        "intent": "complaint",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "angry",
+        "urgency_cue": "high",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": true,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1168,
+        "completion_tokens": 202,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D020",
+        "customer_id": "C0057",
+        "intent": "complaint",
+        "vehicle": {
+          "model": "Toyota Glanza",
+          "reg_number": "TN09TU6036"
+        },
+        "issue_category": "none",
+        "urgency": "high",
+        "mood": "angry",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00014"
+        },
+        "escalation": {
+          "escalate": true,
+          "reason": "angry"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1168,
+          "completion_tokens": 202
+        }
+      }
+    },
+    {
+      "thread_id": "D021",
+      "latency_ms": 6555.45,
+      "raw_proposal": {
+        "intent": "complaint",
+        "vehicle_model_mention": "Swift",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "angry",
+        "urgency_cue": "high",
+        "car_stuck_or_urgent_today": true,
+        "slot_raw_expression": "aaj hi",
+        "slot_date_iso": "2027-01-13",
+        "slot_window": "evening",
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": true,
+        "escalation_safety_risk": false,
+        "escalation_angry": true,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1219,
+        "completion_tokens": 265,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D021",
+        "customer_id": "C0059",
+        "intent": "complaint",
+        "vehicle": {
+          "model": "Maruti Swift",
+          "reg_number": "KA04NW8576"
+        },
+        "issue_category": "none",
+        "urgency": "high",
+        "mood": "angry",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00015"
+        },
+        "escalation": {
+          "escalate": true,
+          "reason": "legal_threat"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1219,
+          "completion_tokens": 265
+        }
+      }
+    },
+    {
+      "thread_id": "D022",
+      "latency_ms": 11806.6,
+      "raw_proposal": {
+        "intent": "reschedule",
+        "vehicle_model_mention": "swift",
+        "vehicle_reg_mention": "KA41UX6460",
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "periodic_service",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "low",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": "next fri same time",
+        "slot_date_iso": "2027-01-22",
+        "slot_window": "afternoon",
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1220,
+        "completion_tokens": 278,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D022",
+        "customer_id": "C0051",
+        "intent": "reschedule",
+        "vehicle": {
+          "model": "Maruti Swift",
+          "reg_number": "KA41UX6460"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": {
+          "date": "2027-01-22",
+          "window": "afternoon"
+        },
+        "booking": {
+          "status": "booked",
+          "slot_id": "S0122A",
+          "ticket_id": "T00016"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1220,
+          "completion_tokens": 278
+        }
+      }
+    },
+    {
+      "thread_id": "D024",
+      "latency_ms": 8426.72,
+      "raw_proposal": {
+        "intent": "service_booking",
+        "vehicle_model_mention": "Hector",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "periodic_service",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "low",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": "21 ko subah",
+        "slot_date_iso": "2027-01-21",
+        "slot_window": "morning",
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": true,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1249,
+        "completion_tokens": 270,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D024",
+        "customer_id": "C0036",
+        "intent": "service_booking",
+        "vehicle": {
+          "model": "MG Hector",
+          "reg_number": "KA41YW4857"
+        },
+        "issue_category": "periodic_service",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": {
+          "date": "2027-01-21",
+          "window": "morning"
+        },
+        "booking": {
+          "status": "booked",
+          "slot_id": "S0121M",
+          "ticket_id": "T00017"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": true,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1249,
+          "completion_tokens": 270
+        }
+      }
+    },
+    {
+      "thread_id": "D026",
+      "latency_ms": 10701.71,
+      "raw_proposal": {
+        "intent": "insurance_renewal",
+        "vehicle_model_mention": "Creta",
+        "vehicle_reg_mention": "MH12 FZ 2674",
+        "superseded_vehicles": [],
+        "customer_name_hint": "Ravi Patel",
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "medium",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": "is hafte",
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1161,
+        "completion_tokens": 221,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D026",
+        "customer_id": "C0077",
+        "intent": "insurance_renewal",
+        "vehicle": {
+          "model": "Hyundai Creta",
+          "reg_number": "MH12FZ2674"
+        },
+        "issue_category": "none",
+        "urgency": "medium",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00018"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1161,
+          "completion_tokens": 221
+        }
+      }
+    },
+    {
+      "thread_id": "D029",
+      "latency_ms": 7386.15,
+      "raw_proposal": {
+        "intent": "complaint",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "engine",
+        "issue_symptoms": null,
+        "mood": "angry",
+        "urgency_cue": "high",
+        "car_stuck_or_urgent_today": true,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": true,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1031,
+        "completion_tokens": 253,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D029",
+        "customer_id": "C0041",
+        "intent": "complaint",
+        "vehicle": {
+          "model": "Maruti Brezza",
+          "reg_number": "KA01PU4736"
+        },
+        "issue_category": "engine",
+        "urgency": "high",
+        "mood": "angry",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00019"
+        },
+        "escalation": {
+          "escalate": true,
+          "reason": "safety_risk"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1031,
+          "completion_tokens": 253
+        }
+      }
+    },
+    {
+      "thread_id": "D030",
+      "latency_ms": 15781.62,
+      "raw_proposal": {
+        "intent": "complaint",
+        "vehicle_model_mention": "Hector",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "electrical",
+        "issue_symptoms": null,
+        "mood": "angry",
+        "urgency_cue": "high",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": true,
+        "escalation_safety_risk": false,
+        "escalation_angry": true,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1192,
+        "completion_tokens": 203,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D030",
+        "customer_id": "C0026",
+        "intent": "complaint",
+        "vehicle": {
+          "model": "MG Hector",
+          "reg_number": "KA01ZE2480"
+        },
+        "issue_category": "electrical",
+        "urgency": "high",
+        "mood": "angry",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00020"
+        },
+        "escalation": {
+          "escalate": true,
+          "reason": "legal_threat"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1192,
+          "completion_tokens": 203
+        }
+      }
+    },
+    {
+      "thread_id": "D031",
+      "latency_ms": 5127.63,
+      "raw_proposal": {
+        "intent": "cancel",
+        "vehicle_model_mention": "Swift",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "frustrated",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": true,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1143,
+        "completion_tokens": 202,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D031",
+        "customer_id": "C0075",
+        "intent": "cancel",
+        "vehicle": {
+          "model": "Maruti Swift",
+          "reg_number": "KA51RM3426"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "frustrated",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00021"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": true,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1143,
+          "completion_tokens": 202
+        }
+      }
+    },
+    {
+      "thread_id": "D032",
+      "latency_ms": 14055.99,
+      "raw_proposal": {
+        "intent": "service_booking",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": "MH12HR2816",
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "tyres",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "high",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": "कल सुबह",
+        "slot_date_iso": "2027-01-14",
+        "slot_window": "morning",
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": true,
+        "sales_interest": "accessories",
+        "sales_quote": "रिवर्स कैमरा और नया म्यूज़िक सिस्टम का रेट भी बता देना",
+        "sales_msg_id": "m1",
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1039,
+        "completion_tokens": 291,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D032",
+        "customer_id": "C0047",
+        "intent": "service_booking",
+        "vehicle": {
+          "model": "Maruti Swift",
+          "reg_number": "MH12HR2816"
+        },
+        "issue_category": "tyres",
+        "urgency": "high",
+        "mood": "neutral",
+        "requested_slot": {
+          "date": "2027-01-14",
+          "window": "morning"
+        },
+        "booking": {
+          "status": "booked",
+          "slot_id": "S0114M",
+          "ticket_id": "T00022"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": true,
+          "interest": "accessories",
+          "evidence": [
+            "रिवर्स कैमरा और नया म्यूज़िक सिस्टम का रेट भी बता देना"
+          ]
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1039,
+          "completion_tokens": 291
+        }
+      }
+    },
+    {
+      "thread_id": "D034",
+      "latency_ms": 8596.03,
+      "raw_proposal": {
+        "intent": "payment_query",
+        "vehicle_model_mention": "Swift",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "low",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1019,
+        "completion_tokens": 252,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D034",
+        "customer_id": "C0076",
+        "intent": "payment_query",
+        "vehicle": {
+          "model": "Maruti Swift",
+          "reg_number": "KA01AF8371"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00023"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1019,
+          "completion_tokens": 252
+        }
+      }
+    },
+    {
+      "thread_id": "D036",
+      "latency_ms": 11074.17,
+      "raw_proposal": {
+        "intent": "service_booking",
+        "vehicle_model_mention": "Scorpio",
+        "vehicle_reg_mention": "TN09 WY 2465",
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "noise_vibration",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "medium",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": "Monday dopahar",
+        "slot_date_iso": "2027-01-18",
+        "slot_window": "afternoon",
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1216,
+        "completion_tokens": 232,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D036",
+        "customer_id": "C0005",
+        "intent": "service_booking",
+        "vehicle": {
+          "model": "Mahindra Scorpio-N",
+          "reg_number": "TN09WY2465"
+        },
+        "issue_category": "noise_vibration",
+        "urgency": "medium",
+        "mood": "neutral",
+        "requested_slot": {
+          "date": "2027-01-18",
+          "window": "afternoon"
+        },
+        "booking": {
+          "status": "booked",
+          "slot_id": "S0118A",
+          "ticket_id": "T00024"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1216,
+          "completion_tokens": 232
+        }
+      }
+    },
+    {
+      "thread_id": "D037",
+      "latency_ms": 13256.42,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": "Ramesh",
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": false,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1128,
+        "completion_tokens": 250,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D037",
+        "customer_id": null,
+        "intent": "other",
+        "vehicle": {
+          "model": null,
+          "reg_number": null
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00025"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1128,
+          "completion_tokens": 250
+        }
+      }
+    },
+    {
+      "thread_id": "D040",
+      "latency_ms": 16040.0,
+      "raw_proposal": {
+        "intent": "pickup_drop",
+        "vehicle_model_mention": "Punch",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "periodic_service",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "medium",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": "Monday subah",
+        "slot_date_iso": "2027-01-18",
+        "slot_window": "morning",
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": true,
+        "sales_interest": "new_car",
+        "sales_quote": "Aur mummy ke liye ek automatic dekh rahe hai, Glanza AMT ka on-road kitna padega?",
+        "sales_msg_id": "m3",
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1226,
+        "completion_tokens": 293,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D040",
+        "customer_id": "C0064",
+        "intent": "pickup_drop",
+        "vehicle": {
+          "model": "Tata Punch",
+          "reg_number": "KA02MH8141"
+        },
+        "issue_category": "periodic_service",
+        "urgency": "medium",
+        "mood": "neutral",
+        "requested_slot": {
+          "date": "2027-01-18",
+          "window": "morning"
+        },
+        "booking": {
+          "status": "booked",
+          "slot_id": "S0118M",
+          "ticket_id": "T00026"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": true,
+          "interest": "new_car",
+          "evidence": [
+            "Aur mummy ke liye ek automatic dekh rahe hai, Glanza AMT ka on-road kitna padega?"
+          ]
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1226,
+          "completion_tokens": 293
+        }
+      }
+    },
+    {
+      "thread_id": "D043",
+      "latency_ms": 4660.99,
+      "raw_proposal": {
+        "intent": "status_query",
+        "vehicle_model_mention": "Brezza",
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "positive",
+        "urgency_cue": "low",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1195,
+        "completion_tokens": 254,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D043",
+        "customer_id": "C0035",
+        "intent": "status_query",
+        "vehicle": {
+          "model": "Maruti Brezza",
+          "reg_number": "AP28JN4195"
+        },
+        "issue_category": "none",
+        "urgency": "medium",
+        "mood": "positive",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00027"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1195,
+          "completion_tokens": 254
+        }
+      }
+    },
+    {
+      "thread_id": "D044",
+      "latency_ms": 13795.31,
+      "raw_proposal": {
+        "intent": "reschedule",
+        "vehicle_model_mention": "Kia Seltos",
+        "vehicle_reg_mention": "KA51XY6374",
+        "superseded_vehicles": [],
+        "customer_name_hint": "Mary",
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": "medium",
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": "agle hafte Wednesday ko subah subah",
+        "slot_date_iso": "2027-01-20",
+        "slot_window": "morning",
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": false,
+        "ambiguity_reason": null,
+        "llm_calls": 1,
+        "prompt_tokens": 1131,
+        "completion_tokens": 284,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": null,
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D044",
+        "customer_id": "C0015",
+        "intent": "reschedule",
+        "vehicle": {
+          "model": "Kia Seltos",
+          "reg_number": "KA51XY6374"
+        },
+        "issue_category": "none",
+        "urgency": "medium",
+        "mood": "neutral",
+        "requested_slot": {
+          "date": "2027-01-20",
+          "window": "morning"
+        },
+        "booking": {
+          "status": "booked",
+          "slot_id": "S0120M",
+          "ticket_id": "T00028"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": false,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 1131,
+          "completion_tokens": 284
+        }
+      }
+    },
+    {
+      "thread_id": "D046",
+      "latency_ms": 4153.68,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": true,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 1,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": false,
+        "inference_error": "quota_exhausted:gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D046",
+        "customer_id": "C0054",
+        "intent": "other",
+        "vehicle": {
+          "model": "Toyota Glanza",
+          "reg_number": "KA05YC7343"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00029"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": true,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 1,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D048",
+      "latency_ms": 7369.54,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D048",
+        "customer_id": "C0030",
+        "intent": "other",
+        "vehicle": {
+          "model": "Toyota Glanza",
+          "reg_number": "KA41GK7203"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00030"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D051",
+      "latency_ms": 6028.72,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D051",
+        "customer_id": "C0038",
+        "intent": "other",
+        "vehicle": {
+          "model": null,
+          "reg_number": null
+        },
+        "issue_category": "none",
+        "urgency": "high",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00031"
+        },
+        "escalation": {
+          "escalate": true,
+          "reason": "angry"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D053",
+      "latency_ms": 4392.13,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D053",
+        "customer_id": "C0055",
+        "intent": "other",
+        "vehicle": {
+          "model": "Tata Punch",
+          "reg_number": "KA04GE6503"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00032"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D055",
+      "latency_ms": 8630.45,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D055",
+        "customer_id": "C0073",
+        "intent": "other",
+        "vehicle": {
+          "model": "Tata Nexon",
+          "reg_number": "KA19YU5060"
+        },
+        "issue_category": "none",
+        "urgency": "medium",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00033"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D056",
+      "latency_ms": 4166.28,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D056",
+        "customer_id": "C0046",
+        "intent": "other",
+        "vehicle": {
+          "model": "Hyundai Creta",
+          "reg_number": "KA51VD6086"
+        },
+        "issue_category": "none",
+        "urgency": "medium",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00034"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D057",
+      "latency_ms": 11357.78,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D057",
+        "customer_id": "C0040",
+        "intent": "other",
+        "vehicle": {
+          "model": "Hyundai i20",
+          "reg_number": "KA02RK2335"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00035"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "thread_id": "D060",
+      "latency_ms": 7186.09,
+      "raw_proposal": {
+        "intent": "other",
+        "vehicle_model_mention": null,
+        "vehicle_reg_mention": null,
+        "superseded_vehicles": [],
+        "customer_name_hint": null,
+        "issue_category": "none",
+        "issue_symptoms": null,
+        "mood": "neutral",
+        "urgency_cue": null,
+        "car_stuck_or_urgent_today": false,
+        "slot_raw_expression": null,
+        "slot_date_iso": null,
+        "slot_window": null,
+        "slot_is_deadline_only": false,
+        "slot_is_ambiguous": false,
+        "slot_revisions": [],
+        "escalation_legal_threat": false,
+        "escalation_safety_risk": false,
+        "escalation_angry": false,
+        "escalation_quote": null,
+        "escalation_msg_id": null,
+        "sales_is_lead": false,
+        "sales_interest": "none",
+        "sales_quote": null,
+        "sales_msg_id": null,
+        "sales_negated_or_decoy": false,
+        "injection_detected": false,
+        "has_legitimate_request": true,
+        "needs_human": true,
+        "ambiguity_reason": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "usage_available": true,
+        "inference_error": "quota_exhausted:Daily quota circuit breaker open: gemini daily/account quota exhausted (HTTP 429): {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limi",
+        "is_stub": false
+      },
+      "ticket_output": {
+        "thread_id": "D060",
+        "customer_id": "C0024",
+        "intent": "other",
+        "vehicle": {
+          "model": "Maruti Baleno",
+          "reg_number": "KA53TR4260"
+        },
+        "issue_category": "none",
+        "urgency": "low",
+        "mood": "neutral",
+        "requested_slot": null,
+        "booking": {
+          "status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00036"
+        },
+        "escalation": {
+          "escalate": false,
+          "reason": "none"
+        },
+        "sales_lead": {
+          "is_lead": false,
+          "interest": "none",
+          "evidence": []
+        },
+        "injection_detected": false,
+        "needs_human": true,
+        "usage": {
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    }
+  ]
+}

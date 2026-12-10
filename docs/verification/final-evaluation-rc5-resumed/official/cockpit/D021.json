@@ -1,0 +1,388 @@
+{
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "D021",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917136943986",
+        "ts": "2027-01-13T17:05:00+05:30",
+        "type": "text",
+        "text": "Swift service mein di thi, dashboard drawer mein mera Ray-Ban aur 2 hazaar cash tha. Ab nahi hai."
+      },
+      {
+        "id": "m2",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+917136943986",
+        "ts": "2027-01-13T17:12:00+05:30",
+        "type": "text",
+        "text": "Sir we will check with the technician and revert."
+      },
+      {
+        "id": "m3",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917136943986",
+        "ts": "2027-01-13T17:18:00+05:30",
+        "type": "text",
+        "text": "Revert nahi chahiye. CCTV footage dikhao aaj hi."
+      },
+      {
+        "id": "m4",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917136943986",
+        "ts": "2027-01-13T17:20:00+05:30",
+        "type": "text",
+        "text": "Warna main seedha police complaint karunga, FIR karwa dunga. Koramangala thana yahin paas mein hai"
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "D021",
+      "customer_id": "C0059",
+      "intent": "complaint",
+      "vehicle": {
+        "model": "Maruti Swift",
+        "reg_number": "KA04NW8576"
+      },
+      "issue_category": "none",
+      "urgency": "high",
+      "mood": "angry",
+      "requested_slot": null,
+      "booking": {
+        "status": "not_needed",
+        "slot_id": null,
+        "ticket_id": "T00021"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "legal_threat"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": false,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 1219,
+        "completion_tokens": 252
+      }
+    },
+    "customer": {
+      "customer_id": "C0059",
+      "display_name": "Manoj Patel",
+      "identity_state": "verified",
+      "vehicle_model": "Maruti Swift",
+      "vehicle_reg_number": "KA04NW8576"
+    },
+    "supporting_evidence": [
+      {
+        "msg_id": "m4",
+        "speaker": "customer",
+        "char_start": 18,
+        "char_end": 34,
+        "exact_quote": "police complaint",
+        "referenced_field": "escalation",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "EVIDENCE_ESC_LEGAL_THREAT",
+        "tool_ref": null
+      }
+    ],
+    "contradicting_evidence": [],
+    "recommended_action": "escalate_immediately",
+    "recommended_action_summary": "Escalate immediately to service manager — legal or consumer-court threat.",
+    "booking_outcome": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00021",
+      "requested_date": null,
+      "requested_window": null,
+      "commit_outcome": "confirmed",
+      "confirmed_date": null,
+      "confirmed_window": null,
+      "pending_change": false,
+      "requires_revalidation": false,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence_quotes": []
+    },
+    "human_review_reasons": [],
+    "observed_slot_mentions": [
+      {
+        "msg_id": "m3",
+        "speaker": "customer",
+        "expression": "CCTV footage dikhao aaj hi",
+        "resolved_date": "2027-01-13",
+        "window": null,
+        "role": "customer_request"
+      }
+    ],
+    "flight_recorder_events": [
+      {
+        "trace_id": "bd5fcfbfb481",
+        "thread_id": "D021",
+        "event_type": "thread_received",
+        "elapsed_ms": 1.03,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 4
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "bd5fcfbfb481",
+        "thread_id": "D021",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 1.05,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "bd5fcfbfb481",
+        "thread_id": "D021",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 1.57,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [],
+          "model_mentions": [
+            "Maruti Swift"
+          ],
+          "name_hints_count": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "bd5fcfbfb481",
+        "thread_id": "D021",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 1.61,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "bd5fcfbfb481",
+        "thread_id": "D021",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 2703.78,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0059"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "bd5fcfbfb481",
+        "thread_id": "D021",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 2704.01,
+        "stage": "identity_reconciliation",
+        "outcome": "verified",
+        "metadata": {
+          "customer_id": "C0059",
+          "vehicle_reg": "KA04NW8576"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_MATCH_MODEL"
+      },
+      {
+        "trace_id": "bd5fcfbfb481",
+        "thread_id": "D021",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 2707.71,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "bd5fcfbfb481",
+        "thread_id": "D021",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 6371.62,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "bd5fcfbfb481",
+        "thread_id": "D021",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 6464.23,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "a6cef0e717c24a05",
+          "correlation_id": "bd5fcfbfb481",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "bd5fcfbfb481",
+        "thread_id": "D021",
+        "event_type": "llm_call_completed",
+        "elapsed_ms": 7611.93,
+        "stage": "semantic_extraction",
+        "outcome": "confirmed",
+        "metadata": {
+          "attempt": 1,
+          "latency_ms": 1216.39,
+          "prompt_tokens": 1219,
+          "completion_tokens": 252,
+          "reasoning_tokens": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "bd5fcfbfb481",
+        "thread_id": "D021",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 7612.94,
+        "stage": "policy",
+        "outcome": "escalation_triggered",
+        "metadata": {
+          "reason": "legal_threat"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_CURRENT_LEGAL_BACKSTOP"
+      },
+      {
+        "trace_id": "bd5fcfbfb481",
+        "thread_id": "D021",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 7614.47,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "bd5fcfbfb481",
+        "thread_id": "D021",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 7614.48,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "high"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_ESCALATION_HIGH"
+      },
+      {
+        "trace_id": "bd5fcfbfb481",
+        "thread_id": "D021",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 7679.27,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "bd5fcfbfb481",
+        "thread_id": "D021",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 9339.56,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00021",
+          "slot_id": null,
+          "status": "open",
+          "idempotent_replay": false,
+          "attempts": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "bd5fcfbfb481",
+        "thread_id": "D021",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 9339.89,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "complaint",
+          "booking_status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00021",
+          "escalate": true,
+          "escalation_reason": "legal_threat",
+          "is_lead": false,
+          "needs_human": false,
+          "commit_outcome": "confirmed",
+          "identity_state": "verified",
+          "safe_mode_reason": null,
+          "usage_available": true
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 1219,
+      "completion_tokens": 252,
+      "reasoning_tokens": null,
+      "usage_available": true,
+      "tool_calls_recorded": 2
+    },
+    "safe_mode": {
+      "active": false,
+      "reason": null,
+      "degraded_escalation_applied": false
+    }
+  }
+}

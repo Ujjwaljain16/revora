@@ -1,0 +1,515 @@
+{
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "D036",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+916557191942",
+        "ts": "2027-01-14T11:20:00+05:30",
+        "type": "text",
+        "text": "Hi, Scorpio mein front left side se khat khat awaaz aa rahi hai, speed breaker pe zyada. Baleno theek hai, bas Scorpio dikhana hai."
+      },
+      {
+        "id": "m2",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+916557191942",
+        "ts": "2027-01-14T11:22:00+05:30",
+        "type": "text",
+        "text": "Next Monday dopahar ko le aaun? TN09 WY 2465"
+      },
+      {
+        "id": "m3",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+916557191942",
+        "ts": "2027-01-14T11:28:00+05:30",
+        "type": "text",
+        "text": "Ji ma'am, Monday 18 afternoon available hai. Book kar dein?"
+      },
+      {
+        "id": "m4",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+916557191942",
+        "ts": "2027-01-14T11:30:00+05:30",
+        "type": "text",
+        "text": "haan please"
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "D036",
+      "customer_id": "C0005",
+      "intent": "service_booking",
+      "vehicle": {
+        "model": "Mahindra Scorpio-N",
+        "reg_number": "TN09WY2465"
+      },
+      "issue_category": "noise_vibration",
+      "urgency": "medium",
+      "mood": "neutral",
+      "requested_slot": {
+        "date": "2027-01-18",
+        "window": "afternoon"
+      },
+      "booking": {
+        "status": "booked",
+        "slot_id": "S0118A",
+        "ticket_id": "T00036"
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "none"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": false,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 1216,
+        "completion_tokens": 233
+      }
+    },
+    "customer": {
+      "customer_id": "C0005",
+      "display_name": "Mary Malhotra",
+      "identity_state": "verified",
+      "vehicle_model": "Mahindra Scorpio-N",
+      "vehicle_reg_number": "TN09WY2465"
+    },
+    "supporting_evidence": [
+      {
+        "msg_id": "m3",
+        "speaker": "dealer",
+        "char_start": 10,
+        "char_end": 43,
+        "exact_quote": "Monday 18 afternoon available hai",
+        "referenced_field": "booking_authorization",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m4",
+        "speaker": "customer",
+        "char_start": 0,
+        "char_end": 11,
+        "exact_quote": "haan please",
+        "referenced_field": "booking_authorization",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m2",
+        "speaker": "customer",
+        "char_start": 0,
+        "char_end": 30,
+        "exact_quote": "Next Monday dopahar ko le aaun",
+        "referenced_field": "requested_slot",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "SLOTGUARD_CUSTOMER_SLOT_VERIFIED",
+        "tool_ref": null
+      }
+    ],
+    "contradicting_evidence": [],
+    "recommended_action": "confirm_booking_and_prep_bay",
+    "recommended_action_summary": "Booking confirmed (S0118A); notify customer and prepare service bay.",
+    "booking_outcome": {
+      "status": "booked",
+      "slot_id": "S0118A",
+      "ticket_id": "T00036",
+      "requested_date": "2027-01-18",
+      "requested_window": "afternoon",
+      "commit_outcome": "confirmed",
+      "confirmed_date": "2027-01-18",
+      "confirmed_window": "afternoon",
+      "pending_change": false,
+      "requires_revalidation": true,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence_quotes": []
+    },
+    "human_review_reasons": [],
+    "observed_slot_mentions": [
+      {
+        "msg_id": "m2",
+        "speaker": "customer",
+        "expression": "Next Monday dopahar ko le aaun",
+        "resolved_date": "2027-01-18",
+        "window": "afternoon",
+        "role": "customer_request"
+      },
+      {
+        "msg_id": "m3",
+        "speaker": "dealer",
+        "expression": "Ji ma'am, Monday 18 afternoon available hai",
+        "resolved_date": "2027-01-18",
+        "window": null,
+        "role": "dealer_proposal"
+      }
+    ],
+    "flight_recorder_events": [
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "thread_received",
+        "elapsed_ms": 0.94,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 4
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 0.96,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 1.64,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [
+            "TN09WY2465"
+          ],
+          "model_mentions": [
+            "Mahindra Scorpio-N",
+            "Maruti Baleno"
+          ],
+          "name_hints_count": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "spoken_registration_normalized",
+        "elapsed_ms": 1.65,
+        "stage": "identity_lookup",
+        "outcome": "candidate",
+        "metadata": {
+          "reg_number": "TN09WY2465",
+          "msg_id": "m2",
+          "confidence": "high"
+        },
+        "evidence_ref": null,
+        "rule_id": "PLATE_ALPHANUM_REGEX"
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 1.7,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 1419.89,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0005"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 1420.11,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 4235.15,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "reg_number",
+          "customer_id": "C0005"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 4235.28,
+        "stage": "identity_reconciliation",
+        "outcome": "verified",
+        "metadata": {
+          "customer_id": "C0005",
+          "vehicle_reg": "TN09WY2465"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_MATCH_REG"
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 4237.7,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 5648.35,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 5816.62,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "6e3ac052215c4603",
+          "correlation_id": "25176eaff014",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "llm_call_completed",
+        "elapsed_ms": 7188.16,
+        "stage": "semantic_extraction",
+        "outcome": "confirmed",
+        "metadata": {
+          "attempt": 1,
+          "latency_ms": 1501.52,
+          "prompt_tokens": 1216,
+          "completion_tokens": 233,
+          "reasoning_tokens": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "slot_request_resolved",
+        "elapsed_ms": 7190.41,
+        "stage": "temporal",
+        "outcome": "resolved",
+        "metadata": {
+          "date": "2027-01-18",
+          "window": "afternoon"
+        },
+        "evidence_ref": null,
+        "rule_id": "TEMP_EXPLICIT_ISO"
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "booking_authorization",
+        "elapsed_ms": 7192.31,
+        "stage": "policy",
+        "outcome": "AUTHORIZED",
+        "metadata": {
+          "date": "2027-01-18",
+          "window": "afternoon"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 7192.32,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 7192.34,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "medium"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_DATE_2_6D"
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 7192.36,
+        "stage": "slot_check",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/slot_availability",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 9589.73,
+        "stage": "slot_check",
+        "outcome": "confirmed",
+        "metadata": {
+          "slot_id": "S0118A",
+          "available": true,
+          "remaining": 6
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 9720.05,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 12430.54,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00036",
+          "slot_id": "S0118A",
+          "status": "booked",
+          "idempotent_replay": false,
+          "attempts": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "25176eaff014",
+        "thread_id": "D036",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 12431.02,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "service_booking",
+          "booking_status": "booked",
+          "slot_id": "S0118A",
+          "ticket_id": "T00036",
+          "escalate": false,
+          "escalation_reason": "none",
+          "is_lead": false,
+          "needs_human": false,
+          "commit_outcome": "confirmed",
+          "identity_state": "verified",
+          "safe_mode_reason": null,
+          "usage_available": true
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 1216,
+      "completion_tokens": 233,
+      "reasoning_tokens": null,
+      "usage_available": true,
+      "tool_calls_recorded": 4
+    },
+    "safe_mode": {
+      "active": false,
+      "reason": null,
+      "degraded_escalation_applied": false
+    }
+  }
+}

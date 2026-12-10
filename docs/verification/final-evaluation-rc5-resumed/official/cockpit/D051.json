@@ -1,0 +1,526 @@
+{
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "D051",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+919917693110",
+        "ts": "2027-01-15T12:01:00+05:30",
+        "type": "text",
+        "text": "तीन हफ्ते हो गए मेरी ग्लैंज़ा आपके वर्कशॉप में खड़ी है, AC कंप्रेसर बदलना था। हर बार बोलते हो पार्ट्स आ रहे हैं।"
+      },
+      {
+        "id": "m2",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+919917693110",
+        "ts": "2027-01-15T12:04:00+05:30",
+        "type": "text",
+        "text": "बेकार सर्विस है आपकी। कोई फ़ोन तक नहीं उठाता। आज शाम तक जवाब नहीं मिला तो फेसबुक और गूगल पर सबको बताऊँगी कि शर्मा मोटर्स में गाड़ी मत देना।"
+      },
+      {
+        "id": "m3",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+919917693110",
+        "ts": "2027-01-15T12:09:00+05:30",
+        "type": "text",
+        "text": "मैडम, माफ़ी चाहते हैं। सर्विस मैनेजर अभी आपको कॉल करेंगे।"
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "D051",
+      "customer_id": "C0038",
+      "intent": "complaint",
+      "vehicle": {
+        "model": "Toyota Glanza",
+        "reg_number": "KA51DA3685"
+      },
+      "issue_category": "ac",
+      "urgency": "high",
+      "mood": "angry",
+      "requested_slot": null,
+      "booking": {
+        "status": "not_needed",
+        "slot_id": null,
+        "ticket_id": "T00051"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "angry"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": false,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 1170,
+        "completion_tokens": 253
+      }
+    },
+    "customer": {
+      "customer_id": "C0038",
+      "display_name": "Nisha Joshi",
+      "identity_state": "resolved",
+      "vehicle_model": "Toyota Glanza",
+      "vehicle_reg_number": "KA51DA3685"
+    },
+    "supporting_evidence": [
+      {
+        "msg_id": "m2",
+        "speaker": "customer",
+        "char_start": 0,
+        "char_end": 12,
+        "exact_quote": "बेकार सर्विस",
+        "referenced_field": "escalation",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "EVIDENCE_ESC_ANGRY",
+        "tool_ref": null
+      }
+    ],
+    "contradicting_evidence": [],
+    "recommended_action": "escalate_immediately",
+    "recommended_action_summary": "Escalate immediately to service manager — severe customer anger.",
+    "booking_outcome": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00051",
+      "requested_date": null,
+      "requested_window": null,
+      "commit_outcome": "confirmed",
+      "confirmed_date": null,
+      "confirmed_window": null,
+      "pending_change": false,
+      "requires_revalidation": false,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence_quotes": []
+    },
+    "human_review_reasons": [],
+    "observed_slot_mentions": [
+      {
+        "msg_id": "m2",
+        "speaker": "customer",
+        "expression": "बेकार सर्विस है आपकी। कोई फ़ोन तक नहीं उठाता। आज शाम तक जवाब नहीं मिला तो फेसबुक और गूगल पर सबको बताऊँगी कि शर्मा मोटर्स में गाड़ी मत देना।",
+        "resolved_date": "2027-01-15",
+        "window": "evening",
+        "role": "customer_request"
+      }
+    ],
+    "flight_recorder_events": [
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "thread_received",
+        "elapsed_ms": 0.7,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 3
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 0.72,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 1.32,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [],
+          "model_mentions": [],
+          "name_hints_count": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 1.37,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "tool_attempt_failed",
+        "elapsed_ms": 2666.6,
+        "stage": "identity_lookup",
+        "outcome": "http_503",
+        "metadata": {
+          "path": "/customer_lookup",
+          "attempt": 1,
+          "reason": "injected_failure"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "retry_scheduled",
+        "elapsed_ms": 2666.63,
+        "stage": "identity_lookup",
+        "outcome": "retrying",
+        "metadata": {
+          "path": "/customer_lookup",
+          "attempt": 1,
+          "delay_s": 0.276
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 2943.37,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 2
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 5712.79,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0038"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 5712.94,
+        "stage": "identity_reconciliation",
+        "outcome": "ambiguous",
+        "metadata": {
+          "customer_id": "C0038",
+          "vehicle_reg": null
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_AMBIGUOUS_MULTI_VEHICLE"
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 5716.98,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 15960.69,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 16037.42,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "8ba9ccd921d541e2",
+          "correlation_id": "3c02ee236748",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "llm_call_completed",
+        "elapsed_ms": 17350.78,
+        "stage": "semantic_extraction",
+        "outcome": "confirmed",
+        "metadata": {
+          "attempt": 1,
+          "latency_ms": 1366.08,
+          "prompt_tokens": 1170,
+          "completion_tokens": 253,
+          "reasoning_tokens": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 17351.6,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [],
+          "model_mentions": [],
+          "name_hints_count": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 17351.65,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 19284.62,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0038"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 19284.7,
+        "stage": "identity_reconciliation",
+        "outcome": "resolved",
+        "metadata": {
+          "customer_id": "C0038",
+          "vehicle_reg": "KA51DA3685"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_MATCH_OPEN_JOB"
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 19284.78,
+        "stage": "policy",
+        "outcome": "escalation_triggered",
+        "metadata": {
+          "reason": "angry"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_ESC_ANGRY_PRECEDENCE"
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 19286.19,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 19286.21,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "high"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_ESCALATION_HIGH"
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 19368.68,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "tool_attempt_failed",
+        "elapsed_ms": 21131.77,
+        "stage": "ticket_commit",
+        "outcome": "http_503",
+        "metadata": {
+          "path": "/create_ticket",
+          "attempt": 1,
+          "reason": "failed_before_commit"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "retry_scheduled",
+        "elapsed_ms": 21131.85,
+        "stage": "ticket_commit",
+        "outcome": "retrying",
+        "metadata": {
+          "path": "/create_ticket",
+          "attempt": 1,
+          "delay_s": 0.307
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 21438.95,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 2
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 22880.34,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00051",
+          "slot_id": null,
+          "status": "open",
+          "idempotent_replay": false,
+          "attempts": 2
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3c02ee236748",
+        "thread_id": "D051",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 22880.64,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "complaint",
+          "booking_status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00051",
+          "escalate": true,
+          "escalation_reason": "angry",
+          "is_lead": false,
+          "needs_human": false,
+          "commit_outcome": "confirmed",
+          "identity_state": "resolved",
+          "safe_mode_reason": null,
+          "usage_available": true
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 1170,
+      "completion_tokens": 253,
+      "reasoning_tokens": null,
+      "usage_available": true,
+      "tool_calls_recorded": 5
+    },
+    "safe_mode": {
+      "active": false,
+      "reason": null,
+      "degraded_escalation_applied": false
+    }
+  }
+}

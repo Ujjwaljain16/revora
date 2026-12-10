@@ -1,0 +1,39 @@
+{
+  "output": {
+    "thread_id": "D051",
+    "customer_id": "C0038",
+    "intent": "complaint",
+    "vehicle": {
+      "model": "Toyota Glanza",
+      "reg_number": "KA51DA3685"
+    },
+    "issue_category": "ac",
+    "urgency": "high",
+    "mood": "angry",
+    "requested_slot": null,
+    "booking": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00051"
+    },
+    "escalation": {
+      "escalate": true,
+      "reason": "angry"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1170,
+      "completion_tokens": 253
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 24775,
+  "error": null
+}

@@ -1,0 +1,42 @@
+{
+  "output": {
+    "thread_id": "D014",
+    "customer_id": "C0061",
+    "intent": "service_booking",
+    "vehicle": {
+      "model": "Tata Nexon",
+      "reg_number": "KA04PK3645"
+    },
+    "issue_category": "periodic_service",
+    "urgency": "medium",
+    "mood": "neutral",
+    "requested_slot": {
+      "date": "2027-01-19",
+      "window": "evening"
+    },
+    "booking": {
+      "status": "booked",
+      "slot_id": "S0119E",
+      "ticket_id": "T00014"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": true,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1269,
+      "completion_tokens": 272
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 15832,
+  "error": null
+}

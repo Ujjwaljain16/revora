@@ -1,0 +1,44 @@
+{
+  "output": {
+    "thread_id": "D053",
+    "customer_id": "C0055",
+    "intent": "reschedule",
+    "vehicle": {
+      "model": "Tata Punch",
+      "reg_number": "KA04GE6503"
+    },
+    "issue_category": "none",
+    "urgency": "medium",
+    "mood": "neutral",
+    "requested_slot": {
+      "date": "2027-01-21",
+      "window": "afternoon"
+    },
+    "booking": {
+      "status": "booked",
+      "slot_id": "S0121A",
+      "ticket_id": "T00053"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": true,
+      "interest": "accessories",
+      "evidence": [
+        "aur Punch ke liye alloy wheels aur seat covers ka rate bhej dena, lagwana hai"
+      ]
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1203,
+      "completion_tokens": 292
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 11191,
+  "error": null
+}

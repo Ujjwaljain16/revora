@@ -1,0 +1,42 @@
+{
+  "output": {
+    "thread_id": "D005",
+    "customer_id": "C0008",
+    "intent": "service_booking",
+    "vehicle": {
+      "model": "Kia Sonet",
+      "reg_number": "TN09AB2444"
+    },
+    "issue_category": "ac",
+    "urgency": "medium",
+    "mood": "neutral",
+    "requested_slot": {
+      "date": "2027-01-17",
+      "window": "morning"
+    },
+    "booking": {
+      "status": "awaiting_customer",
+      "slot_id": null,
+      "ticket_id": "T00005"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": true,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1214,
+      "completion_tokens": 273
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 9853,
+  "error": null
+}

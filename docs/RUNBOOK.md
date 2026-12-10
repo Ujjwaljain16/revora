@@ -1,4 +1,4 @@
-> Current RC5 audit: [verification and reproduction](RELEASE_VERIFICATION.md). No official evaluation or public deployment is authorized during this audit phase. The commands below describe later authorized operations and historical RC4 runs; use a new run name and appropriate approval. Collect traces by authenticated HTTP; never open a container SQLite/WAL database from the host.
+> Current RC5 official repeat is complete; root results.json measures the current frozen source. See [final evaluation](FINAL_EVALUATION.md). New inference requires quota authorization, a fresh run name and a cumulative cap; collect container traces by authenticated HTTP, never host WAL access.
 
 # Revora release runbook
 

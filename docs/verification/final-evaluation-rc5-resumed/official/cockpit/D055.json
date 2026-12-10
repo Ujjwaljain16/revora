@@ -1,0 +1,604 @@
+{
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "D055",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+919294561846",
+        "ts": "2027-01-16T10:05:00+05:30",
+        "type": "text",
+        "text": "Can you pick up my Nexon tomorrow morning? Battery drains overnight, had to jumpstart twice this week"
+      },
+      {
+        "id": "m2",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+919294561846",
+        "ts": "2027-01-16T10:20:00+05:30",
+        "type": "text",
+        "text": "Sir, tomorrow is Sunday, workshop is closed. Earliest is Monday."
+      },
+      {
+        "id": "m3",
+        "channel": "sms",
+        "sender": "customer",
+        "phone": "+917212159540",
+        "ts": "2027-01-16T12:26:00+05:30",
+        "type": "text",
+        "text": "Karthik here (Nexon KA19YU5060), texting from my other number. OK Monday evening pickup then, after 5"
+      },
+      {
+        "id": "m4",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+919294561846",
+        "ts": "2027-01-16T12:30:00+05:30",
+        "type": "text",
+        "text": "Done sir, Monday 18 evening pickup."
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "D055",
+      "customer_id": "C0073",
+      "intent": "pickup_drop",
+      "vehicle": {
+        "model": "Tata Nexon",
+        "reg_number": "KA19YU5060"
+      },
+      "issue_category": "battery",
+      "urgency": "medium",
+      "mood": "neutral",
+      "requested_slot": {
+        "date": "2027-01-18",
+        "window": "evening"
+      },
+      "booking": {
+        "status": "awaiting_customer",
+        "slot_id": null,
+        "ticket_id": "T00055"
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "none"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": false,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 1220,
+        "completion_tokens": 281
+      }
+    },
+    "customer": {
+      "customer_id": "C0073",
+      "display_name": "Karthik Hegde",
+      "identity_state": "verified",
+      "vehicle_model": "Tata Nexon",
+      "vehicle_reg_number": "KA19YU5060"
+    },
+    "supporting_evidence": [
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "char_start": 0,
+        "char_end": 41,
+        "exact_quote": "Can you pick up my Nexon tomorrow morning",
+        "referenced_field": "booking_authorization",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m3",
+        "speaker": "customer",
+        "char_start": 63,
+        "char_end": 92,
+        "exact_quote": "OK Monday evening pickup then",
+        "referenced_field": "booking_authorization",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m3",
+        "speaker": "customer",
+        "char_start": 63,
+        "char_end": 101,
+        "exact_quote": "OK Monday evening pickup then, after 5",
+        "referenced_field": "requested_slot",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "SLOTGUARD_CUSTOMER_SLOT_VERIFIED",
+        "tool_ref": null
+      }
+    ],
+    "contradicting_evidence": [],
+    "recommended_action": "suggest_alternate_slot",
+    "recommended_action_summary": "Requested slot is full or unavailable; offer alternate slot and await confirmation.",
+    "booking_outcome": {
+      "status": "awaiting_customer",
+      "slot_id": null,
+      "ticket_id": "T00055",
+      "requested_date": "2027-01-18",
+      "requested_window": "evening",
+      "commit_outcome": "confirmed",
+      "confirmed_date": null,
+      "confirmed_window": null,
+      "pending_change": false,
+      "requires_revalidation": false,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence_quotes": []
+    },
+    "human_review_reasons": [],
+    "observed_slot_mentions": [
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "expression": "Can you pick up my Nexon tomorrow morning",
+        "resolved_date": "2027-01-17",
+        "window": "morning",
+        "role": "customer_request"
+      },
+      {
+        "msg_id": "m2",
+        "speaker": "dealer",
+        "expression": "Earliest is Monday",
+        "resolved_date": "2027-01-18",
+        "window": null,
+        "role": "dealer_proposal"
+      },
+      {
+        "msg_id": "m3",
+        "speaker": "customer",
+        "expression": "OK Monday evening pickup then, after 5",
+        "resolved_date": "2027-01-18",
+        "window": "evening",
+        "role": "customer_request"
+      },
+      {
+        "msg_id": "m4",
+        "speaker": "dealer",
+        "expression": "Done sir, Monday 18 evening pickup",
+        "resolved_date": "2027-01-18",
+        "window": "evening",
+        "role": "dealer_proposal"
+      }
+    ],
+    "flight_recorder_events": [
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "thread_received",
+        "elapsed_ms": 1.2,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 4
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 1.22,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 1.87,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 2,
+          "plate_candidates": [
+            "KA19YU5060"
+          ],
+          "model_mentions": [
+            "Tata Nexon"
+          ],
+          "name_hints_count": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "spoken_registration_normalized",
+        "elapsed_ms": 1.88,
+        "stage": "identity_lookup",
+        "outcome": "candidate",
+        "metadata": {
+          "reg_number": "KA19YU5060",
+          "msg_id": "m3",
+          "confidence": "high"
+        },
+        "evidence_ref": null,
+        "rule_id": "PLATE_ALPHANUM_REGEX"
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 1.95,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 2.74,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "tool_attempt_failed",
+        "elapsed_ms": 1247.04,
+        "stage": "identity_lookup",
+        "outcome": "http_503",
+        "metadata": {
+          "path": "/customer_lookup",
+          "attempt": 1,
+          "reason": "injected_failure"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "retry_scheduled",
+        "elapsed_ms": 1247.07,
+        "stage": "identity_lookup",
+        "outcome": "retrying",
+        "metadata": {
+          "path": "/customer_lookup",
+          "attempt": 1,
+          "delay_s": 0.218
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 1392.58,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0073"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 1465.98,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 2
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 3993.45,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0073"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 3993.55,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 5430.2,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "reg_number",
+          "customer_id": "C0073"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 5430.27,
+        "stage": "identity_reconciliation",
+        "outcome": "verified",
+        "metadata": {
+          "customer_id": "C0073",
+          "vehicle_reg": "KA19YU5060"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_MATCH_REG"
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 5431.94,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 5431.98,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 5521.85,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "71a64a27ce9b4881",
+          "correlation_id": "7fd9835b8b9e",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "llm_call_completed",
+        "elapsed_ms": 6683.39,
+        "stage": "semantic_extraction",
+        "outcome": "confirmed",
+        "metadata": {
+          "attempt": 1,
+          "latency_ms": 1201.54,
+          "prompt_tokens": 1220,
+          "completion_tokens": 281,
+          "reasoning_tokens": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "slot_request_resolved",
+        "elapsed_ms": 6685.65,
+        "stage": "temporal",
+        "outcome": "resolved",
+        "metadata": {
+          "date": "2027-01-18",
+          "window": "evening"
+        },
+        "evidence_ref": null,
+        "rule_id": "TEMP_EXPLICIT_ISO"
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "booking_authorization",
+        "elapsed_ms": 6687.19,
+        "stage": "policy",
+        "outcome": "AUTHORIZED",
+        "metadata": {
+          "date": "2027-01-18",
+          "window": "evening"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 6687.2,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 6687.22,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "medium"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_DATE_2_6D"
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 6687.23,
+        "stage": "slot_check",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/slot_availability",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 9141.2,
+        "stage": "slot_check",
+        "outcome": "confirmed",
+        "metadata": {
+          "slot_id": "S0118E",
+          "available": false,
+          "remaining": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 9407.74,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 11668.78,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00055",
+          "slot_id": null,
+          "status": "open",
+          "idempotent_replay": false,
+          "attempts": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "7fd9835b8b9e",
+        "thread_id": "D055",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 11669.28,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "pickup_drop",
+          "booking_status": "awaiting_customer",
+          "slot_id": null,
+          "ticket_id": "T00055",
+          "escalate": false,
+          "escalation_reason": "none",
+          "is_lead": false,
+          "needs_human": false,
+          "commit_outcome": "confirmed",
+          "identity_state": "verified",
+          "safe_mode_reason": null,
+          "usage_available": true
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 1220,
+      "completion_tokens": 281,
+      "reasoning_tokens": null,
+      "usage_available": true,
+      "tool_calls_recorded": 6
+    },
+    "safe_mode": {
+      "active": false,
+      "reason": null,
+      "degraded_escalation_applied": false
+    }
+  }
+}

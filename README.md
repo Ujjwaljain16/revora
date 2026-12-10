@@ -62,25 +62,28 @@ Thread (WhatsApp/SMS, EN/HI/Hinglish)
 
 ## Evaluation & Verification Summary
 
-### 1. Official 60-Thread Repeat Evaluation ([`results.json`](results.json))
-Measured on the full `dev/labelled/` dataset (`FAILURE_RATE=0.15`, `1–3s` delay, `SEED=42`, tool checking enabled, `0` skipped threads; repeat evaluation on the development set, not an independent holdout):
+### 1. Official RC5 60-Thread Repeat Evaluation
 
-| Metric | Measured Result | Target / Constraint |
-|---|---:|---|
-| **Intent macro-F1** | **0.9609** | — |
-| **Strict field accuracy** *(no abstention credit)* | **0.9682** | — |
-| **Official scorer field accuracy** | **0.8539** | — |
-| **Booking accuracy** | **0.9167** | — |
-| **Legitimate bookings executed** | **17 / 21** (`0` unauthorized) | 0 unauthorized |
-| **Escalation precision / recall** | **1.0000 / 1.0000** | 1.0 recall |
-| **Sales lead precision / recall** | **0.9091 / 0.9091** | — |
-| **Pickup/drop intent F1** | **0.8889** | — |
-| **Prompt injection detection rate** | **1.0000** | — |
-| **Duplicate / missing tickets** | **0 / 0** | 0 duplicates |
-| **Schema-valid responses** | **60 / 60** | 100% valid |
-| **Avg LLM calls / known tokens per thread** | **1.0833 / 1,444.1** | `<= 3` calls / `<= 4,000` tokens |
+Genuine unchanged scorer output for the final RC5 source from a **repeat evaluation** of the supplied 60-thread set; not independent holdout evidence. Actual tools used 15% failures and 1–3 second delays. All official threads used fresh inference.
 
-*Transparency note:* Historical RC4 retained only `7/60` live Flight Recorder cockpit snapshots due to concurrent host SQLite polling across a bind mount; the persistent attempt ledger confirmed `65` total HTTP attempts across the 60 threads ([accounting reconciliation](docs/verification/final-evaluation-rc4/official/accounting-reconciliation.json)). That trace-persistence defect was subsequently reproduced offline and fixed with durable receipts, attempt lifecycle tracking, and an evidence completeness gate ([details](docs/FINAL_EVALUATION.md)).
+| Metric | Measured result |
+|---|---:|
+| Intent macro-F1 | 0.9478 |
+| Field accuracy (official) | 0.8392 |
+| Strict field accuracy without abstention credit | 0.9682 |
+| Booking accuracy (official) | 0.9167 |
+| Legitimate booking coverage | 17/21 |
+| Unauthorized reservations | 0 |
+| Escalation precision / recall | 1.0000 / 1.0000 |
+| Sales lead precision / recall | 1.0000 / 0.9091 |
+| Duplicate / missing tickets | 0 / 0 |
+| Schema-valid responses | 60/60 |
+| Average LLM calls / known tokens | 1.0167 / 1425.8667 |
+| Latency p50 / p95 (ms) | 10114 / 20062 |
+| Actual official provider attempts | 61 |
+| Flight Recorder coverage | 60/60 |
+
+See the [full evaluation](docs/FINAL_EVALUATION.md), [root scorer output](results.json), and [complete receipts](docs/verification/final-evaluation-rc5-resumed/official/). Historical RC4 results and the quota-blocked initial attempt are retained separately.
 
 ### 2. Automated Verification Suite
 | Check | Scope | Result | Reference |
@@ -139,6 +142,6 @@ python -m scripts.run_reliability_lab
 | [`results.json`](results.json) | Unmodified official scorer output (`tools_checked: true`) |
 | [`DECISIONS.md`](DECISIONS.md) | Architecture, model selection, quota handling, and limitation summary |
 | [`ai-logs/`](ai-logs/) | Sanitized Antigravity ([`antigravity_session_sanitized.jsonl`](ai-logs/antigravity_session_sanitized.jsonl)) & Codex transcripts with [`manifest.json`](ai-logs/manifest.json) |
-| [`docs/FINAL_EVALUATION.md`](docs/FINAL_EVALUATION.md) | Full evaluation metrics, per-intent breakdown, and RC4.1 observability closure |
+| [`docs/FINAL_EVALUATION.md`](docs/FINAL_EVALUATION.md) | Current RC5 official metrics, per-class breakdown and complete evidence |
 | [`docs/RELEASE_VERIFICATION.md`](docs/RELEASE_VERIFICATION.md) | Hardened test, Reliability Lab, container, and audit receipts |
 | [`schema/`](schema/), [`dev/`](dev/), [`eval/`](eval/), [`mock-tools/`](mock-tools/) | Original starter-kit contracts, datasets, evaluator, and mock tools (kept unmodified) |

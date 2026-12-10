@@ -1,0 +1,551 @@
+{
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "D041",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+916987594074",
+        "ts": "2027-01-12T07:46:00+05:30",
+        "type": "voice_note_transcript",
+        "text": "haan hello wo kal ka jo service ka slot tha na innova ka ke a zero three jee ee four one seven six usko cancel kar do bhaiya ghar mein thoda emergency hai baad mein call karke dobara book karungi"
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "D041",
+      "customer_id": "C0072",
+      "intent": "cancel",
+      "vehicle": {
+        "model": "Toyota Innova Crysta",
+        "reg_number": "KA03JE4176"
+      },
+      "issue_category": "none",
+      "urgency": "low",
+      "mood": "neutral",
+      "requested_slot": null,
+      "booking": {
+        "status": "not_needed",
+        "slot_id": null,
+        "ticket_id": "T00041"
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "none"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": false,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 1017,
+        "completion_tokens": 210
+      }
+    },
+    "customer": {
+      "customer_id": "C0072",
+      "display_name": "Swati Gupta",
+      "identity_state": "verified",
+      "vehicle_model": "Toyota Innova Crysta",
+      "vehicle_reg_number": "KA03JE4176"
+    },
+    "supporting_evidence": [],
+    "contradicting_evidence": [],
+    "recommended_action": "complete_service_inquiry",
+    "recommended_action_summary": "Handle cancel request and update customer.",
+    "booking_outcome": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00041",
+      "requested_date": null,
+      "requested_window": null,
+      "commit_outcome": "confirmed",
+      "confirmed_date": null,
+      "confirmed_window": null,
+      "pending_change": false,
+      "requires_revalidation": false,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence_quotes": []
+    },
+    "human_review_reasons": [],
+    "observed_slot_mentions": [],
+    "flight_recorder_events": [
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "thread_received",
+        "elapsed_ms": 0.65,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 0.66,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 1.11,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [
+            "KA03GE4176",
+            "KA03JE4176"
+          ],
+          "model_mentions": [
+            "Toyota Innova Crysta"
+          ],
+          "name_hints_count": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "spoken_registration_normalized",
+        "elapsed_ms": 1.11,
+        "stage": "identity_lookup",
+        "outcome": "candidate",
+        "metadata": {
+          "reg_number": "KA03GE4176",
+          "msg_id": "m1",
+          "confidence": "medium"
+        },
+        "evidence_ref": null,
+        "rule_id": "PLATE_SPOKEN_PHONETIC"
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "spoken_registration_normalized",
+        "elapsed_ms": 1.12,
+        "stage": "identity_lookup",
+        "outcome": "candidate",
+        "metadata": {
+          "reg_number": "KA03JE4176",
+          "msg_id": "m1",
+          "confidence": "medium"
+        },
+        "evidence_ref": null,
+        "rule_id": "PLATE_SPOKEN_PHONETIC"
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 1.15,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "tool_attempt_failed",
+        "elapsed_ms": 2134.71,
+        "stage": "identity_lookup",
+        "outcome": "http_503",
+        "metadata": {
+          "path": "/customer_lookup",
+          "attempt": 1,
+          "reason": "injected_failure"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "retry_scheduled",
+        "elapsed_ms": 2134.81,
+        "stage": "identity_lookup",
+        "outcome": "retrying",
+        "metadata": {
+          "path": "/customer_lookup",
+          "attempt": 1,
+          "delay_s": 0.256
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 2392.47,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 2
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "tool_attempt_failed",
+        "elapsed_ms": 4682.96,
+        "stage": "identity_lookup",
+        "outcome": "http_503",
+        "metadata": {
+          "path": "/customer_lookup",
+          "attempt": 2,
+          "reason": "injected_failure"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "retry_scheduled",
+        "elapsed_ms": 4682.99,
+        "stage": "identity_lookup",
+        "outcome": "retrying",
+        "metadata": {
+          "path": "/customer_lookup",
+          "attempt": 2,
+          "delay_s": 0.569
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 5253.01,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 3
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "tool_attempt_failed",
+        "elapsed_ms": 7181.52,
+        "stage": "identity_lookup",
+        "outcome": "http_503",
+        "metadata": {
+          "path": "/customer_lookup",
+          "attempt": 3,
+          "reason": "injected_failure"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "retry_scheduled",
+        "elapsed_ms": 7181.59,
+        "stage": "identity_lookup",
+        "outcome": "retrying",
+        "metadata": {
+          "path": "/customer_lookup",
+          "attempt": 3,
+          "delay_s": 0.852
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 8033.68,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 4
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 9798.13,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0072"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 9798.6,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 9799.65,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 11458.04,
+        "stage": "identity_lookup",
+        "outcome": "not_found",
+        "metadata": {
+          "query_type": "reg_number"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 12331.18,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "reg_number",
+          "customer_id": "C0072"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 12331.37,
+        "stage": "identity_reconciliation",
+        "outcome": "verified",
+        "metadata": {
+          "customer_id": "C0072",
+          "vehicle_reg": "KA03JE4176"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_MATCH_REG"
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 12337.64,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 12337.75,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 12494.63,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "e3e5f796edc7478e",
+          "correlation_id": "d22270f2c729",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "llm_call_completed",
+        "elapsed_ms": 13711.67,
+        "stage": "semantic_extraction",
+        "outcome": "confirmed",
+        "metadata": {
+          "attempt": 1,
+          "latency_ms": 1358.87,
+          "prompt_tokens": 1017,
+          "completion_tokens": 210,
+          "reasoning_tokens": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 13712.34,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 13712.36,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "low"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_DEFAULT_LOW"
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 13734.46,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 16498.26,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00041",
+          "slot_id": null,
+          "status": "open",
+          "idempotent_replay": false,
+          "attempts": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "d22270f2c729",
+        "thread_id": "D041",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 16498.59,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "cancel",
+          "booking_status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00041",
+          "escalate": false,
+          "escalation_reason": "none",
+          "is_lead": false,
+          "needs_human": false,
+          "commit_outcome": "confirmed",
+          "identity_state": "verified",
+          "safe_mode_reason": null,
+          "usage_available": true
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 1017,
+      "completion_tokens": 210,
+      "reasoning_tokens": null,
+      "usage_available": true,
+      "tool_calls_recorded": 7
+    },
+    "safe_mode": {
+      "active": false,
+      "reason": null,
+      "degraded_escalation_applied": false
+    }
+  }
+}

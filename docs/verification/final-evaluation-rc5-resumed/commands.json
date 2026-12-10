@@ -1,0 +1,36 @@
+{
+  "evaluator": [
+    "D:\\Projects\\Hack\\Revora\\data\\audit-tools\\.venv\\Scripts\\python.exe",
+    "eval/run_dev.py",
+    "--agent",
+    "http://127.0.0.1:18100/process",
+    "--tools",
+    "http://127.0.0.1:18101",
+    "--threads",
+    "dev/labelled/threads",
+    "--out",
+    "D:\\Projects\\Hack\\Revora\\docs\\verification\\final-evaluation-rc5-resumed\\official\\outputs"
+  ],
+  "scorer": [
+    "D:\\Projects\\Hack\\Revora\\data\\audit-tools\\.venv\\Scripts\\python.exe",
+    "eval/score.py",
+    "--outputs",
+    "D:\\Projects\\Hack\\Revora\\docs\\verification\\final-evaluation-rc5-resumed\\official\\outputs",
+    "--labels",
+    "dev/labelled/labels",
+    "--tools",
+    "http://127.0.0.1:18101",
+    "--json"
+  ],
+  "repeat_evaluation": true,
+  "holdout_independence": "No independent holdout claim; complete official dataset was previously evaluated.",
+  "tools_failure_rate": 0.15,
+  "tools_delays_ms": [
+    1000,
+    3000
+  ],
+  "tools_seed": 42,
+  "attempt_cap": 128,
+  "rpm": 6,
+  "remaining_provider_project_quota": "Not programmatically available; no assumption of fresh allowance."
+}

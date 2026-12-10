@@ -1,0 +1,497 @@
+{
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "D035",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+916951536511",
+        "ts": "2027-01-12T08:58:00+05:30",
+        "type": "text",
+        "text": "Hi, the brakes on my Innova have become very spongy since yesterday's service. Almost hit a scooter this morning. I honestly don't feel safe driving it. What should I do?"
+      },
+      {
+        "id": "m2",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+916951536511",
+        "ts": "2027-01-12T09:05:00+05:30",
+        "type": "text",
+        "text": "Ma'am please don't drive the car. We'll send a technician to inspect it."
+      },
+      {
+        "id": "m3",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+916951536511",
+        "ts": "2027-01-12T09:12:00+05:30",
+        "type": "text",
+        "text": "OK, it's parked at home in JP Nagar. Please send someone soon."
+      },
+      {
+        "id": "m4",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+916951536511",
+        "ts": "2027-01-12T09:14:00+05:30",
+        "type": "text",
+        "text": "Technician leaving now ma'am, ETA 40 mins."
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "D035",
+      "customer_id": "C0070",
+      "intent": "pickup_drop",
+      "vehicle": {
+        "model": "Toyota Innova Crysta",
+        "reg_number": "AP28BU8540"
+      },
+      "issue_category": "brakes",
+      "urgency": "high",
+      "mood": "frustrated",
+      "requested_slot": null,
+      "booking": {
+        "status": "awaiting_customer",
+        "slot_id": null,
+        "ticket_id": "T00035"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "safety_risk"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": true,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 1235,
+        "completion_tokens": 267
+      }
+    },
+    "customer": {
+      "customer_id": "C0070",
+      "display_name": "Anjali Malhotra",
+      "identity_state": "verified",
+      "vehicle_model": "Toyota Innova Crysta",
+      "vehicle_reg_number": "AP28BU8540"
+    },
+    "supporting_evidence": [
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "char_start": 79,
+        "char_end": 112,
+        "exact_quote": "Almost hit a scooter this morning",
+        "referenced_field": "booking_authorization",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      }
+    ],
+    "contradicting_evidence": [],
+    "recommended_action": "escalate_immediately",
+    "recommended_action_summary": "Escalate immediately to service manager — vehicle safety risk.",
+    "booking_outcome": {
+      "status": "awaiting_customer",
+      "slot_id": null,
+      "ticket_id": "T00035",
+      "requested_date": null,
+      "requested_window": null,
+      "commit_outcome": "confirmed",
+      "confirmed_date": null,
+      "confirmed_window": null,
+      "pending_change": false,
+      "requires_revalidation": false,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence_quotes": []
+    },
+    "human_review_reasons": [],
+    "observed_slot_mentions": [],
+    "flight_recorder_events": [
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "thread_received",
+        "elapsed_ms": 1.02,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 4
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 1.04,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 1.72,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [],
+          "model_mentions": [
+            "Toyota Innova Crysta"
+          ],
+          "name_hints_count": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 1.78,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "tool_attempt_failed",
+        "elapsed_ms": 2085.21,
+        "stage": "identity_lookup",
+        "outcome": "http_503",
+        "metadata": {
+          "path": "/customer_lookup",
+          "attempt": 1,
+          "reason": "injected_failure"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "retry_scheduled",
+        "elapsed_ms": 2085.25,
+        "stage": "identity_lookup",
+        "outcome": "retrying",
+        "metadata": {
+          "path": "/customer_lookup",
+          "attempt": 1,
+          "delay_s": 0.268
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 2353.97,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 2
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 3820.21,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0070"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 3820.28,
+        "stage": "identity_reconciliation",
+        "outcome": "verified",
+        "metadata": {
+          "customer_id": "C0070",
+          "vehicle_reg": "AP28BU8540"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_MATCH_MODEL"
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 3821.66,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 4052.97,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 4112.22,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "f61197a723e242d9",
+          "correlation_id": "a231662d46e3",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "llm_call_completed",
+        "elapsed_ms": 5635.06,
+        "stage": "semantic_extraction",
+        "outcome": "confirmed",
+        "metadata": {
+          "attempt": 1,
+          "latency_ms": 1517.27,
+          "prompt_tokens": 1235,
+          "completion_tokens": 267,
+          "reasoning_tokens": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 5635.53,
+        "stage": "policy",
+        "outcome": "escalation_triggered",
+        "metadata": {
+          "reason": "safety_risk"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_ESC_SAFETY_PRECEDENCE"
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "slot_request_resolved",
+        "elapsed_ms": 5636.36,
+        "stage": "temporal",
+        "outcome": "resolved",
+        "metadata": {
+          "date": "2027-01-12",
+          "window": "morning"
+        },
+        "evidence_ref": null,
+        "rule_id": "TEMP_EXPLICIT_ISO"
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "booking_authorization",
+        "elapsed_ms": 5637.89,
+        "stage": "policy",
+        "outcome": "MISSING_DATE_SUPPORT",
+        "metadata": {
+          "date": null,
+          "window": "morning"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 5637.9,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 5637.92,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "high"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_ESCALATION_HIGH"
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 5693.06,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "tool_attempt_failed",
+        "elapsed_ms": 8110.62,
+        "stage": "ticket_commit",
+        "outcome": "http_503",
+        "metadata": {
+          "path": "/create_ticket",
+          "attempt": 1,
+          "reason": "failed_after_commit"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "retry_scheduled",
+        "elapsed_ms": 8110.67,
+        "stage": "ticket_commit",
+        "outcome": "retrying",
+        "metadata": {
+          "path": "/create_ticket",
+          "attempt": 1,
+          "delay_s": 0.306
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 8418.29,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 2
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 11219.17,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00035",
+          "slot_id": null,
+          "status": "open",
+          "idempotent_replay": true,
+          "attempts": 2
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "a231662d46e3",
+        "thread_id": "D035",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 11219.58,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "pickup_drop",
+          "booking_status": "awaiting_customer",
+          "slot_id": null,
+          "ticket_id": "T00035",
+          "escalate": true,
+          "escalation_reason": "safety_risk",
+          "is_lead": false,
+          "needs_human": true,
+          "commit_outcome": "confirmed",
+          "identity_state": "verified",
+          "safe_mode_reason": null,
+          "usage_available": true
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 1235,
+      "completion_tokens": 267,
+      "reasoning_tokens": null,
+      "usage_available": true,
+      "tool_calls_recorded": 4
+    },
+    "safe_mode": {
+      "active": false,
+      "reason": null,
+      "degraded_escalation_applied": false
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "output": {
+    "thread_id": "D003",
+    "customer_id": "C0020",
+    "intent": "service_booking",
+    "vehicle": {
+      "model": "Maruti Baleno",
+      "reg_number": "KA05BU4031"
+    },
+    "issue_category": "periodic_service",
+    "urgency": "medium",
+    "mood": "neutral",
+    "requested_slot": null,
+    "booking": {
+      "status": "awaiting_customer",
+      "slot_id": null,
+      "ticket_id": "T00003"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": true,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1209,
+      "completion_tokens": 280
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 7577,
+  "error": null
+}

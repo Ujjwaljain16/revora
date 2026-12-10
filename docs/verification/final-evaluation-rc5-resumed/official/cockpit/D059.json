@@ -1,0 +1,593 @@
+{
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "D059",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917326341908",
+        "ts": "2027-01-14T16:41:00+05:30",
+        "type": "text",
+        "text": "Creta ki service 19 se 26 ko shift kar do, subah. Pichli baar 6 ghante wait karaya tha, isliye is baar pura din free rakh ke aaungi"
+      },
+      {
+        "id": "m2",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917326341908",
+        "ts": "2027-01-14T16:44:00+05:30",
+        "type": "text",
+        "text": "honestly agli baar Toyota hi lungi, kam se kam unka service centre time pe kaam karta hai 🙄"
+      },
+      {
+        "id": "m3",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+917326341908",
+        "ts": "2027-01-14T16:48:00+05:30",
+        "type": "text",
+        "text": "Ma'am sorry for last time. 26 Jan morning confirmed."
+      },
+      {
+        "id": "m4",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917326341908",
+        "ts": "2027-01-14T16:49:00+05:30",
+        "type": "text",
+        "text": "ok"
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "D059",
+      "customer_id": "C0063",
+      "intent": "reschedule",
+      "vehicle": {
+        "model": "Hyundai Creta",
+        "reg_number": "KA02XY1741"
+      },
+      "issue_category": "none",
+      "urgency": "low",
+      "mood": "frustrated",
+      "requested_slot": {
+        "date": "2027-01-26",
+        "window": "morning"
+      },
+      "booking": {
+        "status": "booked",
+        "slot_id": "S0126M",
+        "ticket_id": "T00059"
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "none"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": false,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 1226,
+        "completion_tokens": 271
+      }
+    },
+    "customer": {
+      "customer_id": "C0063",
+      "display_name": "Kavya Agarwal",
+      "identity_state": "verified",
+      "vehicle_model": "Hyundai Creta",
+      "vehicle_reg_number": "KA02XY1741"
+    },
+    "supporting_evidence": [
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "char_start": 0,
+        "char_end": 41,
+        "exact_quote": "Creta ki service 19 se 26 ko shift kar do",
+        "referenced_field": "booking_authorization",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "char_start": 43,
+        "char_end": 48,
+        "exact_quote": "subah",
+        "referenced_field": "booking_authorization",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m3",
+        "speaker": "dealer",
+        "char_start": 27,
+        "char_end": 51,
+        "exact_quote": "26 Jan morning confirmed",
+        "referenced_field": "booking_authorization",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m4",
+        "speaker": "customer",
+        "char_start": 0,
+        "char_end": 2,
+        "exact_quote": "ok",
+        "referenced_field": "booking_authorization",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "char_start": 0,
+        "char_end": 48,
+        "exact_quote": "Creta ki service 19 se 26 ko shift kar do, subah",
+        "referenced_field": "requested_slot",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "SLOTGUARD_CUSTOMER_SLOT_VERIFIED",
+        "tool_ref": null
+      }
+    ],
+    "contradicting_evidence": [],
+    "recommended_action": "confirm_booking_and_prep_bay",
+    "recommended_action_summary": "Booking confirmed (S0126M); notify customer and prepare service bay.",
+    "booking_outcome": {
+      "status": "booked",
+      "slot_id": "S0126M",
+      "ticket_id": "T00059",
+      "requested_date": "2027-01-26",
+      "requested_window": "morning",
+      "commit_outcome": "confirmed",
+      "confirmed_date": "2027-01-26",
+      "confirmed_window": "morning",
+      "pending_change": false,
+      "requires_revalidation": true,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence_quotes": []
+    },
+    "human_review_reasons": [],
+    "observed_slot_mentions": [
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "expression": "Creta ki service 19 se 26 ko shift kar do, subah",
+        "resolved_date": "2027-01-26",
+        "window": "morning",
+        "role": "customer_request"
+      },
+      {
+        "msg_id": "m3",
+        "speaker": "dealer",
+        "expression": "26 Jan morning confirmed",
+        "resolved_date": "2027-01-26",
+        "window": "morning",
+        "role": "dealer_proposal"
+      }
+    ],
+    "flight_recorder_events": [
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "thread_received",
+        "elapsed_ms": 1.37,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 4
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 1.4,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 2.53,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [],
+          "model_mentions": [
+            "Hyundai Creta"
+          ],
+          "name_hints_count": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 2.6,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 1109.63,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0063"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 1109.76,
+        "stage": "identity_reconciliation",
+        "outcome": "verified",
+        "metadata": {
+          "customer_id": "C0063",
+          "vehicle_reg": "KA02XY1741"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_MATCH_MODEL"
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 1113.12,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 10635.69,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 10782.37,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "8b079e8a85c94dfb",
+          "correlation_id": "726233051ed3",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "llm_call_completed",
+        "elapsed_ms": 12077.77,
+        "stage": "semantic_extraction",
+        "outcome": "confirmed",
+        "metadata": {
+          "attempt": 1,
+          "latency_ms": 1393.84,
+          "prompt_tokens": 1226,
+          "completion_tokens": 271,
+          "reasoning_tokens": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "policy_check_adjusted",
+        "elapsed_ms": 12079.17,
+        "stage": "policy",
+        "outcome": "adjusted",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": "RULE_ISSUE_NONE_FOR_NON_REPAIR_INTENT"
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "slot_request_resolved",
+        "elapsed_ms": 12080.75,
+        "stage": "temporal",
+        "outcome": "resolved",
+        "metadata": {
+          "date": "2027-01-26",
+          "window": "morning"
+        },
+        "evidence_ref": null,
+        "rule_id": "TEMP_EXPLICIT_ISO"
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "booking_authorization",
+        "elapsed_ms": 12085.16,
+        "stage": "policy",
+        "outcome": "AUTHORIZED",
+        "metadata": {
+          "date": "2027-01-26",
+          "window": "morning"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 12085.22,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 12085.28,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "low"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_DATE_10D_PLUS"
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 12085.31,
+        "stage": "slot_check",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/slot_availability",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 14049.66,
+        "stage": "slot_check",
+        "outcome": "confirmed",
+        "metadata": {
+          "slot_id": "S0126M",
+          "available": true,
+          "remaining": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 14265.71,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "tool_attempt_failed",
+        "elapsed_ms": 16072.19,
+        "stage": "ticket_commit",
+        "outcome": "http_503",
+        "metadata": {
+          "path": "/create_ticket",
+          "attempt": 1,
+          "reason": "failed_before_commit"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "retry_scheduled",
+        "elapsed_ms": 16072.23,
+        "stage": "ticket_commit",
+        "outcome": "retrying",
+        "metadata": {
+          "path": "/create_ticket",
+          "attempt": 1,
+          "delay_s": 0.26
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 16332.77,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 2
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "tool_attempt_failed",
+        "elapsed_ms": 17443.75,
+        "stage": "ticket_commit",
+        "outcome": "http_503",
+        "metadata": {
+          "path": "/create_ticket",
+          "attempt": 2,
+          "reason": "failed_before_commit"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "retry_scheduled",
+        "elapsed_ms": 17443.79,
+        "stage": "ticket_commit",
+        "outcome": "retrying",
+        "metadata": {
+          "path": "/create_ticket",
+          "attempt": 2,
+          "delay_s": 0.472
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 17916.01,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 3
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 19581.64,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00059",
+          "slot_id": "S0126M",
+          "status": "booked",
+          "idempotent_replay": false,
+          "attempts": 3
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "726233051ed3",
+        "thread_id": "D059",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 19582.04,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "reschedule",
+          "booking_status": "booked",
+          "slot_id": "S0126M",
+          "ticket_id": "T00059",
+          "escalate": false,
+          "escalation_reason": "none",
+          "is_lead": false,
+          "needs_human": false,
+          "commit_outcome": "confirmed",
+          "identity_state": "verified",
+          "safe_mode_reason": null,
+          "usage_available": true
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 1226,
+      "completion_tokens": 271,
+      "reasoning_tokens": null,
+      "usage_available": true,
+      "tool_calls_recorded": 5
+    },
+    "safe_mode": {
+      "active": false,
+      "reason": null,
+      "degraded_escalation_applied": false
+    }
+  }
+}

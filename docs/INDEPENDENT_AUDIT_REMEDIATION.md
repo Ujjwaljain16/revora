@@ -1,3 +1,5 @@
+> Subsequent release update: the healthy RC5 official repeat is now complete. Root results.json measures RC5; references below to RC4 root results or awaiting final evaluation describe the earlier audit phase. See [current final metrics](FINAL_EVALUATION.md) and [verification](RELEASE_VERIFICATION.md).
+
 # Independent adversarial audit — RC5
 
 ## A. Executive summary

@@ -1,16 +1,15 @@
 {
   "status": "passed",
-  "scanned_files": 1183,
-  "scanned_bytes": 21512818,
-  "credential_findings_paths_only": [],
-  "configured_secret_values_checked": 1,
-  "secrets_printed": false,
-  "protected_starter_paths_unchanged": true,
-  "historical_lab_restored_unchanged": true,
-  "root_results_sha256": "e557fd6d5bcc21b9469506b4efd60600b338124475fa8283da2b2206edbeb8ae",
-  "git_head": "931142c6dc39776033c0b486aa22d95ca7f2bbc5",
   "source_tree_sha256": "b9b520f09ff09cd500dfb58188b1b57c08c9a595402a578dd7e1aee112343103",
-  "commit_push_deploy_performed_by_this_audit_session": false,
-  "external_commits_pushed": true,
-  "scope": "Tracked and nonignored submission files, including genuine ai-logs and audit artifacts; excludes local data, dependencies, .env and Git internals. Binary signature scan only, no holdout failure analysis. Not an exhaustive Git-history or OS image vulnerability scan."
+  "scanned_files": 1332,
+  "credential_findings": 0,
+  "configured_secret_values_checked": 1,
+  "credentials_printed": false,
+  "provided_contracts_data_evaluator_mock_unchanged": true,
+  "root_results_byte_identical_to_official_scorer": true,
+  "root_results_sha256": "e511d87708a67a5060a5f5cc2d2d40fec61ee6b6bfa3f42a5a66a622aefc0ad8",
+  "historical_rc4_results_preserved": true,
+  "genuine_ai_log_exports_verified": 7,
+  "git_head_before_publication": "9bb56b454d7c143c310c6492a4272ecab2c7417c",
+  "scope": "Current tracked and nonignored submission files, including evaluation artifacts and sanitized AI logs; excludes .env, local data/dependencies and Git internals. No individual full-set failure analysis."
 }

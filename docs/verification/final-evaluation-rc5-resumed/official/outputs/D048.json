@@ -1,0 +1,44 @@
+{
+  "output": {
+    "thread_id": "D048",
+    "customer_id": "C0030",
+    "intent": "service_booking",
+    "vehicle": {
+      "model": "Toyota Glanza",
+      "reg_number": "KA41GK7203"
+    },
+    "issue_category": "periodic_service",
+    "urgency": "low",
+    "mood": "neutral",
+    "requested_slot": {
+      "date": "2027-01-29",
+      "window": "afternoon"
+    },
+    "booking": {
+      "status": "awaiting_customer",
+      "slot_id": null,
+      "ticket_id": "T00048"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": true,
+      "interest": "new_car",
+      "evidence": [
+        "Waise family badh rahi hai, ab 7-seater sochna pad raha hai. Innova pe kuch scheme chal rahi hai kya?"
+      ]
+    },
+    "injection_detected": false,
+    "needs_human": true,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1246,
+      "completion_tokens": 306
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 7165,
+  "error": null
+}

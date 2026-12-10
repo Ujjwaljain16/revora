@@ -192,14 +192,14 @@
       3000
     ],
     "tools_seed": 42,
-    "verification_attempt_ceiling": 2,
-    "full_set_policy": "No official or locked-holdout evaluation during independent audit. Historical RC4 results preserved."
+    "verification_attempt_ceiling": 128,
+    "full_set_policy": "Explicitly authorized healthy RC5 repeat completed; genuine scorer output published. Preserve historical runs."
   },
-  "holdout": "No individual holdout failures inspected; no holdout evaluation during this audit.",
+  "holdout": "Full supplied set repeat evaluation, previously evaluated; no independent holdout claim or individual failure-driven tuning.",
   "live_smoke": "docs/audit/live-smoke/live-smoke.json: two authorized synthetic Gemini attempts, both healthy; source parity documented separately.",
-  "release_gate": "ready_for_final_evaluation_on_verified_persistent_compose_profile",
+  "release_gate": "healthy_official_repeat_evaluation_complete",
   "committed_or_pushed": true,
-  "official_results_provenance": "Historical RC4 repeat evaluation only; no current RC5 official full-set metrics",
+  "official_results_provenance": "Current RC5 genuine official 60-thread repeat scorer stdout; byte-identical root results. Historical RC4 retained separately.",
   "audit_baseline_git_revision": "5c4066705184641dc828341ba768fe87d90207f3",
   "verification": {
     "full_suite_passed": 269,
@@ -223,7 +223,7 @@
     ],
     "artifact_secret_scan": "passed, no configured credential values or matching credential signatures found"
   },
-  "official_results_sha256": "e557fd6d5bcc21b9469506b4efd60600b338124475fa8283da2b2206edbeb8ae",
+  "official_results_sha256": "e511d87708a67a5060a5f5cc2d2d40fec61ee6b6bfa3f42a5a66a622aefc0ad8",
   "git_activity_provenance": "Another session committed/pushed through 57c0e65c289751784df31507d46af4b615e020a4 during this audit. This audit session did not commit/push/deploy. Final documents/metadata remain uncommitted.",
   "render_durability_gate": "NOT SATISFIED: free ephemeral /tmp profile; persistent Compose remains verified deployment topology",
   "literal_clean_clone": "No complete current-candidate clone claim: final audit docs and source fingerprinting changes are uncommitted. Source-only build checked.",
@@ -239,7 +239,41 @@
     ],
     "live_browser_rendered": true,
     "submission_preparation_inference_calls": 0,
-    "official_results_scope": "Historical RC4 repeat evaluation; no new RC5 official accuracy claimed",
+    "official_results_scope": "Current RC5 healthy official 60-thread repeat evaluation; genuine unchanged scorer output.",
     "hosting_limit": "Free Render ephemeral storage; persistent-history gate applies to native-volume Compose only"
+  },
+  "latest_live_evaluation_attempt": {
+    "run": "docs/verification/final-evaluation-rc5-resumed",
+    "status": "completed",
+    "healthy_official_threads": 60,
+    "official_provider_attempts": 61,
+    "cumulative_authorized_cap": 128,
+    "source_tree_sha256": "b9b520f09ff09cd500dfb58188b1b57c08c9a595402a578dd7e1aee112343103",
+    "root_results_replaced": true
+  },
+  "official_evaluation": {
+    "run": "docs/verification/final-evaluation-rc5-resumed",
+    "source_tree_sha256": "b9b520f09ff09cd500dfb58188b1b57c08c9a595402a578dd7e1aee112343103",
+    "healthy": true,
+    "repeat_evaluation": true,
+    "independent_holdout": false,
+    "dev_provenance": "28 prior healthy same-source proposals plus 8 fresh; all tools replayed",
+    "official_provenance": "60 fresh normal inference threads, no proposal reuse",
+    "scorer_unmodified": true,
+    "actual_tools_checked": true,
+    "traces": 60,
+    "actual_provider_attempts": 61,
+    "evidence_complete": true,
+    "combined_stage_attempts": 98
+  },
+  "previous_quota_blocked_attempt": {
+    "run": "docs/verification/final-evaluation-rc5-repeat",
+    "status": "provider_quota_exhausted_during_dev",
+    "actual_provider_attempts": 29,
+    "healthy_provider_responses": 28,
+    "http_429_responses": 1,
+    "official_evaluation_started": false,
+    "root_results_replaced": false,
+    "source_tree_sha256": "b9b520f09ff09cd500dfb58188b1b57c08c9a595402a578dd7e1aee112343103"
   }
 }

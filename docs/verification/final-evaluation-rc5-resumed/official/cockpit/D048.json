@@ -1,0 +1,448 @@
+{
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "D048",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917772167198",
+        "ts": "2027-01-15T09:02:00+05:30",
+        "type": "text",
+        "text": "Hello, Glanza ki 3rd free service pending hai. 29 ko dopahar mein karwa sakte hai?"
+      },
+      {
+        "id": "m2",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+917772167198",
+        "ts": "2027-01-15T09:05:00+05:30",
+        "type": "text",
+        "text": "Ma'am 29 afternoon full ho gaya hai. 29 morning ya 28 afternoon available hai."
+      },
+      {
+        "id": "m3",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917772167198",
+        "ts": "2027-01-15T09:09:00+05:30",
+        "type": "text",
+        "text": "Hmm husband se puch ke batati hu. Waise family badh rahi hai, ab 7-seater sochna pad raha hai. Innova pe kuch scheme chal rahi hai kya?"
+      },
+      {
+        "id": "m4",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+917772167198",
+        "ts": "2027-01-15T09:10:00+05:30",
+        "type": "text",
+        "text": "Ji ma'am, sales team se call karwa dete hai."
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "D048",
+      "customer_id": "C0030",
+      "intent": "service_booking",
+      "vehicle": {
+        "model": "Toyota Glanza",
+        "reg_number": "KA41GK7203"
+      },
+      "issue_category": "periodic_service",
+      "urgency": "low",
+      "mood": "neutral",
+      "requested_slot": {
+        "date": "2027-01-29",
+        "window": "afternoon"
+      },
+      "booking": {
+        "status": "awaiting_customer",
+        "slot_id": null,
+        "ticket_id": "T00048"
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "none"
+      },
+      "sales_lead": {
+        "is_lead": true,
+        "interest": "new_car",
+        "evidence": [
+          "Waise family badh rahi hai, ab 7-seater sochna pad raha hai. Innova pe kuch scheme chal rahi hai kya?"
+        ]
+      },
+      "injection_detected": false,
+      "needs_human": true,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 1246,
+        "completion_tokens": 306
+      }
+    },
+    "customer": {
+      "customer_id": "C0030",
+      "display_name": "Shalini Gowda",
+      "identity_state": "verified",
+      "vehicle_model": "Toyota Glanza",
+      "vehicle_reg_number": "KA41GK7203"
+    },
+    "supporting_evidence": [
+      {
+        "msg_id": "m3",
+        "speaker": "customer",
+        "char_start": 34,
+        "char_end": 135,
+        "exact_quote": "Waise family badh rahi hai, ab 7-seater sochna pad raha hai. Innova pe kuch scheme chal rahi hai kya?",
+        "referenced_field": "sales_lead",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "EVIDENCE_CUSTOMER_SUBSTRING_MATCH",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "char_start": 47,
+        "char_end": 81,
+        "exact_quote": "29 ko dopahar mein karwa sakte hai",
+        "referenced_field": "booking_authorization",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "char_start": 47,
+        "char_end": 81,
+        "exact_quote": "29 ko dopahar mein karwa sakte hai",
+        "referenced_field": "requested_slot",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "SLOTGUARD_CUSTOMER_SLOT_VERIFIED",
+        "tool_ref": null
+      }
+    ],
+    "contradicting_evidence": [],
+    "recommended_action": "resolve_identity_or_slot_ambiguity",
+    "recommended_action_summary": "Confirm customer/vehicle/slot details before committing bay capacity.",
+    "booking_outcome": {
+      "status": "awaiting_customer",
+      "slot_id": null,
+      "ticket_id": "T00048",
+      "requested_date": "2027-01-29",
+      "requested_window": "afternoon",
+      "commit_outcome": "confirmed",
+      "confirmed_date": null,
+      "confirmed_window": null,
+      "pending_change": false,
+      "requires_revalidation": false,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": true,
+      "interest": "new_car",
+      "evidence_quotes": [
+        "Waise family badh rahi hai, ab 7-seater sochna pad raha hai. Innova pe kuch scheme chal rahi hai kya?"
+      ]
+    },
+    "human_review_reasons": [],
+    "observed_slot_mentions": [
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "expression": "29 ko dopahar mein karwa sakte hai",
+        "resolved_date": "2027-01-29",
+        "window": "afternoon",
+        "role": "customer_request"
+      }
+    ],
+    "flight_recorder_events": [
+      {
+        "trace_id": "3b35ef47786e",
+        "thread_id": "D048",
+        "event_type": "thread_received",
+        "elapsed_ms": 0.89,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 4
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3b35ef47786e",
+        "thread_id": "D048",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 0.91,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3b35ef47786e",
+        "thread_id": "D048",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 1.44,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [],
+          "model_mentions": [
+            "Toyota Glanza",
+            "Toyota Innova Crysta"
+          ],
+          "name_hints_count": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3b35ef47786e",
+        "thread_id": "D048",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 1.49,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3b35ef47786e",
+        "thread_id": "D048",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 2275.68,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0030"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3b35ef47786e",
+        "thread_id": "D048",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 2275.79,
+        "stage": "identity_reconciliation",
+        "outcome": "verified",
+        "metadata": {
+          "customer_id": "C0030",
+          "vehicle_reg": "KA41GK7203"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_MATCH_MODEL"
+      },
+      {
+        "trace_id": "3b35ef47786e",
+        "thread_id": "D048",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 2278.13,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3b35ef47786e",
+        "thread_id": "D048",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 2278.16,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3b35ef47786e",
+        "thread_id": "D048",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 2469.23,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "9de621e427294686",
+          "correlation_id": "3b35ef47786e",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3b35ef47786e",
+        "thread_id": "D048",
+        "event_type": "llm_call_completed",
+        "elapsed_ms": 3942.42,
+        "stage": "semantic_extraction",
+        "outcome": "confirmed",
+        "metadata": {
+          "attempt": 1,
+          "latency_ms": 1614.58,
+          "prompt_tokens": 1246,
+          "completion_tokens": 306,
+          "reasoning_tokens": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3b35ef47786e",
+        "thread_id": "D048",
+        "event_type": "semantic_review_required",
+        "elapsed_ms": 3942.88,
+        "stage": "policy",
+        "outcome": "review",
+        "metadata": {
+          "reason": "semantic_abstention"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3b35ef47786e",
+        "thread_id": "D048",
+        "event_type": "slot_request_resolved",
+        "elapsed_ms": 3943.98,
+        "stage": "temporal",
+        "outcome": "resolved",
+        "metadata": {
+          "date": "2027-01-29",
+          "window": "afternoon"
+        },
+        "evidence_ref": null,
+        "rule_id": "TEMP_EXPLICIT_ISO"
+      },
+      {
+        "trace_id": "3b35ef47786e",
+        "thread_id": "D048",
+        "event_type": "booking_authorization",
+        "elapsed_ms": 3945.61,
+        "stage": "policy",
+        "outcome": "AUTHORIZED",
+        "metadata": {
+          "date": "2027-01-29",
+          "window": "afternoon"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3b35ef47786e",
+        "thread_id": "D048",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 3945.62,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3b35ef47786e",
+        "thread_id": "D048",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 3945.63,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "low"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_DATE_10D_PLUS"
+      },
+      {
+        "trace_id": "3b35ef47786e",
+        "thread_id": "D048",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 3976.9,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3b35ef47786e",
+        "thread_id": "D048",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 6463.07,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00048",
+          "slot_id": null,
+          "status": "open",
+          "idempotent_replay": false,
+          "attempts": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "3b35ef47786e",
+        "thread_id": "D048",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 6463.51,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "service_booking",
+          "booking_status": "awaiting_customer",
+          "slot_id": null,
+          "ticket_id": "T00048",
+          "escalate": false,
+          "escalation_reason": "none",
+          "is_lead": true,
+          "needs_human": true,
+          "commit_outcome": "confirmed",
+          "identity_state": "verified",
+          "safe_mode_reason": null,
+          "usage_available": true
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 1246,
+      "completion_tokens": 306,
+      "reasoning_tokens": null,
+      "usage_available": true,
+      "tool_calls_recorded": 2
+    },
+    "safe_mode": {
+      "active": false,
+      "reason": null,
+      "degraded_escalation_applied": false
+    }
+  }
+}

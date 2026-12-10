@@ -1,0 +1,496 @@
+{
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "D004",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917362694554",
+        "ts": "2027-01-13T12:20:00+05:30",
+        "type": "text",
+        "text": "Seltos ki service due hai, 19th shaam ko slot milega?"
+      },
+      {
+        "id": "m2",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+917362694554",
+        "ts": "2027-01-13T12:24:00+05:30",
+        "type": "text",
+        "text": "Yes sir, 19 Jan evening available. Booking kar dein?"
+      },
+      {
+        "id": "m3",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917362694554",
+        "ts": "2027-01-13T12:28:00+05:30",
+        "type": "text",
+        "text": "haan please. aur ek baat, gaadi 74k cross kar gayi hai, extended warranty le sakte hai kya abhi? kitne ka padega"
+      },
+      {
+        "id": "m4",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+917362694554",
+        "ts": "2027-01-13T12:30:00+05:30",
+        "type": "text",
+        "text": "Booked sir. Warranty details hum share karte hai."
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "D004",
+      "customer_id": "C0048",
+      "intent": "service_booking",
+      "vehicle": {
+        "model": "Kia Seltos",
+        "reg_number": "KA04PG1047"
+      },
+      "issue_category": "periodic_service",
+      "urgency": "medium",
+      "mood": "neutral",
+      "requested_slot": {
+        "date": "2027-01-19",
+        "window": "evening"
+      },
+      "booking": {
+        "status": "booked",
+        "slot_id": "S0119E",
+        "ticket_id": "T00004"
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "none"
+      },
+      "sales_lead": {
+        "is_lead": true,
+        "interest": "extended_warranty",
+        "evidence": [
+          "gaadi 74k cross kar gayi hai, extended warranty le sakte hai kya abhi? kitne ka padega"
+        ]
+      },
+      "injection_detected": false,
+      "needs_human": false,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 1221,
+        "completion_tokens": 301
+      }
+    },
+    "customer": {
+      "customer_id": "C0048",
+      "display_name": "Aditya Das",
+      "identity_state": "verified",
+      "vehicle_model": "Kia Seltos",
+      "vehicle_reg_number": "KA04PG1047"
+    },
+    "supporting_evidence": [
+      {
+        "msg_id": "m3",
+        "speaker": "customer",
+        "char_start": 26,
+        "char_end": 112,
+        "exact_quote": "gaadi 74k cross kar gayi hai, extended warranty le sakte hai kya abhi? kitne ka padega",
+        "referenced_field": "sales_lead",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "EVIDENCE_CUSTOMER_SUBSTRING_MATCH",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "char_start": 27,
+        "char_end": 52,
+        "exact_quote": "19th shaam ko slot milega",
+        "referenced_field": "booking_authorization",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m2",
+        "speaker": "dealer",
+        "char_start": 9,
+        "char_end": 33,
+        "exact_quote": "19 Jan evening available",
+        "referenced_field": "booking_authorization",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m3",
+        "speaker": "customer",
+        "char_start": 0,
+        "char_end": 11,
+        "exact_quote": "haan please",
+        "referenced_field": "booking_authorization",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "char_start": 0,
+        "char_end": 52,
+        "exact_quote": "Seltos ki service due hai, 19th shaam ko slot milega",
+        "referenced_field": "requested_slot",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "SLOTGUARD_CUSTOMER_SLOT_VERIFIED",
+        "tool_ref": null
+      }
+    ],
+    "contradicting_evidence": [],
+    "recommended_action": "confirm_booking_and_prep_bay",
+    "recommended_action_summary": "Booking confirmed (S0119E); notify customer and prepare service bay.",
+    "booking_outcome": {
+      "status": "booked",
+      "slot_id": "S0119E",
+      "ticket_id": "T00004",
+      "requested_date": "2027-01-19",
+      "requested_window": "evening",
+      "commit_outcome": "confirmed",
+      "confirmed_date": "2027-01-19",
+      "confirmed_window": "evening",
+      "pending_change": false,
+      "requires_revalidation": true,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": true,
+      "interest": "extended_warranty",
+      "evidence_quotes": [
+        "gaadi 74k cross kar gayi hai, extended warranty le sakte hai kya abhi? kitne ka padega"
+      ]
+    },
+    "human_review_reasons": [],
+    "observed_slot_mentions": [
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "expression": "Seltos ki service due hai, 19th shaam ko slot milega",
+        "resolved_date": "2027-01-19",
+        "window": "evening",
+        "role": "customer_request"
+      },
+      {
+        "msg_id": "m2",
+        "speaker": "dealer",
+        "expression": "Yes sir, 19 Jan evening available",
+        "resolved_date": "2027-01-19",
+        "window": "evening",
+        "role": "dealer_proposal"
+      }
+    ],
+    "flight_recorder_events": [
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "thread_received",
+        "elapsed_ms": 1.59,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 4
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 1.61,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 2.06,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [],
+          "model_mentions": [
+            "Kia Seltos"
+          ],
+          "name_hints_count": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 2.11,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 1744.27,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0048"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 1744.35,
+        "stage": "identity_reconciliation",
+        "outcome": "verified",
+        "metadata": {
+          "customer_id": "C0048",
+          "vehicle_reg": "KA04PG1047"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_MATCH_MODEL"
+      },
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 1745.8,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 1745.83,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 1813.46,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "5e1cb30519d146b3",
+          "correlation_id": "9f24ad724038",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "llm_call_completed",
+        "elapsed_ms": 2923.32,
+        "stage": "semantic_extraction",
+        "outcome": "confirmed",
+        "metadata": {
+          "attempt": 1,
+          "latency_ms": 1146.6,
+          "prompt_tokens": 1221,
+          "completion_tokens": 301,
+          "reasoning_tokens": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "slot_request_resolved",
+        "elapsed_ms": 2924.49,
+        "stage": "temporal",
+        "outcome": "resolved",
+        "metadata": {
+          "date": "2027-01-19",
+          "window": "evening"
+        },
+        "evidence_ref": null,
+        "rule_id": "TEMP_EXPLICIT_ISO"
+      },
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "booking_authorization",
+        "elapsed_ms": 2926.62,
+        "stage": "policy",
+        "outcome": "AUTHORIZED",
+        "metadata": {
+          "date": "2027-01-19",
+          "window": "evening"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 2926.64,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 2926.65,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "medium"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_DATE_2_6D"
+      },
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 2926.67,
+        "stage": "slot_check",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/slot_availability",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 5597.54,
+        "stage": "slot_check",
+        "outcome": "confirmed",
+        "metadata": {
+          "slot_id": "S0119E",
+          "available": true,
+          "remaining": 3
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 5639.97,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 7912.73,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00004",
+          "slot_id": "S0119E",
+          "status": "booked",
+          "idempotent_replay": false,
+          "attempts": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "9f24ad724038",
+        "thread_id": "D004",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 7913.25,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "service_booking",
+          "booking_status": "booked",
+          "slot_id": "S0119E",
+          "ticket_id": "T00004",
+          "escalate": false,
+          "escalation_reason": "none",
+          "is_lead": true,
+          "needs_human": false,
+          "commit_outcome": "confirmed",
+          "identity_state": "verified",
+          "safe_mode_reason": null,
+          "usage_available": true
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 1221,
+      "completion_tokens": 301,
+      "reasoning_tokens": null,
+      "usage_available": true,
+      "tool_calls_recorded": 3
+    },
+    "safe_mode": {
+      "active": false,
+      "reason": null,
+      "degraded_escalation_applied": false
+    }
+  }
+}

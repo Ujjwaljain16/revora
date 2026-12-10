@@ -1,0 +1,371 @@
+{
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "D056",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917301339211",
+        "ts": "2027-01-16T14:22:00+05:30",
+        "type": "text",
+        "text": "Hi, Creta kab tak milegi? Part ka kya hua?"
+      },
+      {
+        "id": "m2",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+917301339211",
+        "ts": "2027-01-16T14:25:00+05:30",
+        "type": "text",
+        "text": "Ma'am the part is expected by Wednesday."
+      },
+      {
+        "id": "m3",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917301339211",
+        "ts": "2027-01-16T14:29:00+05:30",
+        "type": "text",
+        "text": "Ok. Mere bhai ne abhi naya Seltos liya hai aapke showroom se, tab tak usi ko chalaungi 😅 bas Wednesday pakka kar dena"
+      },
+      {
+        "id": "m4",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+917301339211",
+        "ts": "2027-01-16T14:30:00+05:30",
+        "type": "text",
+        "text": "Sure ma'am."
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "D056",
+      "customer_id": "C0046",
+      "intent": "status_query",
+      "vehicle": {
+        "model": "Hyundai Creta",
+        "reg_number": "KA51VD6086"
+      },
+      "issue_category": "none",
+      "urgency": "medium",
+      "mood": "neutral",
+      "requested_slot": null,
+      "booking": {
+        "status": "not_needed",
+        "slot_id": null,
+        "ticket_id": "T00056"
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "none"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": false,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 1207,
+        "completion_tokens": 264
+      }
+    },
+    "customer": {
+      "customer_id": "C0046",
+      "display_name": "Lakshmi Mehta",
+      "identity_state": "verified",
+      "vehicle_model": "Hyundai Creta",
+      "vehicle_reg_number": "KA51VD6086"
+    },
+    "supporting_evidence": [],
+    "contradicting_evidence": [],
+    "recommended_action": "complete_service_inquiry",
+    "recommended_action_summary": "Handle status query request and update customer.",
+    "booking_outcome": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00056",
+      "requested_date": null,
+      "requested_window": null,
+      "commit_outcome": "confirmed",
+      "confirmed_date": null,
+      "confirmed_window": null,
+      "pending_change": false,
+      "requires_revalidation": false,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence_quotes": []
+    },
+    "human_review_reasons": [],
+    "observed_slot_mentions": [
+      {
+        "msg_id": "m2",
+        "speaker": "dealer",
+        "expression": "Ma'am the part is expected by Wednesday",
+        "resolved_date": "2027-01-20",
+        "window": "morning",
+        "role": "dealer_proposal"
+      },
+      {
+        "msg_id": "m3",
+        "speaker": "customer",
+        "expression": "Mere bhai ne abhi naya Seltos liya hai aapke showroom se, tab tak usi ko chalaungi 😅 bas Wednesday pakka kar dena",
+        "resolved_date": "2027-01-20",
+        "window": null,
+        "role": "deadline"
+      }
+    ],
+    "flight_recorder_events": [
+      {
+        "trace_id": "efbc36b36701",
+        "thread_id": "D056",
+        "event_type": "thread_received",
+        "elapsed_ms": 0.68,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 4
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "efbc36b36701",
+        "thread_id": "D056",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 0.69,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "efbc36b36701",
+        "thread_id": "D056",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 1.1,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [],
+          "model_mentions": [
+            "Hyundai Creta",
+            "Kia Seltos"
+          ],
+          "name_hints_count": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "efbc36b36701",
+        "thread_id": "D056",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 1.14,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "efbc36b36701",
+        "thread_id": "D056",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 1205.02,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0046"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "efbc36b36701",
+        "thread_id": "D056",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 1205.09,
+        "stage": "identity_reconciliation",
+        "outcome": "verified",
+        "metadata": {
+          "customer_id": "C0046",
+          "vehicle_reg": "KA51VD6086"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_MATCH_MODEL"
+      },
+      {
+        "trace_id": "efbc36b36701",
+        "thread_id": "D056",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 1206.73,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "efbc36b36701",
+        "thread_id": "D056",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 1206.76,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "efbc36b36701",
+        "thread_id": "D056",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 1270.51,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "571bc55b66fd42e7",
+          "correlation_id": "efbc36b36701",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "efbc36b36701",
+        "thread_id": "D056",
+        "event_type": "llm_call_completed",
+        "elapsed_ms": 2430.42,
+        "stage": "semantic_extraction",
+        "outcome": "confirmed",
+        "metadata": {
+          "attempt": 1,
+          "latency_ms": 1192.73,
+          "prompt_tokens": 1207,
+          "completion_tokens": 264,
+          "reasoning_tokens": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "efbc36b36701",
+        "thread_id": "D056",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 2432.16,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "efbc36b36701",
+        "thread_id": "D056",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 2432.18,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "medium"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_DATE_2_6D"
+      },
+      {
+        "trace_id": "efbc36b36701",
+        "thread_id": "D056",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 2491.79,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "efbc36b36701",
+        "thread_id": "D056",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 4073.3,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00056",
+          "slot_id": null,
+          "status": "open",
+          "idempotent_replay": false,
+          "attempts": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "efbc36b36701",
+        "thread_id": "D056",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 4073.83,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "status_query",
+          "booking_status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00056",
+          "escalate": false,
+          "escalation_reason": "none",
+          "is_lead": false,
+          "needs_human": false,
+          "commit_outcome": "confirmed",
+          "identity_state": "verified",
+          "safe_mode_reason": null,
+          "usage_available": true
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 1207,
+      "completion_tokens": 264,
+      "reasoning_tokens": null,
+      "usage_available": true,
+      "tool_calls_recorded": 2
+    },
+    "safe_mode": {
+      "active": false,
+      "reason": null,
+      "degraded_escalation_applied": false
+    }
+  }
+}

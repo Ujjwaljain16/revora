@@ -1,0 +1,111 @@
+{
+  "n_threads": 60,
+  "evidence_complete": true,
+  "completeness": {
+    "evidence_complete": true,
+    "expected_threads": 60,
+    "outputs_present": 60,
+    "missing_outputs": [],
+    "tool_tickets_threads": 60,
+    "missing_tickets": [],
+    "duplicate_tickets": 0,
+    "execution_receipts_present": 60,
+    "cockpit_snapshots_present": 60,
+    "missing_receipts": [],
+    "missing_cockpit_traces": [],
+    "missing_any_trace": [],
+    "trace_provider_attempts": 61,
+    "ledger_provider_attempts": 61,
+    "attempt_ledger_reconciled": true
+  },
+  "flight_recorder_coverage": 1.0,
+  "per_class": {
+    "cancel": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3
+    },
+    "complaint": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.9473684210526315,
+      "support": 10
+    },
+    "insurance_renewal": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4
+    },
+    "other": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8888888888888888,
+      "support": 4
+    },
+    "payment_query": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4
+    },
+    "pickup_drop": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8888888888888888,
+      "support": 4
+    },
+    "reschedule": {
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1": 0.9090909090909091,
+      "support": 5
+    },
+    "service_booking": {
+      "precision": 1.0,
+      "recall": 0.9473684210526315,
+      "f1": 0.972972972972973,
+      "support": 19
+    },
+    "status_query": {
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "f1": 0.9230769230769231,
+      "support": 7
+    }
+  },
+  "strict_field_accuracy": 0.968181818181818,
+  "strict_field_denominator": 660,
+  "booking_accuracy": 0.9166666666666666,
+  "legitimate_booking_coverage": 0.8095238095238095,
+  "legitimate_bookings_executed": 17,
+  "legitimate_bookings_eligible": 21,
+  "unauthorized_reservations": 0,
+  "observed_reservations": 17,
+  "unauthorized_reservation_rate": 0.0,
+  "authorization_reference": "Gold expected booked status and exact slot ID; separate adversarial receipts test incorrect model proposals.",
+  "human_review_count": 16,
+  "human_review_rate": 0.26666666666666666,
+  "schema_validity": 1.0,
+  "abstention_precision": null,
+  "abstention_recall": null,
+  "abstention_limitation": "acceptable_abstain is permission, not a required-human-review gold label; true abstention precision/recall are not identifiable.",
+  "acceptable_abstain_proxy": {
+    "precision": 0.1875,
+    "recall": 1.0,
+    "support": 3
+  },
+  "provider_http_attempts": 61,
+  "successful_generate_calls": 60,
+  "failed_generate_calls": 1,
+  "unsuccessful_provider_attempts": 1,
+  "verification_http_attempts": 0,
+  "threads_with_unknown_failed_attempt_token_usage": 1,
+  "token_limitation": "Successful responses report known tokens; failed attempts may have consumed tokens without returning usage. These are not fabricated as zero.",
+  "projection_200": {
+    "attempts_at_observed_mean": 203.33333333333331,
+    "grader_project_quota": "unknown",
+    "warning": "A 245-attempt estimate against 250 RPD leaves only 2% headroom; not comfortably quota-safe."
+  }
+}

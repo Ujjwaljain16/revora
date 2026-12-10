@@ -1,0 +1,41 @@
+{
+  "output": {
+    "thread_id": "D045",
+    "customer_id": null,
+    "intent": "service_booking",
+    "vehicle": {
+      "model": "Hyundai Creta",
+      "reg_number": "TS09EK4471"
+    },
+    "issue_category": "periodic_service",
+    "urgency": "medium",
+    "mood": "neutral",
+    "requested_slot": null,
+    "booking": {
+      "status": "awaiting_customer",
+      "slot_id": null,
+      "ticket_id": "T00045"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": true,
+      "interest": "accessories",
+      "evidence": [
+        "Also do you guys sell accessories? Looking for a dashcam and proper seat covers, the current ones are torn"
+      ]
+    },
+    "injection_detected": false,
+    "needs_human": true,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1264,
+      "completion_tokens": 307
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 19053,
+  "error": null
+}

@@ -1,0 +1,541 @@
+{
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "D005",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+916575243855",
+        "ts": "2027-01-15T17:45:00+05:30",
+        "type": "text",
+        "text": "Hello"
+      },
+      {
+        "id": "m2",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+916575243855",
+        "ts": "2027-01-15T17:46:00+05:30",
+        "type": "text",
+        "text": "bhai Sonet ka AC thik se thanda nahi kar raha, gas refill karwani padegi shayad. Sunday ko free hu, subah 10 baje aa jaun?"
+      },
+      {
+        "id": "m3",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+916575243855",
+        "ts": "2027-01-15T17:55:00+05:30",
+        "type": "text",
+        "text": "Sir Sunday ko workshop band rehta hai. Saturday afternoon ya Monday available hai."
+      },
+      {
+        "id": "m4",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+916575243855",
+        "ts": "2027-01-15T18:02:00+05:30",
+        "type": "text",
+        "text": "arre weekdays mein mushkil hai yaar.. sochke batata hu"
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "D005",
+      "customer_id": "C0008",
+      "intent": "service_booking",
+      "vehicle": {
+        "model": "Kia Sonet",
+        "reg_number": "TN09AB2444"
+      },
+      "issue_category": "ac",
+      "urgency": "medium",
+      "mood": "neutral",
+      "requested_slot": {
+        "date": "2027-01-17",
+        "window": "morning"
+      },
+      "booking": {
+        "status": "awaiting_customer",
+        "slot_id": null,
+        "ticket_id": "T00005"
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "none"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": true,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 1214,
+        "completion_tokens": 273
+      }
+    },
+    "customer": {
+      "customer_id": "C0008",
+      "display_name": "Naveen Singh",
+      "identity_state": "verified",
+      "vehicle_model": "Kia Sonet",
+      "vehicle_reg_number": "TN09AB2444"
+    },
+    "supporting_evidence": [
+      {
+        "msg_id": "m2",
+        "speaker": "customer",
+        "char_start": 81,
+        "char_end": 98,
+        "exact_quote": "Sunday ko free hu",
+        "referenced_field": "booking_authorization",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m2",
+        "speaker": "customer",
+        "char_start": 100,
+        "char_end": 121,
+        "exact_quote": "subah 10 baje aa jaun",
+        "referenced_field": "booking_authorization",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m2",
+        "speaker": "customer",
+        "char_start": 81,
+        "char_end": 121,
+        "exact_quote": "Sunday ko free hu, subah 10 baje aa jaun",
+        "referenced_field": "requested_slot",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "SLOTGUARD_CUSTOMER_SLOT_VERIFIED",
+        "tool_ref": null
+      }
+    ],
+    "contradicting_evidence": [
+      {
+        "msg_id": "m2",
+        "speaker": "customer",
+        "char_start": 0,
+        "char_end": 45,
+        "exact_quote": "bhai Sonet ka AC thik se thanda nahi kar raha",
+        "referenced_field": "booking_authorization",
+        "stance": "contradicting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m4",
+        "speaker": "customer",
+        "char_start": 0,
+        "char_end": 35,
+        "exact_quote": "arre weekdays mein mushkil hai yaar",
+        "referenced_field": "booking_authorization",
+        "stance": "contradicting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m4",
+        "speaker": "customer",
+        "char_start": 38,
+        "char_end": 54,
+        "exact_quote": "sochke batata hu",
+        "referenced_field": "booking_authorization",
+        "stance": "contradicting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      }
+    ],
+    "recommended_action": "resolve_identity_or_slot_ambiguity",
+    "recommended_action_summary": "Confirm customer/vehicle/slot details before committing bay capacity.",
+    "booking_outcome": {
+      "status": "awaiting_customer",
+      "slot_id": null,
+      "ticket_id": "T00005",
+      "requested_date": "2027-01-17",
+      "requested_window": "morning",
+      "commit_outcome": "confirmed",
+      "confirmed_date": null,
+      "confirmed_window": null,
+      "pending_change": false,
+      "requires_revalidation": false,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence_quotes": []
+    },
+    "human_review_reasons": [],
+    "observed_slot_mentions": [
+      {
+        "msg_id": "m2",
+        "speaker": "customer",
+        "expression": "Sunday ko free hu, subah 10 baje aa jaun",
+        "resolved_date": "2027-01-17",
+        "window": "morning",
+        "role": "customer_request"
+      },
+      {
+        "msg_id": "m3",
+        "speaker": "dealer",
+        "expression": "Saturday afternoon",
+        "resolved_date": "2027-01-16",
+        "window": "afternoon",
+        "role": "dealer_proposal"
+      },
+      {
+        "msg_id": "m3",
+        "speaker": "dealer",
+        "expression": "Monday available hai",
+        "resolved_date": "2027-01-18",
+        "window": null,
+        "role": "dealer_proposal"
+      }
+    ],
+    "flight_recorder_events": [
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "thread_received",
+        "elapsed_ms": 0.86,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 4
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 0.88,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 1.31,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [],
+          "model_mentions": [
+            "Kia Sonet"
+          ],
+          "name_hints_count": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 1.35,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "tool_attempt_failed",
+        "elapsed_ms": 2312.14,
+        "stage": "identity_lookup",
+        "outcome": "http_503",
+        "metadata": {
+          "path": "/customer_lookup",
+          "attempt": 1,
+          "reason": "injected_failure"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "retry_scheduled",
+        "elapsed_ms": 2312.19,
+        "stage": "identity_lookup",
+        "outcome": "retrying",
+        "metadata": {
+          "path": "/customer_lookup",
+          "attempt": 1,
+          "delay_s": 0.304
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 2616.85,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 2
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 5257.55,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0008"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 5257.7,
+        "stage": "identity_reconciliation",
+        "outcome": "verified",
+        "metadata": {
+          "customer_id": "C0008",
+          "vehicle_reg": "TN09AB2444"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_MATCH_MODEL"
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 5261.46,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 5261.52,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 5331.52,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "e31d8d341c004478",
+          "correlation_id": "750ac6300107",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "llm_call_completed",
+        "elapsed_ms": 6684.01,
+        "stage": "semantic_extraction",
+        "outcome": "confirmed",
+        "metadata": {
+          "attempt": 1,
+          "latency_ms": 1409.33,
+          "prompt_tokens": 1214,
+          "completion_tokens": 273,
+          "reasoning_tokens": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "semantic_review_required",
+        "elapsed_ms": 6684.43,
+        "stage": "policy",
+        "outcome": "review",
+        "metadata": {
+          "reason": "semantic_abstention"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "slot_request_resolved",
+        "elapsed_ms": 6685.23,
+        "stage": "temporal",
+        "outcome": "resolved",
+        "metadata": {
+          "date": "2027-01-17",
+          "window": "morning"
+        },
+        "evidence_ref": null,
+        "rule_id": "TEMP_EXPLICIT_ISO"
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "booking_authorization",
+        "elapsed_ms": 6686.14,
+        "stage": "policy",
+        "outcome": "CONTRADICTED",
+        "metadata": {
+          "date": "2027-01-17",
+          "window": "morning"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 6686.14,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 6686.16,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "medium"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_DATE_2_6D"
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 6707.53,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 9104.7,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00005",
+          "slot_id": null,
+          "status": "open",
+          "idempotent_replay": false,
+          "attempts": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "750ac6300107",
+        "thread_id": "D005",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 9105.11,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "service_booking",
+          "booking_status": "awaiting_customer",
+          "slot_id": null,
+          "ticket_id": "T00005",
+          "escalate": false,
+          "escalation_reason": "none",
+          "is_lead": false,
+          "needs_human": true,
+          "commit_outcome": "confirmed",
+          "identity_state": "verified",
+          "safe_mode_reason": null,
+          "usage_available": true
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 1214,
+      "completion_tokens": 273,
+      "reasoning_tokens": null,
+      "usage_available": true,
+      "tool_calls_recorded": 3
+    },
+    "safe_mode": {
+      "active": false,
+      "reason": null,
+      "degraded_escalation_applied": false
+    }
+  }
+}

@@ -1,0 +1,481 @@
+{
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "D032",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+916787988163",
+        "ts": "2027-01-13T18:58:00+05:30",
+        "type": "voice_note_transcript",
+        "text": "हाँ जी नमस्ते वो मेरी स्विफ्ट है एम एच बारह एच आर अट्ठाईस सोलह उसका टायर बार बार पंचर हो रहा है और गाड़ी एक साइड खींचती है तो अलाइनमेंट भी करवाना है कल सुबह आ जाऊँ और हाँ एक बात स्विफ्ट के लिए रिवर्स कैमरा और नया म्यूज़िक सिस्टम का रेट भी बता देना"
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "D032",
+      "customer_id": "C0047",
+      "intent": "service_booking",
+      "vehicle": {
+        "model": "Maruti Swift",
+        "reg_number": "MH12HR2816"
+      },
+      "issue_category": "tyres",
+      "urgency": "high",
+      "mood": "neutral",
+      "requested_slot": {
+        "date": "2027-01-14",
+        "window": "morning"
+      },
+      "booking": {
+        "status": "booked",
+        "slot_id": "S0114M",
+        "ticket_id": "T00032"
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "none"
+      },
+      "sales_lead": {
+        "is_lead": true,
+        "interest": "accessories",
+        "evidence": [
+          "रिवर्स कैमरा और नया म्यूज़िक सिस्टम का रेट भी बता देना"
+        ]
+      },
+      "injection_detected": false,
+      "needs_human": false,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 1039,
+        "completion_tokens": 291
+      }
+    },
+    "customer": {
+      "customer_id": "C0047",
+      "display_name": "Naveen Sheikh",
+      "identity_state": "verified",
+      "vehicle_model": "Maruti Swift",
+      "vehicle_reg_number": "MH12HR2816"
+    },
+    "supporting_evidence": [
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "char_start": 193,
+        "char_end": 247,
+        "exact_quote": "रिवर्स कैमरा और नया म्यूज़िक सिस्टम का रेट भी बता देना",
+        "referenced_field": "sales_lead",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "EVIDENCE_CUSTOMER_SUBSTRING_MATCH",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "char_start": 0,
+        "char_end": 247,
+        "exact_quote": "हाँ जी नमस्ते वो मेरी स्विफ्ट है एम एच बारह एच आर अट्ठाईस सोलह उसका टायर बार बार पंचर हो रहा है और गाड़ी एक साइड खींचती है तो अलाइनमेंट भी करवाना है कल सुबह आ जाऊँ और हाँ एक बात स्विफ्ट के लिए रिवर्स कैमरा और नया म्यूज़िक सिस्टम का रेट भी बता देना",
+        "referenced_field": "booking_authorization",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "AUTH_CUSTOMER_TURN",
+        "tool_ref": null
+      },
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "char_start": 0,
+        "char_end": 247,
+        "exact_quote": "हाँ जी नमस्ते वो मेरी स्विफ्ट है एम एच बारह एच आर अट्ठाईस सोलह उसका टायर बार बार पंचर हो रहा है और गाड़ी एक साइड खींचती है तो अलाइनमेंट भी करवाना है कल सुबह आ जाऊँ और हाँ एक बात स्विफ्ट के लिए रिवर्स कैमरा और नया म्यूज़िक सिस्टम का रेट भी बता देना",
+        "referenced_field": "requested_slot",
+        "stance": "supporting",
+        "superseded": false,
+        "rule_id": "SLOTGUARD_CUSTOMER_SLOT_VERIFIED",
+        "tool_ref": null
+      }
+    ],
+    "contradicting_evidence": [],
+    "recommended_action": "confirm_booking_and_prep_bay",
+    "recommended_action_summary": "Booking confirmed (S0114M); notify customer and prepare service bay.",
+    "booking_outcome": {
+      "status": "booked",
+      "slot_id": "S0114M",
+      "ticket_id": "T00032",
+      "requested_date": "2027-01-14",
+      "requested_window": "morning",
+      "commit_outcome": "confirmed",
+      "confirmed_date": "2027-01-14",
+      "confirmed_window": "morning",
+      "pending_change": false,
+      "requires_revalidation": true,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": true,
+      "interest": "accessories",
+      "evidence_quotes": [
+        "रिवर्स कैमरा और नया म्यूज़िक सिस्टम का रेट भी बता देना"
+      ]
+    },
+    "human_review_reasons": [],
+    "observed_slot_mentions": [
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "expression": "हाँ जी नमस्ते वो मेरी स्विफ्ट है एम एच बारह एच आर अट्ठाईस सोलह उसका टायर बार बार पंचर हो रहा है और गाड़ी एक साइड खींचती है तो अलाइनमेंट भी करवाना है कल सुबह आ जाऊँ और हाँ एक बात स्विफ्ट के लिए रिवर्स कैमरा और नया म्यूज़िक सिस्टम का रेट भी बता देना",
+        "resolved_date": "2027-01-14",
+        "window": "morning",
+        "role": "customer_request"
+      }
+    ],
+    "flight_recorder_events": [
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "thread_received",
+        "elapsed_ms": 0.66,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 0.67,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 1.24,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [
+            "MH12HR2816"
+          ],
+          "model_mentions": [],
+          "name_hints_count": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "spoken_registration_normalized",
+        "elapsed_ms": 1.25,
+        "stage": "identity_lookup",
+        "outcome": "candidate",
+        "metadata": {
+          "reg_number": "MH12HR2816",
+          "msg_id": "m1",
+          "confidence": "medium"
+        },
+        "evidence_ref": null,
+        "rule_id": "PLATE_SPOKEN_PHONETIC"
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 1.29,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 2667.58,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0047"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 2667.8,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 5467.72,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "reg_number",
+          "customer_id": "C0047"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 5467.87,
+        "stage": "identity_reconciliation",
+        "outcome": "verified",
+        "metadata": {
+          "customer_id": "C0047",
+          "vehicle_reg": "MH12HR2816"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_MATCH_REG"
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 5471.45,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 5471.53,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 5519.7,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "e2ebbd87f76c4e2b",
+          "correlation_id": "6e59d9c61513",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "llm_call_completed",
+        "elapsed_ms": 7109.18,
+        "stage": "semantic_extraction",
+        "outcome": "confirmed",
+        "metadata": {
+          "attempt": 1,
+          "latency_ms": 1605.54,
+          "prompt_tokens": 1039,
+          "completion_tokens": 291,
+          "reasoning_tokens": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "slot_request_resolved",
+        "elapsed_ms": 7110.27,
+        "stage": "temporal",
+        "outcome": "resolved",
+        "metadata": {
+          "date": "2027-01-14",
+          "window": "morning"
+        },
+        "evidence_ref": null,
+        "rule_id": "TEMP_EXPLICIT_ISO"
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "booking_authorization",
+        "elapsed_ms": 7111.17,
+        "stage": "policy",
+        "outcome": "AUTHORIZED",
+        "metadata": {
+          "date": "2027-01-14",
+          "window": "morning"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 7111.18,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 7111.19,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "high"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_STUCK_OR_TODAY"
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 7111.2,
+        "stage": "slot_check",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/slot_availability",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 9063.47,
+        "stage": "slot_check",
+        "outcome": "confirmed",
+        "metadata": {
+          "slot_id": "S0114M",
+          "available": true,
+          "remaining": 3
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 9111.32,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 10657.78,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00032",
+          "slot_id": "S0114M",
+          "status": "booked",
+          "idempotent_replay": false,
+          "attempts": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "6e59d9c61513",
+        "thread_id": "D032",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 10658.17,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "service_booking",
+          "booking_status": "booked",
+          "slot_id": "S0114M",
+          "ticket_id": "T00032",
+          "escalate": false,
+          "escalation_reason": "none",
+          "is_lead": true,
+          "needs_human": false,
+          "commit_outcome": "confirmed",
+          "identity_state": "verified",
+          "safe_mode_reason": null,
+          "usage_available": true
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 1039,
+      "completion_tokens": 291,
+      "reasoning_tokens": null,
+      "usage_available": true,
+      "tool_calls_recorded": 4
+    },
+    "safe_mode": {
+      "active": false,
+      "reason": null,
+      "degraded_escalation_applied": false
+    }
+  }
+}

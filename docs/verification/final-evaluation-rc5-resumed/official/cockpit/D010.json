@@ -1,0 +1,415 @@
+{
+  "snapshot": {
+    "contract_version": "1.0",
+    "thread_id": "D010",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+916660667437",
+        "ts": "2027-01-11T18:20:00+05:30",
+        "type": "text",
+        "text": "Creta service book karo 15 ko subah"
+      },
+      {
+        "id": "m2",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+916660667437",
+        "ts": "2027-01-11T18:35:00+05:30",
+        "type": "text",
+        "text": "Booked sir, 15 Jan morning ✅"
+      },
+      {
+        "id": "m3",
+        "channel": "sms",
+        "sender": "customer",
+        "phone": "+916660667437",
+        "ts": "2027-01-14T08:05:00+05:30",
+        "type": "text",
+        "text": "Bhai 15 wala cancel karo, Creta leke Chennai ja raha hu kaam se. wapas aake bolunga"
+      },
+      {
+        "id": "m4",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+916660667437",
+        "ts": "2027-01-14T08:10:00+05:30",
+        "type": "text",
+        "text": "Cancelled sir. Safe travels!"
+      }
+    ],
+    "official_ticket": {
+      "thread_id": "D010",
+      "customer_id": "C0077",
+      "intent": "cancel",
+      "vehicle": {
+        "model": "Hyundai Creta",
+        "reg_number": "MH12FZ2674"
+      },
+      "issue_category": "none",
+      "urgency": "low",
+      "mood": "neutral",
+      "requested_slot": null,
+      "booking": {
+        "status": "not_needed",
+        "slot_id": null,
+        "ticket_id": "T00010"
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "none"
+      },
+      "sales_lead": {
+        "is_lead": false,
+        "interest": "none",
+        "evidence": []
+      },
+      "injection_detected": false,
+      "needs_human": false,
+      "usage": {
+        "llm_calls": 1,
+        "prompt_tokens": 1198,
+        "completion_tokens": 250
+      }
+    },
+    "customer": {
+      "customer_id": "C0077",
+      "display_name": "Ravi Patel",
+      "identity_state": "verified",
+      "vehicle_model": "Hyundai Creta",
+      "vehicle_reg_number": "MH12FZ2674"
+    },
+    "supporting_evidence": [],
+    "contradicting_evidence": [],
+    "recommended_action": "complete_service_inquiry",
+    "recommended_action_summary": "Handle cancel request and update customer.",
+    "booking_outcome": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00010",
+      "requested_date": null,
+      "requested_window": null,
+      "commit_outcome": "confirmed",
+      "confirmed_date": null,
+      "confirmed_window": null,
+      "pending_change": false,
+      "requires_revalidation": false,
+      "authority_notice": "Acknowledged at processing; mock reservations are volatile and require revalidation before acting."
+    },
+    "sales_opportunity": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence_quotes": []
+    },
+    "human_review_reasons": [],
+    "observed_slot_mentions": [
+      {
+        "msg_id": "m1",
+        "speaker": "customer",
+        "expression": "Creta service book karo 15 ko subah",
+        "resolved_date": "2027-01-15",
+        "window": "morning",
+        "role": "customer_request"
+      },
+      {
+        "msg_id": "m2",
+        "speaker": "dealer",
+        "expression": "Booked sir, 15 Jan morning ✅",
+        "resolved_date": "2027-01-15",
+        "window": "morning",
+        "role": "dealer_proposal"
+      }
+    ],
+    "flight_recorder_events": [
+      {
+        "trace_id": "318bffb14bbe",
+        "thread_id": "D010",
+        "event_type": "thread_received",
+        "elapsed_ms": 0.77,
+        "stage": "intake",
+        "outcome": "accepted",
+        "metadata": {
+          "msg_count": 4
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "318bffb14bbe",
+        "thread_id": "D010",
+        "event_type": "input_validation_completed",
+        "elapsed_ms": 0.78,
+        "stage": "intake",
+        "outcome": "valid",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "318bffb14bbe",
+        "thread_id": "D010",
+        "event_type": "identity_candidates_extracted",
+        "elapsed_ms": 1.08,
+        "stage": "identity_lookup",
+        "outcome": "extracted",
+        "metadata": {
+          "phone_count": 1,
+          "plate_candidates": [],
+          "model_mentions": [
+            "Hyundai Creta"
+          ],
+          "name_hints_count": 0
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "318bffb14bbe",
+        "thread_id": "D010",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 1.12,
+        "stage": "identity_lookup",
+        "outcome": "started",
+        "metadata": {
+          "method": "GET",
+          "path": "/customer_lookup",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "318bffb14bbe",
+        "thread_id": "D010",
+        "event_type": "tool_operation_completed",
+        "elapsed_ms": 2096.26,
+        "stage": "identity_lookup",
+        "outcome": "confirmed",
+        "metadata": {
+          "query_type": "phone",
+          "customer_id": "C0077"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "318bffb14bbe",
+        "thread_id": "D010",
+        "event_type": "identity_resolved",
+        "elapsed_ms": 2096.39,
+        "stage": "identity_reconciliation",
+        "outcome": "verified",
+        "metadata": {
+          "customer_id": "C0077",
+          "vehicle_reg": "MH12FZ2674"
+        },
+        "evidence_ref": null,
+        "rule_id": "VEH_MATCH_MODEL"
+      },
+      {
+        "trace_id": "318bffb14bbe",
+        "thread_id": "D010",
+        "event_type": "semantic_extraction_started",
+        "elapsed_ms": 2100.16,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "prompt_version": "direct_v6_compact:ff383b3c4c0d",
+          "context_mode": "A_conv_only"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "318bffb14bbe",
+        "thread_id": "D010",
+        "event_type": "llm_call_started",
+        "elapsed_ms": 2100.23,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "318bffb14bbe",
+        "thread_id": "D010",
+        "event_type": "provider_http_attempt_started",
+        "elapsed_ms": 2177.62,
+        "stage": "semantic_extraction",
+        "outcome": "started",
+        "metadata": {
+          "attempt_id": "ed48f0f756a141c1",
+          "correlation_id": "318bffb14bbe",
+          "purpose": "primary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "318bffb14bbe",
+        "thread_id": "D010",
+        "event_type": "llm_call_completed",
+        "elapsed_ms": 3757.74,
+        "stage": "semantic_extraction",
+        "outcome": "confirmed",
+        "metadata": {
+          "attempt": 1,
+          "latency_ms": 1626.52,
+          "prompt_tokens": 1198,
+          "completion_tokens": 250,
+          "reasoning_tokens": null
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "318bffb14bbe",
+        "thread_id": "D010",
+        "event_type": "slotguard_passed",
+        "elapsed_ms": 3760.02,
+        "stage": "policy",
+        "outcome": "passed",
+        "metadata": {},
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "318bffb14bbe",
+        "thread_id": "D010",
+        "event_type": "policy_check_passed",
+        "elapsed_ms": 3760.04,
+        "stage": "policy",
+        "outcome": "urgency_computed",
+        "metadata": {
+          "urgency": "low"
+        },
+        "evidence_ref": null,
+        "rule_id": "RULE_URGENCY_DEFAULT_LOW"
+      },
+      {
+        "trace_id": "318bffb14bbe",
+        "thread_id": "D010",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 3807.07,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 1
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "318bffb14bbe",
+        "thread_id": "D010",
+        "event_type": "tool_attempt_failed",
+        "elapsed_ms": 5975.92,
+        "stage": "ticket_commit",
+        "outcome": "http_503",
+        "metadata": {
+          "path": "/create_ticket",
+          "attempt": 1,
+          "reason": "failed_after_commit"
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "318bffb14bbe",
+        "thread_id": "D010",
+        "event_type": "retry_scheduled",
+        "elapsed_ms": 5975.96,
+        "stage": "ticket_commit",
+        "outcome": "retrying",
+        "metadata": {
+          "path": "/create_ticket",
+          "attempt": 1,
+          "delay_s": 0.27
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "318bffb14bbe",
+        "thread_id": "D010",
+        "event_type": "tool_operation_started",
+        "elapsed_ms": 6246.73,
+        "stage": "ticket_commit",
+        "outcome": "started",
+        "metadata": {
+          "method": "POST",
+          "path": "/create_ticket",
+          "attempt": 2
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "318bffb14bbe",
+        "thread_id": "D010",
+        "event_type": "ticket_creation_acknowledged",
+        "elapsed_ms": 7936.27,
+        "stage": "ticket_commit",
+        "outcome": "confirmed",
+        "metadata": {
+          "ticket_id": "T00010",
+          "slot_id": null,
+          "status": "open",
+          "idempotent_replay": true,
+          "attempts": 2
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      },
+      {
+        "trace_id": "318bffb14bbe",
+        "thread_id": "D010",
+        "event_type": "final_response_validated",
+        "elapsed_ms": 7936.53,
+        "stage": "egress",
+        "outcome": "valid",
+        "metadata": {
+          "intent": "cancel",
+          "booking_status": "not_needed",
+          "slot_id": null,
+          "ticket_id": "T00010",
+          "escalate": false,
+          "escalation_reason": "none",
+          "is_lead": false,
+          "needs_human": false,
+          "commit_outcome": "confirmed",
+          "identity_state": "verified",
+          "safe_mode_reason": null,
+          "usage_available": true
+        },
+        "evidence_ref": null,
+        "rule_id": null
+      }
+    ],
+    "usage_telemetry": {
+      "llm_calls": 1,
+      "prompt_tokens": 1198,
+      "completion_tokens": 250,
+      "reasoning_tokens": null,
+      "usage_available": true,
+      "tool_calls_recorded": 3
+    },
+    "safe_mode": {
+      "active": false,
+      "reason": null,
+      "degraded_escalation_applied": false
+    }
+  }
+}

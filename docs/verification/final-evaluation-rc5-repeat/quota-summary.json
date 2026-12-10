@@ -1,0 +1,31 @@
+{
+  "status": "provider_quota_exhausted",
+  "authorized_max_attempts": 128,
+  "actual_provider_attempts": 29,
+  "successful_inference_calls": 28,
+  "failed_inference_attempts": 1,
+  "quota_breaker_short_circuits": 7,
+  "degraded_dev_requests": 8,
+  "known_prompt_tokens": 32108,
+  "known_completion_tokens": 6938,
+  "failed_attempt_usage": "unknown; no provider metadata",
+  "attempt_outcomes": [
+    {
+      "lifecycle_state": "response_acknowledged",
+      "http_status": 200,
+      "error_category": null,
+      "usage_available": 1,
+      "attempts": 28
+    },
+    {
+      "lifecycle_state": "response_acknowledged",
+      "http_status": 429,
+      "error_category": "quota_exhausted",
+      "usage_available": 0,
+      "attempts": 1
+    }
+  ],
+  "official_evaluation_started": false,
+  "root_results_replaced": false,
+  "root_results_sha256": "e557fd6d5bcc21b9469506b4efd60600b338124475fa8283da2b2206edbeb8ae"
+}
